@@ -30,10 +30,11 @@ class Result:
     spent: int = 0
     value: int = 0
     output: bytes = b""
+    bound: int = 0
 
     def encode(self):
-        return struct.pack("<IIIIQ8x256s", self.status, self.offset, self.spent,
-                           len(self.output), self.value, self.output)
+        return struct.pack("<IIIIQI4x256s", self.status, self.offset, self.spent,
+                           len(self.output), self.value, self.bound, self.output)
 
 
 @dataclass(frozen=True)
@@ -94,53 +95,60 @@ def run(image, data=b"", budget=1048576):
         if i == budget:
             return Result(32, offset, i)
         steps = i + 1
-        a, c = r[y], r[z]
-        if op == 0:
-            return Result(0, NONE, steps, r[x])
-        if op == 1:
-            val = k
-        elif op == 2:
-            val = a
-        elif op == 3:
-            val = (a & NONE) | (k << 32)
-        elif op in (4, 5):
-            width = 1 if op == 4 else 8
-            # Mathematical integers. There is no wrapping in this sum.
-            if a + width > len(data):
-                return Result(36, offset, steps)
-            val = int.from_bytes(data[a:a+width], "little")
-        elif op == 0x10:
-            val = a + c
-        elif op == 0x11:
-            val = a - c
-        elif op == 0x12:
-            val = a * c
-        elif op in (0x13, 0x14):
-            if not c:
-                return Result(34, offset, steps)
-            val = a // c if op == 0x13 else a % c
-        elif op == 0x15:
-            val = a & c
-        elif op == 0x16:
-            val = a | c
-        elif op == 0x17:
-            val = a ^ c
-        elif op in (0x18, 0x19):
-            if c >= 64:
-                return Result(35, offset, steps)
-            val = a << c if op == 0x18 else a >> c
-        elif op in (0x20, 0x21):
-            b[x] = a == c if op == 0x20 else a < c
-            continue
-        elif op == 0x22:
-            val = a if b[z] else r[x]
-        elif op == 0x23:
-            if not b[x]:
-                return Result(37, offset, steps)
-            continue
-        else:
-            raise RuntimeError("model has no rule for a validated cell")
-        if not 0 <= val <= MAX:
-            return Result(33, offset, steps)
-        r[x] = val
+        res = eval_cell((op, x, y, z, k), r, b, data, offset, steps)
+        if res is not None:
+            return res
     raise RuntimeError("no return in validated image")
+
+
+def eval_cell(cell, r, b, data, offset, steps):
+    op, x, y, z, k = cell
+    a, c = r[y], r[z]
+    if op == 0:
+        return Result(0, NONE, steps, r[x])
+    if op == 1:
+        val = k
+    elif op == 2:
+        val = a
+    elif op == 3:
+        val = (a & NONE) | (k << 32)
+    elif op in (4, 5):
+        width = 1 if op == 4 else 8
+        # Mathematical integers. There is no wrapping in this sum.
+        if a + width > len(data):
+            return Result(36, offset, steps)
+        val = int.from_bytes(data[a:a+width], "little")
+    elif op == 0x10:
+        val = a + c
+    elif op == 0x11:
+        val = a - c
+    elif op == 0x12:
+        val = a * c
+    elif op in (0x13, 0x14):
+        if not c:
+            return Result(34, offset, steps)
+        val = a // c if op == 0x13 else a % c
+    elif op == 0x15:
+        val = a & c
+    elif op == 0x16:
+        val = a | c
+    elif op == 0x17:
+        val = a ^ c
+    elif op in (0x18, 0x19):
+        if c >= 64:
+            return Result(35, offset, steps)
+        val = a << c if op == 0x18 else a >> c
+    elif op in (0x20, 0x21):
+        b[x] = a == c if op == 0x20 else a < c
+        return None
+    elif op == 0x22:
+        val = a if b[z] else r[x]
+    elif op == 0x23:
+        if not b[x]:
+            return Result(37, offset, steps)
+        return None
+    else:
+        raise RuntimeError("model has no rule for a validated cell")
+    if not 0 <= val <= MAX:
+        return Result(33, offset, steps)
+    r[x] = val
