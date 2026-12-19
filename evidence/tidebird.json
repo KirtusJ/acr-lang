@@ -1,0 +1,41 @@
+{
+  "alterations": 10,
+  "application_exit": 0,
+  "charts": [
+    [
+      26,
+      11
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      54,
+      17
+    ],
+    [
+      75,
+      20
+    ],
+    [
+      77,
+      23
+    ]
+  ],
+  "count": 35,
+  "elf": "6abc6527c0c782a13f32ac107dabd5e1938428e5084b36abd538b36b9ccf97b8",
+  "emulator_exit": 0,
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "image": "6e53381a85e7b3a7f8696390f42220f0e840b9c9cb2e74c3b6aee74bf6135542",
+  "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "network": false,
+  "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "random": 20,
+  "responses": "11cee4292889ec7cf1eab434f4225e5fb4e639c8470745d4425d3ec912cd8bdd",
+  "revision": "03b8e3f3901af794a83fe776c25dcf3c0904d249",
+  "serial_sha256": "66b5ac6a7a46c971c4d4d7a091dd5e50676b57197dcef2233e846697cc942de5",
+  "stream": "3c47494d91815896ef12edc8d4ba4783f244528b4316b2697835cc61d9aeccee"
+}
