@@ -13,7 +13,7 @@ def main():
         pass
 
     count = 0
-    image = (ROOT/'examples/answer.acr').read_bytes()
+    image = (ROOT/'examples/answer.emp').read_bytes()
 
     def rejected(fn, *args):
         nonlocal count

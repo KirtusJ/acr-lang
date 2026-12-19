@@ -20,7 +20,7 @@ SOURCES = {
 
 
 def program(name):
-    image = (ROOT/"examples/direct"/(name+".acr")).read_bytes()
+    image = (ROOT/"examples/direct"/(name+".emp")).read_bytes()
     if sha256(image).hexdigest() != SOURCES[name]:
         raise ValueError(name, "unreviewed image")
     return image

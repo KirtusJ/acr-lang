@@ -18,4 +18,4 @@ An ordered gate check can detect duplicates and reversed order. It remains a str
 
 ## Disagreement retained
 
-The interpretation of a computed fault depends on the layer. A resource abort permitted by an upstream theorem is no contradiction of that theorem. A specified language trap is an ordinary output of an accepted ACR Lang program. An unexpected processor fault is a failed execution. Treating these as interchangeable would defeat meaningful competitive testing.
+The interpretation of a computed fault depends on the layer. A resource abort permitted by an upstream theorem is no contradiction of that theorem. A specified language trap is an ordinary output of an accepted Emperor program. An unexpected processor fault is a failed execution. Treating these as interchangeable would defeat meaningful competitive testing.

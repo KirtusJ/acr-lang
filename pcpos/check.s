@@ -1,5 +1,5 @@
 # Standalone test application for the PCP-OS Research ABI.
-# The host supplies reviewed immutable fixtures. Only the .acr and input bytes
+# The host supplies reviewed immutable fixtures. Only the .emp and input bytes
 # and their request lengths are treated as untrusted by the language.
 .intel_syntax noprefix
 .text
@@ -191,14 +191,14 @@ fail:
     .ascii "AL0 FAIL\n"
 .endif
 successor:
-    .incbin "examples/successor.acr"
+    .incbin "examples/successor.emp"
 prefix:
-    .incbin "examples/prefix.acr"
+    .incbin "examples/prefix.emp"
 .ifdef EXTENDED
 gcd64:
-    .incbin "examples/gcd64.acr"
+    .incbin "examples/gcd64.emp"
 sort16:
-    .incbin "examples/sort16.acr"
+    .incbin "examples/sort16.emp"
 .endif
 suite:
 .ifdef EXTENDED

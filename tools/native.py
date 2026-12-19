@@ -14,16 +14,19 @@ class Engine:
         if platform.machine().lower() not in ("amd64", "x86_64") or ct.sizeof(ct.c_void_p) != 8:
             raise RuntimeError("x86-64 host required")
         windows = os.name == "nt"
-        name = "acr1" if extended else "acr"
+        name = "emperor_b1" if extended else "emperor_b0"
         if compact:
-            name = "acr2"
+            name = "emperor"
         self.lib = ct.CDLL(str(OUT / (name + (".dll" if windows else ".so"))))
-        self.entry = self.lib.acr_run if windows else self.lib.acr_sysv
+        self.entry = self.lib.emp_run if windows else self.lib.emp_sysv
         self.entry.argtypes = [ct.c_void_p]
         self.entry.restype = None
         flat = "compact.bin" if compact else ("extended.bin" if extended else "engine.bin")
         self.blob = (OUT / flat).read_bytes()
-        pc = ct.cast(self.lib.acr_run, ct.c_void_p).value
+        pc = ct.cast(self.lib.emp_run, ct.c_void_p).value
+        legacy = self.lib.acr_run if windows else self.lib.acr_sysv
+        if ct.cast(self.entry,ct.c_void_p).value != ct.cast(legacy,ct.c_void_p).value:
+            raise RuntimeError("inconsistent alias")
         if not self.blob or ct.string_at(pc, len(self.blob)) != self.blob:
             raise RuntimeError("export text mismatch")
         self.space = ct.create_string_buffer(16384 + 144)

@@ -19,16 +19,16 @@ def assembly(src, target, output):
 
 def build(extended=False, compact=False):
     OUT.mkdir(exist_ok=True)
-    name = "acr1" if extended else "acr"
+    name = "emperor_b1" if extended else "emperor_b0"
     asm = ROOT / ("engine/extended.s" if extended else "engine/run.s")
     flat = OUT / ("extended.bin" if extended else "engine.bin")
     if compact:
-        name, asm, flat = "acr2", ROOT/"engine/compact.s", OUT/"compact.bin"
+        name, asm, flat = "emperor", ROOT/"engine/compact.s", OUT/"compact.bin"
     obj = OUT / (name + ".o")
     assembly(asm, "x86_64-unknown-none-elf", obj)
     lld = os.getenv("LLD", "lld")
     call(lld, "-flavor", "gnu", "-m", "elf_x86_64", "-Ttext=0", "--oformat=binary",
-         "--entry=acr_run", "-o", flat, obj)
+         "--entry=emp_run", "-o", flat, obj)
     blob = flat.read_bytes()
     if not 0 < len(blob) <= 16384:
         raise RuntimeError("invalid flat image extent")
@@ -37,7 +37,7 @@ def build(extended=False, compact=False):
         host = OUT / (name + ".dll")
         assembly(asm, "x86_64-pc-windows-msvc", OUT / (name + ".obj"))
         call(lld, "-flavor", "link", "/dll", "/noentry", "/nodefaultlib",
-             "/timestamp:0", "/export:acr_run", "/out:" + str(host), OUT / (name + ".obj"))
+             "/timestamp:0", "/export:emp_run", "/export:acr_run", "/out:" + str(host), OUT / (name + ".obj"))
     elif sys.platform == "linux":
         # The public entry is the same on all platforms. This adapter converts RDI to RCX.
         host = OUT / (name + ".so")

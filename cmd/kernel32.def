@@ -1,0 +1,12 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+  GetCommandLineW
+  GetStdHandle
+  GetConsoleMode
+  CreateFileW
+  GetFileType
+  GetFileSizeEx
+  ReadFile
+  CloseHandle
+  WriteFile
+  ExitProcess

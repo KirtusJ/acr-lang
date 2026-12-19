@@ -53,7 +53,7 @@ def mutations():
 
 
 def check_images(write=False):
-    for path, blob in [(EX/"cursor.acr",cursor()), (EX/"rollback.acr", after_store())]:
+    for path, blob in [(EX/"cursor.emp",cursor()), (EX/"rollback.emp", after_store())]:
         if write:
             path.write_bytes(blob)
         if path.read_bytes() != blob:

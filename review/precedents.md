@@ -22,6 +22,6 @@ These are design comparisons based on inspection, without executing upstream pro
 
 Neon suggested stack exhaustion or a failed write as a counterexample to an expansive reading of the Rattle headline. A failure permitted by a theorem's assumptions is no refutation. It is relevant to the stronger operational claim. Fable proposed checking small machine-code handlers for equivalence. The OpenAI Core reading asked for scope and the assumptions of each check to accompany the result. These were prompted readings with overlapping sources, with no claim of independent peer review.
 
-The comparison yields three separate obligations for ACR Lang. Admit or reject the entire binary before effects. Bound the resource use of accepted programs even when they take a defined failure path. Seek correspondence between those properties and a measured implementation. Success at any one leaves the others open.
+The comparison yields three separate obligations for Emperor. Admit or reject the entire binary before effects. Bound the resource use of accepted programs even when they take a defined failure path. Seek correspondence between those properties and a measured implementation. Success at any one leaves the others open.
 
 A binary format removes textual parsing from the execution path. It still needs a decoder, a definition of observable results, trust in the loader and evidence that the exact bytes inspected were the ones used.

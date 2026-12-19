@@ -20,7 +20,7 @@ def prefix(r, p):
 
 
 def load(name):
-    return (ROOT / "examples" / (name + ".acr")).read_bytes()
+    return (ROOT / "examples" / (name + ".emp")).read_bytes()
 
 
 def pairs():

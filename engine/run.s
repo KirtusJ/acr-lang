@@ -2,7 +2,9 @@
 # Assembly is the full executor. No imports, callbacks or embedded addresses.
 .intel_syntax noprefix
 .text
+.globl emp_run
 .globl acr_run
+emp_run:
 acr_run:
     push rbx
     push rbp

@@ -11,7 +11,7 @@ The question for B2 is whether the existing language can carry an operational ke
 
 ## What would defeat this attempt
 
-An unexpected choice, a repeated excluded job, partial publication after failure, a missing exit marker, input-dependent behavior outside the contract or a proof requiring a hidden operating system defeats the corresponding claim. A timeout or a missing firmware dependency is inconclusive on the language. Even success would demonstrate a cooperative decision in a test executive. There is no proposed claim of preemption, interrupt safety, real-time performance, independent address spaces, certified hardware behavior or a whole operating system written in ACR Lang.
+An unexpected choice, a repeated excluded job, partial publication after failure, a missing exit marker, input-dependent behavior outside the contract or a proof requiring a hidden operating system defeats the corresponding claim. A timeout or a missing firmware dependency is inconclusive on the language. Even success would demonstrate a cooperative decision in a test executive. There is no proposed claim of preemption, interrupt safety, real-time performance, independent address spaces, certified hardware behavior or a whole operating system written in Emperor.
 
 ## Grounding
 

@@ -1,6 +1,6 @@
 import Std
 
-/- Meaning of the reductions used by examples/gcd64.acr. -/
+/- Meaning of the reductions used by examples/gcd64.emp. -/
 namespace ACR.Euclid
 
 def fibPair : Nat → Nat × Nat

@@ -1,0 +1,24 @@
+# Emperor on Windows x64
+
+The command is a native launcher for one local program at a time. It opens the named disk file for reading, supplies the bytes and optional input to the linked engine, and writes the result. There is no Python, runtime DLL from this project, source compiler or downloaded code on this path.
+
+## Build
+
+Run `.\cmd\build.cmd` from a trusted checkout. It uses Clang's assembler and LLD, tested with LLVM 15.0.1. Set the environment variables CLANG and LLD to full executable paths if they are absent from PATH. The two definition files name operating-system imports. They require no SDK libraries. A failed build invalidates any old output still present. Build in a fresh directory for verification.
+
+## Interface
+
+```text
+emperor [--raw] FILE.emp [HEX|- [BUDGET]]
+```
+
+- Use a stable, regular local program file. Paths follow [Windows argument splitting](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw). The launcher opens the exact path, including its suffix. There is no fallback search. Bytes select the format.
+- Omit input or use a single hyphen for empty input. Otherwise supply one to 256 bytes as an even number of hexadecimal digits without a prefix, whitespace or separators. Do not pass secrets on a command line.
+- Budget defaults to 1048576. An explicit budget is one to ten unsigned decimal digits in the u32 range. Values above 1048576 reach the engine for the documented diagnostic.
+- Default output is one JSON object. Value is an unsigned decimal string. Output is lowercase hexadecimal. Offset is the failing byte or 4294967295 when no position is specified. Bound is the profile-1 W where defined. See the [result layout](../spec/0.md) and [profile 1](../spec/1.md).
+- `--raw` writes the exact 288-byte result instead. Use a binary-safe pipe. A handle recognized as a Windows console is refused. Shell redirection can alter bytes. The tests capture the native pipe directly.
+- Exit 0 indicates a successful invocation or help. Exit 1 means a rejection or trap with a result. Exit 2 means a launcher failure. Discard partial output on I/O error. The launcher never retries with a different program.
+
+The launcher trusts its operating system, the command line supplied by its caller and the linked engine. It is a short-lived process. It has no service loop, signal recovery, isolation from administrators or time guarantee. Device paths, network shares, special files and concurrently modified files are outside the supported use. The [file API](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) and the [x64 calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention) are part of this interface. The bare engine has no such file dependency.
+
+For isolated command tests, run `python -O tests/cli.py` after building. [The B4 record](../review/B4.md) distinguishes checks of returned data from claims about the launcher.

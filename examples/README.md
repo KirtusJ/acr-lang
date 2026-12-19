@@ -1,16 +1,16 @@
-# Binary fixtures
+# Emperor programs
 
-The .acr files in this directory are complete images. No text compilation is required. [Tests](../tests/examples.py) construct them numerically for reproducibility and compare the bytes. Offsets in diagnostics point into these files.
+The `.emp` files are complete images. The [direct programs](direct/README.md) were supplied as bytes. [Tests](../tests/examples.py) regenerate the three small examples below numerically and check their content. Diagnostic offsets point into the file.
 
 | Image | Input | Successful execution | What the result means |
 |---|---|---|---|
-| answer.acr | Empty | 2 steps | Integer 42 |
-| successor.acr | One byte x | 7 steps | 1 if x + 1 fits in one byte, else 0 |
-| prefix.acr | Required mask r, passed mask p | 22 steps | 1 if the represented set is a prefix under the stated ordering, else 0 |
+| answer.emp | Empty | 2 steps | Integer 42 |
+| successor.emp | One byte x | 7 steps | 1 if x + 1 fits in one byte, else 0 |
+| prefix.emp | Required mask r, passed mask p | 22 steps | 1 if the represented set is a prefix under the stated ordering, else 0 |
 
 See [profile 1 programs](profile1.md) for arithmetic, sorting, ordered records and whole-pair tests.
 
-B2 adds [cursor.acr](cursor.acr) and [rollback.acr](rollback.acr) for [scheduling and failure checks](../review/B2.md) without changing the language.
+B2 adds [cursor.emp](cursor.emp) and [rollback.emp](rollback.emp) for [scheduling and failure checks](../review/B2.md) without changing the language.
 
 ## Two limited applications of ACR Core
 

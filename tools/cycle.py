@@ -40,7 +40,7 @@ def build_pair(broken):
     selected = policy.cursor()
     if broken:
         selected = next(policy.mutations())[0]
-        (OUT/"ignore.acr").write_bytes(selected)
+        (OUT/"ignore.emp").write_bytes(selected)
         for name, target in (("elf",src), ("efi",fw)):
             (OUT/("veto_"+name+".s")).write_text(
                 '.set BAD_POLICY,1\n.include "'+target+'"\n', encoding="ascii")
@@ -53,8 +53,8 @@ def build_pair(broken):
          "/entry:efi_entry", "/machine:x64", "/subsystem:efi_application",
          "/timestamp:0", "/out:"+str(efi), obj)
     pe_check(efi)
-    jobs = [policy.after_store(), (ROOT/"examples/gcd64.acr").read_bytes(),
-            (ROOT/"examples/sort16.acr").read_bytes()]
+    jobs = [policy.after_store(), (ROOT/"examples/gcd64.emp").read_bytes(),
+            (ROOT/"examples/sort16.emp").read_bytes()]
     payload = flat.read_bytes()+selected+b"".join(jobs)
     for artifact in (elf, efi):
         need(artifact.read_bytes().count(payload) == 1, "payload identity")
@@ -120,7 +120,7 @@ if __name__ == "__main__":
     for bad in (False, True):
         elf, efi = build_pair(bad)
         info = dict(engine=digest(OUT/"extended.bin"), elf=digest(elf), efi=digest(efi),
-                    policy=digest(OUT/"ignore.acr" if bad else ROOT/"examples/cursor.acr"))
+                    policy=digest(OUT/"ignore.emp" if bad else ROOT/"examples/cursor.emp"))
         if args.work:
             work = args.work.resolve()
             if args.target in ("both", "uefi"):

@@ -127,8 +127,8 @@ def verify (file : String) (ins : List Cell) (input : Nat) : IO Unit := do
     throw <| IO.userError ("byte mismatch: " ++ file)
   IO.println s!"{file} {bs.size} bytes match"
 
-#eval verify "reserve.acr" reserve 8
-#eval verify "credit.acr" credit 24
+#eval verify "reserve.emp" reserve 8
+#eval verify "credit.emp" credit 24
 #print axioms reserveValue
 #print axioms lowest
 #print axioms creditValue

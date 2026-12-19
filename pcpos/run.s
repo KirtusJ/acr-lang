@@ -89,14 +89,14 @@ engine:
 digits:
     .ascii "0123456789abcdef"
 image:
-    .incbin "out/application.acr"
+    .incbin "out/application.emp"
 inputs:
     .incbin "out/input.stream"
 limit:
 
 .data
 line:
-    .ascii "ACR4 "
+    .ascii "EMP1 "
 payload:
     .zero 576
     .byte 10

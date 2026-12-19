@@ -6,7 +6,7 @@ import re
 import struct
 from guest import OUT, need, digest, link, boot
 
-TAG = "ACR4 "
+TAG = "EMP1 "
 
 
 def pack(rows):
@@ -43,7 +43,7 @@ def package(image, stream, name, work=None):
     need(type(image) is bytes and 0 < len(image) <= 8208, "image length")
     rows = unpack(stream)
     flat = OUT/"compact.bin"
-    img = OUT/"application.acr"
+    img = OUT/"application.emp"
     inp = OUT/"input.stream"
     img.write_bytes(image)
     inp.write_bytes(stream)

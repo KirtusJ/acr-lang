@@ -1,0 +1,4 @@
+Serial SHA-256 9e2a949576c35eca0003e356631198be712895ab56c31a6ac7de2fc7d1162263
+running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)
+starting Research (26112 bytes, SHA-256 7a4e40c02335408eca3091aeda537462a4e64cfa65fc74b507849abee049993e)
+Research ended DONE: exit 0 after 0 s; 13 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 262 pages at the end, 0 of them the display's, 0 both writable and executable; 268 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes

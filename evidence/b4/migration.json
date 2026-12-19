@@ -1,0 +1,70 @@
+{
+  "commit": "db59f0c165d442ca5de5e71079b5e2f5e7be9fff",
+  "images": {
+    "examples/answer.acr": {
+      "file": "examples/answer.emp",
+      "sha256": "a96b6ddacf6c1c88e327bc6d04cec5c1bd436b344086df4d7de63d397a4adb72",
+      "bytes": 32
+    },
+    "examples/cursor.acr": {
+      "file": "examples/cursor.emp",
+      "sha256": "4b6bcb3fd9aca9e32cf409f4abc4331cb709f3b7ea6b446eb6c50beb4550cd75",
+      "bytes": 248
+    },
+    "examples/direct/admit.acr": {
+      "file": "examples/direct/admit.emp",
+      "sha256": "43076401e50428eced6c08bb0b3f52b204983c47467e2559c30689a7a35e90a8",
+      "bytes": 208
+    },
+    "examples/direct/charge.acr": {
+      "file": "examples/direct/charge.emp",
+      "sha256": "fb860f7d4c6d5f1383eb5159502bca634809ba2b0b1fad5f5129e90c67104628",
+      "bytes": 232
+    },
+    "examples/direct/credit.acr": {
+      "file": "examples/direct/credit.emp",
+      "sha256": "f22346571af44d144746f6f5015f00b08e4edad5bc47a04bb6e9837552ef466e",
+      "bytes": 128
+    },
+    "examples/direct/reserve.acr": {
+      "file": "examples/direct/reserve.emp",
+      "sha256": "7ee1a592daa78bc258f5cbd2713cd63f30c25d2b17b994d036af446332a46897",
+      "bytes": 72
+    },
+    "examples/gcd64.acr": {
+      "file": "examples/gcd64.emp",
+      "sha256": "9ea0f74b2a968872fa3cb8f51e96c54aee4bce04655bfd3499bf7fcb276b1dcf",
+      "bytes": 136
+    },
+    "examples/ordered.acr": {
+      "file": "examples/ordered.emp",
+      "sha256": "3e640fe4606a3e5ef8dcfaef8f1ea5532f51e9aef662a4eaaab6d5af639ae8e1",
+      "bytes": 392
+    },
+    "examples/pair4.acr": {
+      "file": "examples/pair4.emp",
+      "sha256": "ae5737bff3a0a13e8c42fa2d345944ff63967243cf215a90016058a35311147a",
+      "bytes": 392
+    },
+    "examples/prefix.acr": {
+      "file": "examples/prefix.emp",
+      "sha256": "1527564f2391406fd52cf5326850f1ad08a37872cf5754f726fb9e2743c6d980",
+      "bytes": 192
+    },
+    "examples/rollback.acr": {
+      "file": "examples/rollback.emp",
+      "sha256": "71a3342c3f337abe2c4c9962dd5d028dcd8a2259fe6aa315baf4e11e42529519",
+      "bytes": 48
+    },
+    "examples/sort16.acr": {
+      "file": "examples/sort16.emp",
+      "sha256": "d4ccfe817c9b5ad70d98a07a6555f35cbecc995c7f33ce91ab779e3516e9ba8a",
+      "bytes": 248
+    },
+    "examples/successor.acr": {
+      "file": "examples/successor.emp",
+      "sha256": "614bf0954daf17bfea47410d74baf8b39be708145c92354e6768650caa0bf891",
+      "bytes": 72
+    }
+  }
+}

@@ -1,24 +1,55 @@
-# Emperor
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/emperor-dark.svg">
+    <img src="brand/emperor.svg" width="380" alt="Emperor">
+  </picture>
+</h1>
 
-Emperor is an experimental, general-purpose binary language for bounded computations. Its name comes from the emperor penguin. Programs are bytes. Names in the documentation label operations for reviewers and tool authors. There is no source language to parse.
+<p align="center">A small binary programming language for bounded computation on x86-64.</p>
 
-The project began as ACR Lang. The repository address, `.acr` extension and wire format remain stable. ACR Core is a distinct review protocol and one application of the language.
+<p align="center">
+  <a href="#run-a-program">Quick start</a> ·
+  <a href="examples/README.md">Programs</a> ·
+  <a href="spec/README.md">Specification</a> ·
+  <a href="bench/README.md">Benchmarks</a> ·
+  <a href="review/README.md">Evidence</a>
+</p>
 
-The x86-64 engine is written in assembly. The host and PCP-OS use the same engine bytes and examples. A separate executable definition supports testing. The [ACR Core](https://github.com/KirtusJ/acr-protocol) examples use ordinary instructions and cannot authorize action.
+An Emperor program is a sequence of bytes in an `.emp` file. The engine validates the whole image before running it. Each invocation has a step budget. Checked arithmetic, bounded memory and staged output make failures observable. A program can still be valid and compute the wrong answer.
 
-**Baseline B3** tests a separate 2325-byte engine with packed operand validation. [Lean statements, PCP-OS results and timing controls](review/B3.md) include an apparent slowdown reproduced by moving the request buffer within a single implementation.
+**Experimental.** The current engine occupies 2,325 bytes of machine code and uses a 16 KiB caller-owned mailbox. It has run on Windows x64 and in PCP-OS. The earlier engine also ran after UEFI handoff in a virtual machine. No version is qualified for safety-critical deployment.
 
-**Baseline B2** exercises the same engine in a [cooperative scheduling experiment](review/B2.md), inside PCP-OS and after a virtual UEFI handoff. Its deliberate policy error triggered the expected veto in both environments.
+## Run a program
 
-**Baseline B1** adds bounded control, scratch and staged output. The 2296-byte x86-64 engine ran in PCP-OS and on the Windows host. See [B1 results and replay](review/B1.md), [profile 1](spec/1.md) and [four programs](examples/profile1.md).
+On Windows x64, put `clang.exe` and `lld.exe` on your path. In PowerShell, from the repository root, build the native runner and try the checked credit example.
 
-**Baseline B0** runs a 1334-byte assembly engine on Windows x64 and in PCP-OS. It checks the entire program before execution. Arithmetic failures, out-of-range reads and budget exhaustion have distinct results. No fitness for safety-critical deployment has been established.
+```powershell
+.\cmd\build.cmd
+.\out\emperor.exe examples\direct\credit.emp 0a0000000000000004000000000000001200000000000000
+```
 
-- [Build, replay and limitations](review/B0.md)
-- [Instruction encoding](spec/0.md) and [entry interface](spec/abi.md)
-- [Binary programs](examples/) and [PCP-OS measurements](evidence/b0/)
+The three little-endian words specify a balance of 10, an increment of 4 and a cap of 18. The program returns 14.
 
-- [Parent review, scope and acceptance criteria](review/parent.md)
-- [Reference implementations and limits of comparison](review/precedents.md)
+```json
+{"status":0,"offset":4294967295,"steps":14,"size":0,"value":"14","bound":0,"output":""}
+```
 
-The repository contains original project work. Existing projects and protocol sources remain under their own terms.
+The all-ones offset means success. The decimal string preserves all 64 bits. Profile 0 has no declared structural cost, so its bound field is zero. Try a budget one step short of a return.
+
+```powershell
+.\out\emperor.exe examples\answer.emp - 1
+```
+
+Expect status 32 at byte 24 and no published value. The [runner guide](cmd/README.md) covers binary output, exit codes and limits. Building the command needs LLVM. Running it needs only the executable, the program and Windows.
+
+## What runs where
+
+| Path | What it does | Start here |
+|---|---|---|
+| Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) |
+| Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
+| PCP-OS | Runs one image over supplied inputs and prints the complete results | [Guest runner](pcpos/run.s) · [Replay](review/B4.md) |
+| Bare metal experiment | Runs a cooperative scheduler after exiting boot services in QEMU | [B2](review/B2.md) |
+| Verification | Compares reference behavior, machine results and selected Lean statements | [Checks](review/README.md) · [Limitations](review/parent.md) |
+
+Emperor is named for the emperor penguin. Earlier work called it ACR Lang. [The transition](review/emperor.md) preserves the original program bytes. [ACR Core](https://github.com/KirtusJ/acr-protocol) is a review protocol used during development. Its examples use ordinary instructions and confer no authority.

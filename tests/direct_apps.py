@@ -6,7 +6,7 @@ FILES = {"admit":"43076401e50428eced6c08bb0b3f52b204983c47467e2559c30689a7a35e90
 
 
 def image(name):
-    binary = (ROOT/"examples/direct"/(name+".acr")).read_bytes()
+    binary = (ROOT/"examples/direct"/(name+".emp")).read_bytes()
     if sha256(binary).hexdigest()!=FILES[name]:
         raise ValueError("application image",name)
     return binary

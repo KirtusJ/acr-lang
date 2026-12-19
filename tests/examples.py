@@ -35,7 +35,7 @@ def assets():
 
 def check_or_write(write):
     for name, buf in assets().items():
-        path = ROOT / "examples" / (name + ".acr")
+        path = ROOT / "examples" / (name + ".emp")
         if write:
             path.write_bytes(buf)
         if path.read_bytes() != buf:

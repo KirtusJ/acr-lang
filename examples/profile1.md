@@ -4,10 +4,10 @@
 
 | File | Input | Output | W |
 |---|---|---|---:|
-| [gcd64.acr](gcd64.acr) | Two consecutive little-endian unsigned 64-bit words | Greatest common divisor as an integer, including gcd(0,0) = 0 | 680 |
-| [sort16.acr](sort16.acr) | 16 arbitrary bytes | 16 sorted bytes, integer zero | 2385 |
-| [ordered.acr](ordered.acr) | One mode byte, six required slots and six passed slots | Whether the slot convention holds | 161 |
-| [pair4.acr](pair4.acr) | Four label pairs followed by a request pair | Whole-pair comparison with explicit unknown and malformed cases | 128 |
+| [gcd64.emp](gcd64.emp) | Two consecutive little-endian unsigned 64-bit words | Greatest common divisor as an integer, including gcd(0,0) = 0 | 680 |
+| [sort16.emp](sort16.emp) | 16 arbitrary bytes | 16 sorted bytes, integer zero | 2385 |
+| [ordered.emp](ordered.emp) | One mode byte, six required slots and six passed slots | Whether the slot convention holds | 161 |
+| [pair4.emp](pair4.emp) | Four label pairs followed by a request pair | Whole-pair comparison with explicit unknown and malformed cases | 128 |
 
 W is the structural upper bound on charged cells for a validated image. It excludes validation and has no time unit.
 

@@ -196,16 +196,16 @@ engine:
     .incbin "out/extended.bin"
 schedule:
 .ifdef BAD_POLICY
-    .incbin "out/ignore.acr"
+    .incbin "out/ignore.emp"
 .else
-    .incbin "examples/cursor.acr"
+    .incbin "examples/cursor.emp"
 .endif
 rollback:
-    .incbin "examples/rollback.acr"
+    .incbin "examples/rollback.emp"
 gcd:
-    .incbin "examples/gcd64.acr"
+    .incbin "examples/gcd64.emp"
 sort:
-    .incbin "examples/sort16.acr"
+    .incbin "examples/sort16.emp"
 
 .data
 report:

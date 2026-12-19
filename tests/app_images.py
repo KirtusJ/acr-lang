@@ -78,7 +78,7 @@ def binaries():
 
 def check(write=False):
     for name, buf in binaries().items():
-        path = EX / (name+".acr")
+        path = EX / (name+".emp")
         if write:
             path.write_bytes(buf)
         if path.read_bytes() != buf:
