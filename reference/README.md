@@ -8,6 +8,10 @@ pub fn run(image: &[u8], input: &[u8], budget: u32) -> [u8; 288]
 
 The result follows the [wire format](../spec/abi.md). The function uses the slice lengths for diagnostics. It builds a table of control transfers in one pass. Each of 1,024 entries is a 16-bit cell index. The execution pass has separate stacks and scratch storage, so hosts must budget their own stack. The code forbids unsafe Rust in the evaluator. Bounds checks and indexing still depend on invariants established by the validator. No proof of panic freedom is claimed.
 
+## Cell decoding
+
+The evaluator accesses a single eight-byte window for each instruction. Validation must establish a complete cell at that offset. The window changes the bounds checks a compiler can eliminate and preserves safe indexing. The [comparison](https://github.com/KirtusJ/emperor-lang/tree/31aff5f/audit/rust) covers index arithmetic, malformed images and emulated instruction counts at selected optimization levels. The counts describe those builds. Measure elapsed time on the deployment target separately.
+
 ## Test boundaries
 
 The evaluator was implemented from the two normative profiles and the interface requirements, without consulting the assembly or test suite. Both evaluators can still share a misreading of the specification.

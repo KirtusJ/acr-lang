@@ -69,13 +69,15 @@ fn cell_offset(pc: usize) -> usize {
 // Called only after the image size and instruction count agree.
 // A cell index is always bounded by the validated instruction count.
 fn decode(image: &[u8], pc: usize) -> Cell {
-    let at = cell_offset(pc);
+    // Select the whole cell once. The fixed length of `cell` puts every
+    // index below in bounds without a further check.
+    let cell = &image[cell_offset(pc)..][..CELL_SIZE];
     Cell {
-        op: image[at],
-        x: image[at + 1] as usize,
-        y: image[at + 2] as usize,
-        z: image[at + 3] as usize,
-        k: read_u32(image, at + 4),
+        op: cell[0],
+        x: cell[1] as usize,
+        y: cell[2] as usize,
+        z: cell[3] as usize,
+        k: read_u32(cell, 4),
     }
 }
 
