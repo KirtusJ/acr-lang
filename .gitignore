@@ -1,0 +1,12 @@
+/out/
+/build/
+__pycache__/
+*.pyc
+*.obj
+*.o
+*.pdb
+*.olean
+*.ilean
+.lake/
+.env*
+*.log

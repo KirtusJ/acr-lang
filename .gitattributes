@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.acr binary
+*.bin binary
+*.efi binary
+*.elf binary
+*.dat binary
+*.vec binary
