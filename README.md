@@ -11,13 +11,15 @@
   <a href="#run-a-program">Quick start</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
+  <a href="rust/README.md">Rust</a> ·
+  <a href="proof/README.md">Lean</a> ·
   <a href="bench/README.md">Benchmarks</a> ·
   <a href="review/README.md">Evidence</a>
 </p>
 
 An Emperor program is a sequence of bytes in an `.emp` file. The engine validates the whole image before running it. Each invocation has a step budget. Checked arithmetic, bounded memory and staged output make failures observable. A program can still be valid and compute the wrong answer.
 
-**Experimental.** The current engine occupies 2,325 bytes of machine code and uses a 16 KiB caller-owned mailbox. It has run on Windows x64 and in PCP-OS. The earlier engine also ran after UEFI handoff in a virtual machine. No version is qualified for safety-critical deployment.
+**Experimental.** The current engine occupies 2,325 bytes of machine code and uses a 16 KiB caller-owned mailbox. It has run on Windows x64, under PCP-OS and after UEFI handoff in QEMU. No version is qualified for safety-critical deployment.
 
 ## Run a program
 
@@ -48,8 +50,10 @@ Expect status 32 at byte 24 and no published value. The [runner guide](cmd/READM
 |---|---|---|
 | Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) |
 | Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
+| Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
+| Lean | Checks a byte-level contract for the lowest-set-bit example | [Statement](proof/Claim.lean) · [Replay](proof/README.md) |
 | PCP-OS | Runs one image over supplied inputs and prints the complete results | [Guest runner](pcpos/run.s) · [Replay](review/B4.md) |
-| Bare metal experiment | Runs a cooperative scheduler after exiting boot services in QEMU | [B2](review/B2.md) |
+| Bare metal experiment | Runs a cooperative scheduler after exiting boot services in QEMU | [Original](review/B2.md) · [Current](review/B5.md) |
 | Verification | Compares reference behavior, machine results and selected Lean statements | [Checks](review/README.md) · [Limitations](review/parent.md) |
 
 Emperor is named for the emperor penguin. Earlier work called it ACR Lang. [The transition](review/emperor.md) preserves the original program bytes. [ACR Core](https://github.com/KirtusJ/acr-protocol) is a review protocol used during development. Its examples use ordinary instructions and confer no authority.

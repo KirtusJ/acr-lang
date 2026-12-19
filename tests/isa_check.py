@@ -17,22 +17,24 @@ def scope(p, n, lo, hi):
     return lo <= p <= hi - n
 
 
-def new_cpu(blob):
+def new_cpu(blob, code=CODE, box=BOX, top=TOP):
     cpu = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_64)
-    cpu.mem_map(CODE, 0x8000)
-    cpu.mem_write(CODE, blob)
-    cpu.mem_protect(CODE, 0x8000, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
+    cpu.mem_map(code, 0x8000)
+    cpu.mem_write(code, blob)
+    cpu.mem_protect(code, 0x8000, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
     rw = uc.UC_PROT_READ | uc.UC_PROT_WRITE
-    cpu.mem_map(BOX, 16384, rw)
-    cpu.mem_map(TOP & ~8191, 8192, rw)
+    cpu.mem_map(box, 16384, rw)
+    cpu.mem_map(top & ~8191, 8192, rw)
     return cpu
 
 
-def exercise(extra=False, compact=False):
+def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP)):
+    CODE, BOX, TOP = layout
+    END = CODE + 0x7000
     import control
     path = "out/compact.bin" if compact else ("out/extended.bin" if extra else "out/engine.bin")
     blob = (ROOT / path).read_bytes()
-    cpu = new_cpu(blob)
+    cpu = new_cpu(blob,CODE,BOX,TOP)
     touched = []
     violations = []
 
@@ -98,3 +100,6 @@ if __name__ == "__main__":
     exercise()
     exercise(True)
     exercise(True, True)
+    # Distinct high halves, then place the mailbox across a 4 GiB boundary.
+    exercise(True, True, (0x123400200000,0x7f1234560000,0x555500901f88))
+    exercise(True, True, (0x7f1234560000,0x1ffffe000,0x333300901f88))

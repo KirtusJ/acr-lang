@@ -1,5 +1,6 @@
 /out/
 /build/
+/rust/target/
 __pycache__/
 *.pyc
 *.obj

@@ -193,7 +193,11 @@ cycle:
 
 .balign 16
 engine:
+.ifdef COMPACT_ENGINE
+    .incbin "out/compact.bin"
+.else
     .incbin "out/extended.bin"
+.endif
 schedule:
 .ifdef BAD_POLICY
     .incbin "out/ignore.emp"

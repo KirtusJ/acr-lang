@@ -32,19 +32,23 @@ def pe_check(path):
         need(flags & 0xa0000000 != 0xa0000000, "section requests writable code")
 
 
-def build_pair(broken):
+def build_pair(broken, compact=False):
     tag = "veto" if broken else "cycle"
-    flat = OUT/"extended.bin"
+    if compact:
+        tag += "_compact"
+    flat = OUT/("compact.bin" if compact else "extended.bin")
     src = "pcpos/cycle.s"
     fw = "kernel/firmware.s"
     selected = policy.cursor()
     if broken:
         selected = next(policy.mutations())[0]
         (OUT/"ignore.emp").write_bytes(selected)
+    if broken or compact:
+        flags = (".set BAD_POLICY,1\n" if broken else "") + (".set COMPACT_ENGINE,1\n" if compact else "")
         for name, target in (("elf",src), ("efi",fw)):
-            (OUT/("veto_"+name+".s")).write_text(
-                '.set BAD_POLICY,1\n.include "'+target+'"\n', encoding="ascii")
-        src, fw = "out/veto_elf.s", "out/veto_efi.s"
+            (OUT/(tag+"_"+name+".s")).write_text(
+                flags+'.include "'+target+'"\n', encoding="ascii", newline="\n")
+        src, fw = "out/"+tag+"_elf.s", "out/"+tag+"_efi.s"
     elf = link(tag, src, flat)
     obj = OUT/(tag+".obj")
     efi = OUT/(tag+".efi")
@@ -114,12 +118,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--work", type=Path)
     parser.add_argument("--target", choices=["both", "pcpos", "uefi"], default="both")
+    parser.add_argument("--compact", action="store_true")
     args = parser.parse_args()
     policy.check_images()
-    need(digest(OUT/"extended.bin") == digest(ROOT/"evidence/b1/extended.bin"), "engine")
+    name, base = ("compact.bin","b3") if args.compact else ("extended.bin","b1")
+    need(digest(OUT/name) == digest(ROOT/"evidence"/base/name), "engine")
     for bad in (False, True):
-        elf, efi = build_pair(bad)
-        info = dict(engine=digest(OUT/"extended.bin"), elf=digest(elf), efi=digest(efi),
+        elf, efi = build_pair(bad, args.compact)
+        info = dict(engine=digest(OUT/name), elf=digest(elf), efi=digest(efi),
                     policy=digest(OUT/"ignore.emp" if bad else ROOT/"examples/cursor.emp"))
         if args.work:
             work = args.work.resolve()

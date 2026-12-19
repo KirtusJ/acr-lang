@@ -1,0 +1,57 @@
+{
+  "assumptions": {
+    "Emperor.Reserve.decoded": [
+      "propext"
+    ],
+    "Emperor.Reserve.exactValue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Reserve.lowest": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Reserve.rawContract": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Reserve.read_put": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Reserve.resultLength": [
+      "propext"
+    ],
+    "Emperor.Reserve.wire": [
+      "propext",
+      "Quot.sound"
+    ],
+    "reserveAudit": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    "different image",
+    "wrong charge",
+    "weaker theorem",
+    "additional axiom",
+    "altered dependencies"
+  ],
+  "kernel": [
+    "skipping unsafe axiom List.beq._at.Emperor.Reserve.decode._spec_1",
+    "checked Emperor.Reserve.decoded",
+    "checked Emperor.Reserve.rawContract",
+    "checked Emperor.Reserve.lowest",
+    "checked Emperor.Reserve.wire",
+    "checked Emperor.Reserve.exactValue",
+    "local constants 455, skipped unsafe or partial 227"
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "sha256": {
+    "Claim.lean": "3cd565e44fbc718216702034b17e2a91fb05a96bcdf74f1c37edefca8d5e4091",
+    "Replay.lean": "1e9290ab7448a333cd48fe2e4dc98e0330752cfefaa9ed42c2ba5349147de756",
+    "Reserve.lean": "5ffd2214f802255b6885b1c430d6d50eb791cd5e85a98cc843debdea06457753",
+    "reserve.emp": "7ee1a592daa78bc258f5cbd2713cd63f30c25d2b17b994d036af446332a46897"
+  }
+}
