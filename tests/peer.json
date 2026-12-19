@@ -1,0 +1,44 @@
+[
+  [
+    "success: GET64 from input, double via ADD, and RETURN",
+    "a743521a010000000300080000000000050100000000000010010101000000000001000000000000",
+    "0102000000000000",
+    10,
+    [0, 4294967295, 3, 0, 1026]
+  ],
+  [
+    "malformed: SELECT predicate register z=8 out of range reports field offset",
+    "a743521a01000000020000000000000022010208000000000001000000000000",
+    "",
+    10,
+    [11, 19, 0, 0, 0]
+  ],
+  [
+    "error ordering: wrong RETURN position at cell 0 beats invalid x and nonzero imm",
+    "a743521a01000000020000000000000000100000010000000000000000000000",
+    "",
+    10,
+    [10, 16, 0, 0, 0]
+  ],
+  [
+    "trap: SHL with shift count 64 traps with code 35 before overflow",
+    "a743521a010000000300000000000000010100004000000018020101000000000002000000000000",
+    "",
+    10,
+    [35, 24, 2, 0, 0]
+  ],
+  [
+    "trap: out of fuel before fetching final RETURN traps 32 without charging",
+    "a743521a01000000020000000000000001010000070000000001000000000000",
+    "",
+    1,
+    [32, 24, 1, 0, 0]
+  ],
+  [
+    "trap: GET64 at index 0 on 7-byte input traps 36 for partial out-of-bounds",
+    "a743521a01000000020007000000000005010000000000000001000000000000",
+    "01020304050607",
+    10,
+    [36, 16, 1, 0, 0]
+  ]
+]
