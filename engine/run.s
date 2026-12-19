@@ -24,7 +24,11 @@ acr_run:
     rep stosq                      # result
     lea rdi, [rbx + 10240]
     mov ecx, 17
-    rep stosq                      # 16 words and eight predicates
+.ifdef PROFILE1
+    # Initialize the complete frame, target, scratch and staging area.
+    mov ecx, 768
+.endif
+    rep stosq
 
     # Before reading any header, reject a length outside the physical field.
     xor edx, edx
@@ -42,8 +46,13 @@ acr_run:
     jne .finish
     mov eax, 4
     mov edx, 5
+.ifdef PROFILE1
+    cmp byte ptr [rbp + 5], 1
+    ja .finish
+.else
     cmp byte ptr [rbp + 5], 0
     jne .finish
+.endif
     mov eax, 5
     mov edx, 6
     cmp word ptr [rbp + 6], 0
@@ -65,8 +74,15 @@ acr_run:
     ja .finish
     mov eax, 8
     mov edx, 12
+.ifdef PROFILE1
+    movzx ecx, byte ptr [rbp + 5]
+    shl ecx, 8
+    cmp word ptr [rbp + 12], cx
+    ja .finish
+.else
     cmp word ptr [rbp + 12], 0
     jne .finish
+.endif
 
     # Preflight. No execution until even the last cell passes.
     mov esi, 16
@@ -75,8 +91,19 @@ acr_run:
     movzx ecx, byte ptr [rbp + rsi]
     mov edx, esi
     mov eax, 9
+.ifdef PROFILE1
+    cmp byte ptr [rbp + 5], 1
+    jne .base_max
+    cmp ecx, 0x45
+    ja .finish
+    jmp .check_op
+.base_max:
+.endif
     cmp ecx, 0x23
     ja .finish
+.ifdef PROFILE1
+.check_op:
+.endif
     lea r8, [rdi + rcx*4]
     cmp byte ptr [r8], 0
     je .finish
@@ -107,6 +134,11 @@ acr_run:
     cmp dword ptr [rbp + rsi + 4], 0
     jne .finish
 .valid:
+.ifdef PROFILE1
+    cmp byte ptr [rbp + 5], 1
+    je .block
+.advance:
+.endif
     mov esi, r9d
     cmp esi, r12d
     jb .validate
@@ -123,6 +155,12 @@ acr_run:
     # Execution. rdi = register bank. Register operands are snapshotted
     # before a write. Fields are masked again for address formation.
     lea rdi, [rbx + 10240]
+.ifdef PROFILE1
+    mov eax, [rdi + 160]           # root W, zero for profile 0
+    mov [rbx + 24], eax
+    movzx eax, word ptr [rbp + 12]
+    mov [rdi + 144], eax           # output bound
+.endif
     mov esi, 16
 .fetch:
     cmp esi, r12d
@@ -179,7 +217,11 @@ acr_run:
     je .select
     cmp r11d, 0x23
     je .require
+.ifdef PROFILE1
+    jmp .extended
+.else
     jmp .inconsistent
+.endif
 .const:
     mov eax, [rbp + rsi + 4]
     jmp .put
@@ -279,6 +321,14 @@ acr_run:
 .return:
     mov rax, [rdi + r8*8]
     mov [rbx + 16], rax
+.ifdef PROFILE1
+    mov eax, [rdi + 144]
+    mov [rbx + 12], eax
+    lea rsi, [rdi + 5120]
+    lea rdi, [rbx + 32]
+    mov ecx, 32
+    rep movsq
+.endif
     xor eax, eax
     mov edx, -1
     jmp .finish
@@ -333,3 +383,12 @@ acr_run:
     .endr
     .zero 24
     .byte 8,16,16,0, 8,16,16,0, 16,16,8,0, 8,1,1,0
+.ifdef PROFILE1
+    .zero 48
+    .byte 8,1,1,0, 1,1,1,0, 2,1,1,0, 1,16,1,1
+    .zero 48
+    .rept 6
+    .byte 16,16,1,0
+    .endr
+    .include "engine/blocks.inc"
+.endif

@@ -44,13 +44,19 @@ _start:
     mov esi, [r13 + 20]
     add rsi, r12
     mov rdi, rbx
+.ifdef EXTENDED
+    mov ecx, 288
+.else
     mov ecx, 24
+.endif
     repe cmpsb
     jne .failure
     xor eax, eax
+.ifndef EXTENDED
     mov ecx, 264
     repe scasb
     jne .failure
+.endif
     lea rdi, [rbx + 10240]
     mov ecx, 768
     repe scasq
@@ -164,20 +170,36 @@ _start:
 
 .balign 16
 engine:
+.ifdef EXTENDED
+    .incbin "out/extended.bin"
+.else
     .incbin "out/engine.bin"
+.endif
 hex:
     .ascii "0123456789abcdef"
 fail:
+.ifdef EXTENDED
+    .ascii "AL1 FAIL\n"
+.else
     .ascii "AL0 FAIL\n"
+.endif
 successor:
     .incbin "examples/successor.acr"
 prefix:
     .incbin "examples/prefix.acr"
 suite:
+.ifdef EXTENDED
+    .incbin "out/suite1.bin"
+.else
     .incbin "out/suite.bin"
+.endif
 .data
 report:
+.ifdef EXTENDED
+    .ascii "AL1 PAIRS"
+.else
     .ascii "AL0 PAIRS"
+.endif
 pairs:
     .zero 512
 .balign 16

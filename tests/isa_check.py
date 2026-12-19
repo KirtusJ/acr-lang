@@ -28,8 +28,9 @@ def new_cpu(blob):
     return cpu
 
 
-def exercise():
-    blob = (ROOT / "out/engine.bin").read_bytes()
+def exercise(extra=False):
+    import control
+    blob = (ROOT / ("out/extended.bin" if extra else "out/engine.bin")).read_bytes()
     cpu = new_cpu(blob)
     touched = []
     violations = []
@@ -56,7 +57,10 @@ def exercise():
 
     cpu.hook_add(uc.UC_HOOK_MEM_READ | uc.UC_HOOK_MEM_WRITE, watch)
     trials = 0
-    for name, buf, data, budget, want in cases():
+    for name, buf, data, budget, want in (control.trials() if extra else cases()):
+        if name == "actual full W":
+            # The full run is checked natively and inside PCP-OS.
+            continue
         if name == "budget sweep" and budget not in (0, 1, 512, 1023):
             continue
         touched.clear()
@@ -80,7 +84,7 @@ def exercise():
         got = bytes(cpu.mem_read(BOX, 288))
         if got != want or bytes(cpu.mem_read(BOX+10240, 6144)) != bytes(6144):
             raise ValueError(name, trials, got[:24].hex(), want[:24].hex())
-        if want[0] in (*range(1, 16), 36) and touched:
+        if (want[0] in range(1,16) or (not extra and want[0] == 36)) and touched:
             raise ValueError(name, "unexpected input access", touched)
         trials += 1
     print("bounded instruction emulations", trials)
@@ -88,3 +92,4 @@ def exercise():
 
 if __name__ == "__main__":
     exercise()
+    exercise(True)

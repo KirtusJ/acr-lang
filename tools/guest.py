@@ -32,9 +32,13 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def fixtures():
+def fixtures(extended=False, extra=()):
     from struct import pack
-    rows = list(cases.cases())
+    if extended:
+        import control
+        rows = list(control.trials()) + list(extra)
+    else:
+        rows = list(cases.cases())
     block = bytearray()
     ptr = {}
     head = bytearray(pack("<I", len(rows)))
@@ -46,9 +50,9 @@ def fixtures():
         return ptr[data]
 
     for _, buf, data, fuel, want in rows:
-        need(len(want) == 288 and not any(want[24:]), "non-scalar expectation")
-        head.extend(pack("<6I", intern(buf), len(buf), intern(data), len(data), fuel, intern(want[:24])))
-    (OUT / "suite.bin").write_bytes(head+block)
+        need(len(want) == 288 and (extended or not any(want[24:])), "non-scalar expectation")
+        head.extend(pack("<6I", intern(buf), len(buf), intern(data), len(data), fuel, intern(want if extended else want[:24])))
+    (OUT / ("suite1.bin" if extended else "suite.bin")).write_bytes(head+block)
     return len(rows)
 
 
@@ -114,7 +118,7 @@ def monitor(proc):
     return stop
 
 
-def boot(work, elf, limit=120):
+def boot(work, elf, limit=120, label="AL0 PAIRS"):
     vm = work / "vm"
     fw = vm / "firmware"
     qemu = Path(os.environ.get("ACR_QEMU", work/"tools/qemu/qemu-system-x86_64.exe"))
@@ -161,9 +165,9 @@ def boot(work, elf, limit=120):
     need(KERNEL + " (measured; equal" in text, "kernel identity")
     need(digest(elf) in text, "application identity")
     need(text.count("Research ended DONE: exit 0") == 1 and "ended FAULT" not in text, "guest exit")
-    lines = [s for s in text.splitlines() if "AL0 PAIRS" in s]
+    lines = [s for s in text.splitlines() if label in s]
     need(len(lines) == 1, "guest report")
-    seen = lines[0].split("AL0 PAIRS")[1].split()
+    seen = lines[0].split(label)[1].split()
     expected = [d.hex() for d, ok in projections.pairs() if ok]
     need(seen == expected and len(expected) == 44, "wrong observed prefixes")
     return dict(iso_disk=DISK, kernel=KERNEL, firmware=digest(firmware),
@@ -174,16 +178,22 @@ def boot(work, elf, limit=120):
 def main():
     arg = argparse.ArgumentParser()
     arg.add_argument("--work", type=Path, help="PCP-OS lab root. Omit for build only.")
+    arg.add_argument("--extended", action="store_true")
     args = arg.parse_args()
-    flat = OUT / "engine.bin"
+    flat = OUT / ("extended.bin" if args.extended else "engine.bin")
     need(flat.is_file(), "build the engine first")
     examples.check_or_write(False)
-    n = fixtures()
-    elf = link("profile0", "pcpos/check.s", flat)
-    doc = dict(cases=n, engine=digest(flat), elf=digest(elf), suite=digest(OUT/"suite.bin"))
+    n = fixtures(args.extended)
+    if args.extended:
+        elf = link("profile1", "pcpos/extended.s", flat)
+        label, suite = "AL1 PAIRS", "suite1.bin"
+    else:
+        elf = link("profile0", "pcpos/check.s", flat)
+        label, suite = "AL0 PAIRS", "suite.bin"
+    doc = dict(cases=n, engine=digest(flat), elf=digest(elf), suite=digest(OUT/suite))
     if args.work:
-        doc.update(boot(args.work.resolve(), elf))
-        (OUT / "profile0.json").write_text(json.dumps(doc, indent=2)+"\n",encoding="ascii")
+        doc.update(boot(args.work.resolve(), elf, label=label))
+        (OUT / (elf.stem+".json")).write_text(json.dumps(doc, indent=2)+"\n",encoding="ascii", newline="\n")
     print(json.dumps(doc))
 
 

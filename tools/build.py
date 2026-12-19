@@ -17,10 +17,12 @@ def assembly(src, target, output):
     call(os.getenv("CLANG", "clang"), "-c", "-target", target, src, "-o", output)
 
 
-def build():
+def build(extended=False):
     OUT.mkdir(exist_ok=True)
-    asm = ROOT / "engine/run.s"
-    obj, flat = OUT / "run.o", OUT / "engine.bin"
+    name = "acr1" if extended else "acr"
+    asm = ROOT / ("engine/extended.s" if extended else "engine/run.s")
+    obj = OUT / (name + ".o")
+    flat = OUT / ("extended.bin" if extended else "engine.bin")
     assembly(asm, "x86_64-unknown-none-elf", obj)
     lld = os.getenv("LLD", "lld")
     call(lld, "-flavor", "gnu", "-m", "elf_x86_64", "-Ttext=0", "--oformat=binary",
@@ -30,13 +32,13 @@ def build():
         raise RuntimeError("invalid flat image extent")
     print("engine", len(blob), hashlib.sha256(blob).hexdigest())
     if sys.platform == "win32":
-        host = OUT / "acr.dll"
-        assembly(asm, "x86_64-pc-windows-msvc", OUT / "run.obj")
+        host = OUT / (name + ".dll")
+        assembly(asm, "x86_64-pc-windows-msvc", OUT / (name + ".obj"))
         call(lld, "-flavor", "link", "/dll", "/noentry", "/nodefaultlib",
-             "/timestamp:0", "/export:acr_run", "/out:" + str(host), OUT / "run.obj")
+             "/timestamp:0", "/export:acr_run", "/out:" + str(host), OUT / (name + ".obj"))
     elif sys.platform == "linux":
         # The public entry is the same on all platforms. This adapter converts RDI to RCX.
-        host = OUT / "acr.so"
+        host = OUT / (name + ".so")
         assembly("tools/sysv.s", "x86_64-unknown-linux-gnu", OUT / "sysv.o")
         call(lld, "-flavor", "gnu", "-m", "elf_x86_64", "-shared", "-Bsymbolic",
              "-z", "noexecstack", "-o", host, OUT / "sysv.o", obj)
@@ -49,3 +51,4 @@ def build():
 
 if __name__ == "__main__":
     build()
+    build(True)
