@@ -75,7 +75,7 @@ theorem attained (a : Code) : Fetch a (cost a) := by
 def cap := 1048576
 
 theorem updateFits (p k w : Nat) (hp : p ≤ cap) (hk : k ≤ cap) (hw : w ≤ cap) :
-    p + (1 + k * (w+1)) < 2^64 := by
+    p + (1 + k * (w+1)) < 2^41 := by
   have h := Nat.mul_le_mul hk (Nat.add_le_add_right hw 1)
   unfold cap at *
   omega

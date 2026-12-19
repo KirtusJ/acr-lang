@@ -65,6 +65,69 @@ theorem result (a b : Nat) (hb : b < 2^64) :
   rw [h, Nat.gcd_zero_right] at g
   exact Prod.ext g h
 
+-- Sharpen the index by using the final nonzero division. Its strictly
+-- decreasing pair has b ≥ 1 and a ≥ 2, ruling out one more step.
+theorem strictDescent {n a b} (h : Chain a b (n+1)) (gt : b < a) :
+    (fibPair (n+1)).2 ≤ b ∧ (fibPair (n+2)).2 ≤ a := by
+  induction n generalizing a b with
+  | zero =>
+    cases h with
+    | step pos _ =>
+      change 1 ≤ b ∧ 2 ≤ a
+      omega
+  | succ n ih =>
+    cases h with
+    | step pos rest =>
+      obtain ⟨u,v⟩ := ih rest (Nat.mod_lt a pos)
+      have div := Nat.div_pos (Nat.le_of_lt gt) pos
+      have one := Nat.mul_le_mul_left b (show 1 ≤ a / b from div)
+      have eq := Nat.mod_add_div a b
+      simp only [Nat.mul_one] at one
+      refine ⟨v, ?_⟩
+      change (fibPair (n+1)).2 + (fibPair (n+2)).2 ≤ a
+      exact Nat.le_trans (Nat.add_le_add u v) (by omega)
+
+theorem no93 {a b} (hb : b < 2^64) : ¬ Chain a b 93 := by
+  intro h
+  cases h with
+  | step pos rest =>
+    have bound := (strictDescent (n := 91) rest (Nat.mod_lt a pos)).2
+    have enough : 2^64 < (fibPair 93).2 := by decide
+    exact (Nat.not_le.mpr hb) (Nat.le_trans (Nat.le_of_lt enough) bound)
+
+theorem result92 (a b : Nat) (hb : b < 2^64) :
+    loop 92 a b = (Nat.gcd a b, 0) := by
+  have h : (loop 92 a b).2 = 0 := by
+    apply Classical.byContradiction
+    intro nz
+    have extend : ∀ n x y, (loop n x y).2 ≠ 0 → Chain x y (n+1) := by
+      intro n
+      induction n with
+      | zero =>
+        intro x y r
+        exact .step (Nat.pos_of_ne_zero (show y ≠ 0 from r)) .stop
+      | succ n ih =>
+        intro x y r
+        by_cases e : y = 0
+        · simp [loop, e] at r
+        · simp only [loop, if_neg e] at r
+          exact .step (Nat.pos_of_ne_zero e) (ih _ _ r)
+    exact no93 hb (extend 92 a b nz)
+  have g := invariant 92 a b
+  rw [h, Nat.gcd_zero_right] at g
+  exact Prod.ext g h
+
+set_option maxRecDepth 4096 in
+theorem worstPair :
+    let a := 7540113804746346429
+    let b := 12200160415121876738
+    a < 2^64 ∧ b < 2^64 ∧ loop 91 a b = (2,1) ∧ loop 92 a b = (1,0) := by
+  decide
+
+#print axioms strictDescent
+#print axioms no93
+#print axioms result92
+#print axioms worstPair
 #print axioms descent
 #print axioms ceiling
 #print axioms invariant
