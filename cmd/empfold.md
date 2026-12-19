@@ -57,6 +57,12 @@ Check the process exit code, phase and entire response. `status` and `offset` ar
 
 A structurally correct program can return nonsense. The [test suite](../tests/fold.py) substitutes a final program that always returns zero and passes all interface checks despite seven missing sequence numbers between 1 and 9. Application-specific tests, input identity, trusted control of images and ownership of effects remain necessary.
 
+## Workspace lifetime
+
+Each job needs a new zeroed pair of mailboxes and zeroed context before installing the request. The Windows command uses process storage once. The PCP-OS driver clears it before every job. Reinitializing just the lengths and credit in an old workspace would break the contract.
+
+The [linked-code test](../tests/fold_context.py) deliberately leaves the count and a matching state for identifier 0 in place, then supplies a file containing only identifier 9. The private routine returns eight gaps where a fresh invocation returns zero. Changing just the count or just the state causes rejection in this case. Matching internal counters cannot establish input identity. The same test checks the call limit by attempting an extra charge after finalization at ten budgets.
+
 ## Verification
 
 [Lean](../proof/Fold.lean) checks the batch formula, count limits, credit arithmetic and completion conditions of an abstract trace after the probes. Rejection anywhere in that trace rules out a successful publication. The model takes each reply's acceptance flag as given. It does not verify the engine, files, register allocation, x86 instructions or OS behavior.

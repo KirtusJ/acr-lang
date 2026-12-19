@@ -41,6 +41,8 @@ Install the [Rust prerequisites](../rust/README.md). Run each command separately
 python -O tests/reference.py
 python -O bench/authorship/grade.py
 python -O tests/flow.py
+python -O tests/fold.py
+python -O tests/sequence.py --full
 ```
 
 The [reference evaluator](../reference/README.md) is an implementation of the binary specification in its own right. The [Rust binding](../rust/README.md) calls the assembly engine. A test of the binding alone would exercise the same implementation twice.
@@ -76,3 +78,26 @@ python -O tests/dot_proof.py
 python -O tests/dot_mutations.py
 python -O tests/receipt7.py --live
 ```
+
+### Replaying the three B8 captures
+
+Run `python -O tests/receipt8.py` to recompute 177 replies from the executable specification, including all calls that process the file of 131,075 pairs. This calculation can take several minutes. It also checks 16 changes to the rounding program, source identities for the proof records, numerical coverage and 22 rejected changes to the guest records. It does not run the entire native test matrix.
+
+For a live comparison, complete the Windows build, configure [Rust](../rust/README.md) and [Lean](../proof/README.md), and install Unicorn and pyelftools in the Python environment used by the tests. Start each command only after its predecessor exits successfully. The helpers share build products. Replace `WORK` with your [PCP-OS lab](../pcpos/README.md) directory.
+
+```powershell
+.\cmd\tree.cmd
+python -O tests/tree.py
+python -O tests/saturate.py
+python -O tests/reference.py --work WORK
+python -O tests/fold.py --work WORK
+python -O tests/fold_context.py
+python -O tests/round32.py --full --work WORK
+python -O tests/fold_proof.py
+python -O tests/round_faults.py
+python -O tests/round_proof.py
+python -O tests/sequence.py --full
+python -O tests/receipt8.py --live
+```
+
+The live check compares the local binaries with those recorded, including the independently compiled Rust evaluator. It accepts variability in guest timing messages and verifies the local serial digest against the corresponding local report. Investigate any executable mismatch even if every answer agrees.

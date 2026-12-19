@@ -108,7 +108,7 @@ def predictions():
     yield "flow-live",*flow_cases()
 
 
-def validate(name,doc,launch,meta,lines):
+def validate(name,doc,launch,meta,lines,evaluator=EVALUATOR):
     need(len(launch)==4 and re.fullmatch("[0-9a-f]{64}",launch[0]) is not None,"launch")
     need(MACHINE["kernel"]+" (measured; equal" in launch[1],"measured kernel")
     app=re.fullmatch(r"starting Research \(([1-9][0-9]*) bytes, SHA-256 ([0-9a-f]{64})\)",launch[2])
@@ -120,7 +120,7 @@ def validate(name,doc,launch,meta,lines):
                  application_exit=0,emulator_exit=0)
     want=dict(meta,elf=app[2])
     if name=="reference":
-        want.update(guest=guest,dll=doc["dll"],rustc=doc["rustc"],reference=EVALUATOR)
+        want.update(guest=guest,dll=doc["dll"],rustc=doc["rustc"],reference=evaluator)
     else:
         want.update(guest)
     need(eq(doc,want),"capture "+name)
