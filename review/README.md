@@ -11,7 +11,7 @@
 | [B1](B1.md) | Do bounded control and staged output cover larger algorithms? | [Plan](B1-plan.md) · [Comparison](../evidence/b1/) |
 | [B0](B0.md) | Can a binary-only scalar engine run on the host and in PCP-OS? | [Design](design.md) · [Original records](../evidence/b0/) |
 
-[Integration plan](integration-plan.md) sets the next Lean, Rust, I/O and performance checks. [External findings and Tidebird](outside1.md) record program replay and challenges to the language design. [Reference systems](precedents.md) place the design in context. The [benchmark guide](../bench/README.md) separates measured comparisons from proposed ones. Use the relevant Git tag for a historical source tree. Later documentation may use current filenames for the same bytes.
+[Integration plan](integration-plan.md) sets the next Lean, Rust, I/O and performance checks. [External findings and Tidebird](outside1.md) record program replay and challenges to the language design. [Arcade](arcade.md) tests a complete game and a delayed pause. [Reference systems](precedents.md) place the design in context. The [benchmark guide](../bench/README.md) separates measured comparisons from proposed ones. Use the relevant Git tag for a historical source tree. Later documentation may use current filenames for the same bytes.
 
 ## A small local replay
 

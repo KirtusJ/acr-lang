@@ -1,0 +1,20 @@
+{
+  "commit": "3068a5df7682c61cc92c9cadc00d221e21f23227",
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "images": {
+    "move": "614086bc34a8bb6a688fc68e25c6d9e7bdb100a8eb7ccfd8fbece8d471381342",
+    "raster": "855166aaa5fbcd50f17f86136a56bd8e8e62b20ece47c0f253e8e8dae6ae60c1",
+    "snake": "e8e4964a9bf9daf43e57b83fffb38d01d28507c2542f3a2837424c2ff9e1de19"
+  },
+  "turns": "432c09ffcde132cb889be3035254e2b54f18df822b89c57b5b112872cafcbc0d",
+  "elf": "a0fc91e871a21c33bcce848d05b4af3f53b1d39c34836b4aa8acb5a2901b70ea",
+  "trace": "a5b0235992bf486293ad14f90d2cbb72ace3ff8f56848c01298169cf0e25dfab",
+  "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "serial_sha256": "d3628532f23fc5f384092c15721cc1cbf8f1d453385b1cf255e061a189372319",
+  "application_exit": 0,
+  "emulator_exit": 0,
+  "network": false
+}
