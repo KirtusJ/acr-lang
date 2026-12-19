@@ -57,3 +57,20 @@ python -O tests/lean6.py
 The [evidence directory](../evidence/README.md) groups measurements by fixture identity. The numeric suffix of a receipt script identifies the corresponding set of artifacts. Comparing a stored record with a prediction, rebuilding an executable and starting a fresh guest are three distinct checks. A match is useful for detecting a regression. It does not authenticate who ran a program or prove the absence of other failures.
 
 The x86-64 engine trusts memory mapping, alignment, stable exclusive ownership, calling convention and correct execution by the processor. Validation consumes work even at zero budget. No test supplies a bound on elapsed time, a general proof of assembly refinement, a fault-tolerance guarantee or deployment certification.
+
+### Replaying the seven B7 captures
+
+Run `python -O tests/receipt7.py` for a local check using the executable specification. It regenerates the 283 replies, including every call on the 1 MiB flow input. It checks the recorded digests and the numerical summaries but does not rebuild an executable or repeat the expanded numerical trials. The calculation can take several minutes. The record includes the launch and completion lines and the digest of each serial log. Full serial logs stay with the machine running a live test.
+
+To compare a local build and actual [PCP-OS boots](../pcpos/README.md), use the b7 checkout, the same Rust, LLVM and Lean toolchains as the records and the build commands above. Replace `WORK` with the local guest directory. The last command also checks the seven new serial logs, matching executable identities and the local numerical reports. A different toolchain may produce a different binary even when the replies agree.
+
+```text
+python -O tests/develop.py --work WORK
+python -O tests/source.py --work WORK
+python -O tests/reference.py --work WORK
+python -O tests/flow.py --work WORK
+python -O tests/dot32.py --full --work WORK
+python -O tests/dot_proof.py
+python -O tests/dot_mutations.py
+python -O tests/receipt7.py --live
+```

@@ -1,0 +1,44 @@
+{
+  "flow": [
+    "b54f9f61ee822fb50c4b5fad56ed10fc128543ec75847555805899d9997270b2",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (80584 bytes, SHA-256 194de2b632cb1abdfd47d6fd684d7a8a89c96294bb1f07639cddc7e207d6441a)",
+    "Research ended DONE: exit 0 after 3 s; 31 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 275 pages at the end, 0 of them the display's, 0 both writable and executable; 281 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "reference": [
+    "a3aac8cf27f320bce7b1e590c0818b95c4c9213c845218b86a71d6e26ab8a6e7",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (48376 bytes, SHA-256 1dc54b9a04e86e61ba892080a7dcb5ef2c58ba11533a46d3178adf5d3e3d52ec)",
+    "Research ended DONE: exit 0 after 0 s; 39 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 266 pages at the end, 0 of them the display's, 0 both writable and executable; 272 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "run_c32": [
+    "c25962db20c2bd6275897e11ce3450a79ef1ba0cdf8dd32316da17c2998b99ad",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (38400 bytes, SHA-256 ec159f1ce3b17bc2a65a679e573a2c6bac7b516b9e950a528b52303c9710af8e)",
+    "Research ended DONE: exit 0 after 0 s; 46 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 265 pages at the end, 0 of them the display's, 0 both writable and executable; 271 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "run_census": [
+    "1157548fc7e62798ff3ce2c559529dc2676d2dd825484c7dff0ff9874a11d877",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (38400 bytes, SHA-256 6882977c35802c0235d15ef579e7da9aba0a7c1c6605577d6bc7e545ca215297)",
+    "Research ended DONE: exit 0 after 0 s; 43 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 265 pages at the end, 0 of them the display's, 0 both writable and executable; 271 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "run_dot32": [
+    "bf45f8d46ab59bdf82fa01868a9b71e26a3b85ad10ec827b470b9e3128cabc6d",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (42496 bytes, SHA-256 6cce3d1fe4abaab2fec6c851017a108ba5aa3228b9245b7528754445dafd9af0)",
+    "Research ended DONE: exit 0 after 0 s; 62 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 266 pages at the end, 0 of them the display's, 0 both writable and executable; 272 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "run_rewrite": [
+    "7fe4e625a68841e5337470381b991a5abc0e2a5b4823047ffb5b12d240621c9b",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (34304 bytes, SHA-256 f363adc544748f69b2ea4e9ca83c3152a2ab299badc4ae8a10e313e1a729bd2c)",
+    "Research ended DONE: exit 0 after 0 s; 23 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 264 pages at the end, 0 of them the display's, 0 both writable and executable; 270 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ],
+  "run_rust32": [
+    "d06785ea3bf795bd8e4dc87d73e8891faf558aac825a9830a97e13e9d33e4bfd",
+    "running image (code and read-only data), SHA-256: 52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550 (measured; equal to the value the loader named)",
+    "starting Research (38400 bytes, SHA-256 16bc36be463a951bdf9da3dad91015d63d7512b1abe00c747edc467ff120ae8d)",
+    "Research ended DONE: exit 0 after 0 s; 46 system calls; 0 frames shown (0.0 a second); the processor idled 0% of the time; 0 ms of sound played, the device ran out of sound 0 time(s); 0 music register writes so far, the latest 0 ms late; 265 pages at the end, 0 of them the display's, 0 both writable and executable; 271 frames given back, 50176 free before and 50176 after; the store holds 0 file(s), 0 bytes"
+  ]
+}
