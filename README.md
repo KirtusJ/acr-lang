@@ -1,8 +1,10 @@
-# ACR Lang
+# Emperor
 
-ACR Lang is an experimental, general-purpose binary language for bounded computations. Programs are bytes. Names in the documentation describe operations for reviewers and tool authors. There is no source language to parse.
+Emperor is an experimental, general-purpose binary language for bounded computations. Its name comes from the emperor penguin. Programs are bytes. Names in the documentation label operations for reviewers and tool authors. There is no source language to parse.
 
-The intended starting point is an x86-64 implementation in assembly, a small independent definition of the machine and binary examples shared between a host and PCP-OS. An application of [ACR Core](https://github.com/KirtusJ/acr-protocol) will exercise the language without giving the application special instructions or authority.
+The project began as ACR Lang. The repository address, `.acr` extension and wire format remain stable. ACR Core is a distinct review protocol and one application of the language.
+
+The x86-64 engine is written in assembly. The host and PCP-OS use the same engine bytes and examples. A separate executable definition supports testing. The [ACR Core](https://github.com/KirtusJ/acr-protocol) examples use ordinary instructions and cannot authorize action.
 
 **Baseline B3** tests a separate 2325-byte engine with packed operand validation. [Lean statements, PCP-OS results and timing controls](review/B3.md) include an apparent slowdown reproduced by moving the request buffer within a single implementation.
 

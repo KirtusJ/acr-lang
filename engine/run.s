@@ -1,4 +1,4 @@
-# ACR Lang 1.0. Entry and write-set in spec/abi.md.
+# Emperor 1.0. Entry and write-set in spec/abi.md.
 # Assembly is the full executor. No imports, callbacks or embedded addresses.
 .intel_syntax noprefix
 .text

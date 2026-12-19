@@ -120,7 +120,7 @@ def monitor(proc):
     return stop
 
 
-def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0):
+def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0, capture=None):
     vm = work / "vm"
     fw = vm / "firmware"
     qemu = Path(os.environ.get("ACR_QEMU", work/"tools/qemu/qemu-system-x86_64.exe"))
@@ -130,7 +130,7 @@ def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0):
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
         wd = Path(tmp)
         prepare(wd, vm, elf)
-        cmd = [qemu, "-name", "ACR Lang", "-L", fw, "-machine", "q35", "-accel", "tcg",
+        cmd = [qemu, "-name", "Emperor", "-L", fw, "-machine", "q35", "-accel", "tcg",
                "-cpu", "max", "-smp", "1", "-m", "256",
                "-drive", "if=pflash,unit=0,format=raw,readonly=on,file=" + str(firmware),
                "-drive", "if=pflash,unit=1,format=raw,file=vars.fd",
@@ -171,6 +171,12 @@ def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0):
     need(text.count(f"Research ended {exit_label}: exit {expected_exit} ") == 1 and
          text.count("Research ended ") == 1 and "ended FAULT" not in text, "guest exit")
     lines = [s for s in text.splitlines() if label in s]
+    if capture is not None:
+        need(type(capture) is int and capture > 0 and len(lines) == capture, "capture length")
+        need(trace is None and all(s.startswith(label) for s in lines), "unexpected line")
+        return dict(iso_disk=DISK, kernel=KERNEL, firmware=digest(firmware),
+                    qemu=digest(qemu), serial_sha256=digest(serial), responses=lines,
+                    application_exit=expected_exit, emulator_exit=proc.returncode, network=False)
     if trace is not None:
         need(lines == [trace], "unexpected trace")
         return dict(iso_disk=DISK, kernel=KERNEL, firmware=digest(firmware),
