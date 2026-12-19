@@ -1,0 +1,28 @@
+{
+  "evaluators": [
+    "x86",
+    "spec",
+    "rust"
+  ],
+  "state": {
+    "cases": 1916,
+    "bytes": 408,
+    "sha256": "4a9ad8c1f7c9f6f7fd268ffe1ccce8a254a04ef718f1ef09539a3d5cf13e2c88",
+    "steps": 1210
+  },
+  "weight": {
+    "cases": 1916,
+    "bytes": 496,
+    "sha256": "48cc1fccfab75b2d73a5180f2cecbb220e15afd48ecfceb1265640b4c9f5879c",
+    "steps": 1298
+  },
+  "pcpos": {
+    "tile_cases": 158,
+    "total": 292,
+    "elf": "30f3ea315dda83bcabb53e7aa5304a2b2d6ee1889f482ea300e91dc5e0244fc8",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "serial_sha256": "8c98cf4fc3621c622c1cd8bf4034a574f5cf6975057f0ae5bf76d53ada2a1413",
+    "application_exit": 0,
+    "emulator_exit": 0
+  }
+}

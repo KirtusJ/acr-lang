@@ -1,0 +1,18 @@
+{
+  "bytes": 984,
+  "sha256": "9f11451ae8b3ec84bde63061888c8204e5063b19d08c4137c90b68a998ebdc69",
+  "bound": 832,
+  "valid": 108976,
+  "invalid": 9,
+  "differential": 8976,
+  "rust": true,
+  "guest": {
+    "cases": 105,
+    "total": 239,
+    "elf": "341d90160f6f8bf82c0c8062f0d598d8a6cf3ec3e3a8a6473d3efb8981206448",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "serial_sha256": "463d37b59871e2c69e8d91d2bb0e80ab63111a9bed156569a7b3692da2faa023",
+    "application_exit": 0,
+    "emulator_exit": 0
+  }
+}
