@@ -52,6 +52,8 @@ Expect status 32 at byte 24 and no published value. The [runner guide](cmd/READM
 | Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
 | Library | Provides checked binary routines and a stateful stream consumer | [Pilot](library/README.md) · [Streams](library/stream/README.md) |
 | Program construction | Builds, checks and runs a family of checked adders | [Example](examples/construct/README.md) · [B6 evidence](review/B6.md) |
+| Development tools | Examines, edits and interprets files with an existing runtime | [Binary tools](examples/develop/README.md) · [C and Rust fragments](examples/source/README.md) |
+| Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
 | Lean | Checks byte-level contracts for bit selection and adder construction | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [Replay](proof/README.md) |
 | PCP-OS | Runs one image over supplied inputs and prints the complete results | [Guest runner](pcpos/run.s) · [Replay](review/B4.md) |
