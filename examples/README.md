@@ -1,6 +1,6 @@
 # Emperor programs
 
-The `.emp` files are complete images. The [direct programs](direct/README.md) were supplied as bytes. [Tests](../tests/examples.py) regenerate the three small examples below numerically and check their content. Diagnostic offsets point into the file.
+The `.emp` files are complete images. The [construction example](construct/README.md) shows how one program can produce another and a separate program can check the result. The [direct programs](direct/README.md) were supplied as bytes. [Tests](../tests/examples.py) regenerate the three small examples below numerically and check their content. Diagnostic offsets point into the file.
 
 | Image | Input | Successful execution | What the result means |
 |---|---|---|---|

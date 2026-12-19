@@ -50,8 +50,10 @@ Expect status 32 at byte 24 and no published value. The [runner guide](cmd/READM
 |---|---|---|
 | Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) |
 | Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
+| Library | Provides checked binary routines and a stateful stream consumer | [Pilot](library/README.md) · [Streams](library/stream/README.md) |
+| Program construction | Builds, checks and runs a family of checked adders | [Example](examples/construct/README.md) · [B6 evidence](review/B6.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
-| Lean | Checks a byte-level contract for the lowest-set-bit example | [Statement](proof/Claim.lean) · [Replay](proof/README.md) |
+| Lean | Checks byte-level contracts for bit selection and adder construction | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [Replay](proof/README.md) |
 | PCP-OS | Runs one image over supplied inputs and prints the complete results | [Guest runner](pcpos/run.s) · [Replay](review/B4.md) |
 | Bare metal experiment | Runs a cooperative scheduler after exiting boot services in QEMU | [Original](review/B2.md) · [Current](review/B5.md) |
 | Verification | Compares reference behavior, machine results and selected Lean statements | [Checks](review/README.md) · [Limitations](review/parent.md) |

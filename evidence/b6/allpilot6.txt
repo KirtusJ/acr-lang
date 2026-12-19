@@ -1,0 +1,21 @@
+z3 span_ok  proved for every input
+z3 sat_add  proved for every input
+z3 sat_mul  no verdict
+leaf mutants: {"refused by the L0 check": 232, "rejected by the validator": 1269, "survived": 39, "wrong answer in the harness": 668}
+glue mutants: {"rejected by the validator": 1107, "survived": 68, "wrong answer from the image": 745}
+      15  budget and length requests
+      47  crc chain calls
+     137  decoder stream calls
+      30  encoder to decoder chains
+   71477  leaf harness requests
+       8  leaves statically checked
+    8073  library image requests
+      47  paste-site limit checks
+    1500  profile 0 leaf requests
+     768  replay vectors
+     456  single-bit frame changes
+     107  surviving mutants, all reviewed
+      37  verbatim splices
+       2  z3 proofs
+       1  z3 timeouts
+all checks hold

@@ -1,0 +1,78 @@
+{
+  "assumptions": {
+    "Emperor.Construct.chain": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.checked": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.checkerDecoded": [],
+    "Emperor.Construct.emitted": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.fixedWire": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.makerDecoded": [],
+    "Emperor.Construct.productDecoded": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.productWire": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Emperor.Construct.uniqueConstant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "constructAudit": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    "different maker",
+    "different checker",
+    "wrong value",
+    "changed dependencies",
+    "missing replay"
+  ],
+  "kernel": [
+    "skipping unsafe axiom List.mapTR.loop._at.Emperor.Construct.run._spec_1",
+    "skipping unsafe axiom Std.Format.joinSep._at._private.Construct.0.Emperor.Construct.reprResult.\u00ab_@\u00bb.Construct._hyg.1543._spec_4",
+    "skipping unsafe axiom Emperor.Construct.Machine.put._elambda_1",
+    "skipping unsafe axiom List.flatMapTR.go._at.Emperor.Construct.wire._spec_1",
+    "skipping unsafe axiom Emperor.Construct.initial._elambda_2",
+    "skipping unsafe axiom repr._at._private.Construct.0.Emperor.Construct.reprResult.\u00ab_@\u00bb.Construct._hyg.1543._spec_2",
+    "skipping unsafe axiom Emperor.Construct.initial._elambda_1",
+    "skipping unsafe axiom Prod.repr._at._private.Construct.0.Emperor.Construct.reprResult.\u00ab_@\u00bb.Construct._hyg.1543._spec_3",
+    "skipping unsafe axiom List.repr._at._private.Construct.0.Emperor.Construct.reprResult.\u00ab_@\u00bb.Construct._hyg.1543._spec_1",
+    "skipping unsafe axiom List.foldl._at._private.Construct.0.Emperor.Construct.reprResult.\u00ab_@\u00bb.Construct._hyg.1543._spec_5",
+    "skipping unsafe axiom List.hasDecEq._at._private.Construct.0.Emperor.Construct.decEqResult.\u00ab_@\u00bb.Construct._hyg.1256._spec_1",
+    "skipping unsafe axiom Emperor.Construct.Machine.put._elambda_2",
+    "checked Emperor.Construct.makerDecoded",
+    "checked Emperor.Construct.checkerDecoded",
+    "checked Emperor.Construct.emitted",
+    "checked Emperor.Construct.checked",
+    "checked Emperor.Construct.uniqueConstant",
+    "checked Emperor.Construct.productDecoded",
+    "checked Emperor.Construct.chain",
+    "checked Emperor.Construct.productWire",
+    "checked Emperor.Construct.fixedWire",
+    "local constants 647, skipped unsafe or partial 381"
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "sha256": {
+    "Construct.lean": "615a13b0f4a0565d5a758e048f82f5ca3db9fb921da686bd37e05b34e307c34b",
+    "ConstructClaim.lean": "802f16a1bf1de989d938f34484e0986756b7c3a289b9e3aeba86140f0a1cb65b",
+    "Replay.lean": "1e9290ab7448a333cd48fe2e4dc98e0330752cfefaa9ed42c2ba5349147de756",
+    "Replay6.lean": "4c3c72dc2c732cdd4a3309b0f35e2d416623f58e5327fc2cffa8f4f6bba08f0c",
+    "accept.emp": "822dfee13565a84aba4ae3fa69ed8cd4cf5d7d78513bfa96b45eb365eb01e00a",
+    "adder.emp": "8488315df3d4dd6ca3ea5651b4b5a83af9c7495aedad96d78b112f91bc309070"
+  }
+}

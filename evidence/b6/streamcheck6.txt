@@ -1,0 +1,20 @@
+charged cells          bytes records    plain     fast  BREAK est.   crc part
+spec/1.md code points   5524    5497   847904   519987      704814     254104
+                       per byte           153.5     94.1       127.6       46.0
+32-bit values           4001     812   376672   384198      358177     184046
+                       per byte            94.1     96.0        89.5       46.0
+64-bit values           4002     422   348995   353011      340887     184092
+                       per byte            87.2     88.2        85.2       46.0
+glue mutants: {"rejected by the validator": 1133, "survived": 26, "wrong answer or wrong step count": 825}
+      34  byte-accounting calls
+   18424  calls inside stream runs
+     328  calls inside transport chains
+     504  fragmented stream runs
+       2  images statically checked
+      16  pastes identical to the frozen pilot leaf
+     128  replay vectors
+       4  short-budget calls
+     566  single requests, each on both images
+      26  surviving mutants, all reviewed
+       4  transport chains through pilot frame_dec.emp
+all checks hold
