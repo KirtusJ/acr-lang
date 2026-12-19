@@ -20,6 +20,8 @@ Check the exit code after **each** command. Require a verdict of 1 on the second
 
 The counter returns 258, packed as `02 01 00 00 00 00 00 00`. The rewriter requests a single replacement of 42 by 13 at index zero. The last command runs the exported result. Reusing a destination fails.
 
+For program construction from an instruction sequence, try the [recipe packer](../../library/packer/README.md). It generates profile 0 and 1 images from a 256-byte input using the same file adapter.
+
 ## Binary contracts
 
 | Tool | Subject capacity | Other input | Published result | Static bound |

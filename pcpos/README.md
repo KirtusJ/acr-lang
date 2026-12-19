@@ -4,6 +4,7 @@ These assembly drivers run as guest programs in the x86-64 Research environment.
 
 | Driver | Observable result |
 |---|---|
+| [packer.s](packer.s) | Builds an image from a [binary recipe](../library/packer/README.md) in one mailbox, runs the product in a second and reports each reply |
 | [Single image](run.s) | Complete return records over supplied inputs |
 | [Stateful library](tally.s) | Every fragment inherits the previous state in the guest |
 | [Two-stage stream](flow.s) | Aggregate, step credit and attempt counts, with final publication checks |

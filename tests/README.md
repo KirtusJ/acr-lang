@@ -101,3 +101,7 @@ python -O tests/receipt8.py --live
 ```
 
 The live check compares the local binaries with those recorded, including the independently compiled Rust evaluator. It accepts variability in guest timing messages and verifies the local serial digest against the corresponding local report. Investigate any executable mismatch even if every answer agrees.
+
+## Programs that produce programs
+
+Use `python -O tests/receipt9.py` for an offline comparison of 180 recorded replies and nine budget witnesses. For a fresh run, follow the [packer verification instructions](../library/packer/verification.md). These include both the native-versus-Rust comparisons and the steps to generate new guest observations. The archived evidence does not substitute for a local build.

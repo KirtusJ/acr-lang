@@ -29,3 +29,7 @@ Exit 0 means a successful invocation or help. Inspect the verdict as required by
 Use stable local input paths in a trusted directory. Do not supply arbitrary paths from an untrusted party. Opening a handle can have effects before its type is known. Windows [device and namespace rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file) apply. The adapter trusts exclusive ownership and the OS, handles no device or network inputs and gives no power-loss guarantee. Direct file I/O avoids depending on shell redirection, whose treatment of native output [changed in PowerShell 7.4](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection).
 
 Try the [builder, checker and editor](../examples/develop/README.md) or [source interpretation experiment](../examples/source/README.md). Run `python -O tests/empdev.py` to exercise the built executable separately.
+
+## Generating a program
+
+The [recipe packer](../library/packer/README.md) takes a 256-byte request file. To run it in the working directory containing the built executables, follow the [square-root example](../library/packer/README.md#run-an-example). Use a fresh output name. A refusal from the producer may have engine status zero and a scalar above 256. Such a value is never an export length.

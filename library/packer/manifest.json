@@ -1,0 +1,34 @@
+{
+ "pack.emp": {
+  "W": 15386,
+  "bytes": 4368,
+  "cells": 544,
+  "depth": 9,
+  "input": 256,
+  "output": 256,
+  "sha256": "789d5c9271a04e18c266aa005f49355f70dd12b719da0c6701f62480500032c2"
+ },
+ "recipes": {
+  "be64": {
+   "request_sha256": "3b5710712250214ca64d98867750c8fff653e6fcfdff968b9f162e884a0c9927"
+  },
+  "ctz64": {
+   "request_sha256": "e3d0a6760a79e045de2fbfedd75ddacfa7cc80356d3339fc7984dfc73676deb4"
+  },
+  "isqrt64": {
+   "request_sha256": "c03f9e6f6538ac446b9cb81f7d68a7b4771e55f5e2adb9c662386ec1883ed036"
+  },
+  "sat_add64": {
+   "request_sha256": "85a1e51f2a1ec8170c062f113fef2a5ce9a99a591da05c55b41cf08e8b0f3ff5"
+  }
+ },
+ "reserved.emp": {
+  "W": 15784,
+  "bytes": 4640,
+  "cells": 578,
+  "depth": 9,
+  "input": 256,
+  "output": 256,
+  "sha256": "763120a25fe212aefc0cef710f003061930c4f64d35929118b6234c8d764fd87"
+ }
+}

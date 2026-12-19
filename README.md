@@ -56,13 +56,13 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) · [Optional dispatch tree](bench/dispatch.md) |
 | Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
 | Library | Provides checked binary routines and a stateful stream consumer | [Library](library/README.md) · [Streams](library/stream/README.md) |
-| Program construction | Builds and checks fixed templates | [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
+| Program construction | Builds a program from fixed templates or a binary recipe | [Recipe packer](library/packer/README.md) · [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
 | Files | Runs two stages over a file with one budget and a final publication check | [File adapter](cmd/empflow.md) · [Worked example](examples/flow/README.md) |
 | Fixed-width records | Folds a file into checked state and a final scalar | [File driver](cmd/empfold.md) · [Sequence gaps](examples/sequence/README.md) · [Numerical input](science/pairs.bin) |
 | Emperor Science | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](science/README.md) · [Rounding](science/round32.md) · [Cancellation input](science/cancellation.bin) |
 | Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
-| Lean | Checks selected byte-level contracts and opcode routing | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [x86-64 dispatch](proof/Dispatch.lean) · [Replay](proof/README.md) |
+| Lean | Checks selected byte-level contracts and opcode routing | [Integer square root](proof/IntegerRoot.lean) · [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [x86-64 dispatch](proof/Dispatch.lean) · [Replay](proof/README.md) |
 | PCP-OS | Runs binaries in a disposable guest and captures their replies | [Guest setup](pcpos/README.md) |
 | Firmware | Runs a cooperative scheduler after UEFI handoff in QEMU | [Virtual machine test](kernel/README.md) |
 | Verification | Checks program behavior, implementation agreement and selected mathematical statements | [Test guide](tests/README.md) · [Evidence index](evidence/README.md) |

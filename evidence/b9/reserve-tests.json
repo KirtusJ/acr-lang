@@ -1,0 +1,13 @@
+{
+  "image": "763120a25fe212aefc0cef710f003061930c4f64d35929118b6234c8d764fd87",
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "trace": "144c45fb2f30eb099962050476b3728db504766997f411acd6a7ade171242ea3",
+  "total": 26265,
+  "counts": {
+    "0": 2353,
+    "12": 2,
+    "32": 16,
+    "37": 23894
+  },
+  "header_and_operand_trials": 22528
+}

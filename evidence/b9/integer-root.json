@@ -1,0 +1,41 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "source": "47bbd5b8730104e618643ec28efad3aaa27b4777f6ebb8c4659c375bfd2aa00d",
+  "image": "51144d3b83d1630295bd3066570bcd648e5d4a8695c559b2b5092b2a584b4b92",
+  "bytes": 128,
+  "claims": [
+    "'Emperor.IntegerRoot.setBit' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.refineStep' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.solve' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.isqrt64' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.one' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.instructionLoop' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.program' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.IntegerRoot.layout' does not depend on any axioms",
+    "'Emperor.IntegerRoot.image' depends on axioms: [propext, Quot.sound]"
+  ],
+  "controls": [
+    [
+      "cap",
+      60,
+      "rejected"
+    ],
+    [
+      "end",
+      113,
+      "rejected"
+    ],
+    [
+      "return",
+      121,
+      "rejected"
+    ]
+  ],
+  "adverse": {
+    "at": 82,
+    "old": 0,
+    "new": 1,
+    "file": "rejected",
+    "paired": "rejected"
+  }
+}

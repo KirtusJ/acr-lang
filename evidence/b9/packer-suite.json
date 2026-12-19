@@ -1,0 +1,11 @@
+{
+  "plain": "789d5c9271a04e18c266aa005f49355f70dd12b719da0c6701f62480500032c2",
+  "reserved": "763120a25fe212aefc0cef710f003061930c4f64d35929118b6234c8d764fd87",
+  "counts": {
+    "pass": 25638,
+    "trap": 13628,
+    "other": 17
+  },
+  "vectors": 63,
+  "trace": "13125680518f700229604e782a98763fda6f7b6363c6accf40ff6a54cab4fd9f"
+}

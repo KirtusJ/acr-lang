@@ -47,3 +47,9 @@ The independent statement uses the model's encoders and evaluator. An error in t
 - [Bounds](Bounds.lean) checks address inequalities. [Control](Control.lean) bounds charges in an abstract control tree.
 - [Euclid](Euclid.lean) proves the 92-reduction result in the mathematical loop model.
 - [Predicates](Predicates.lean) checks bit-vector relations for the validator. [Direct](Direct.lean) treats reserve and credit with reduced input semantics. Both files use `bv_decide`. Inspect their dependencies by running `lean -s 32000 proof/Direct.lean` and `lean -s 32000 proof/Predicates.lean` from the root. Any `Lean.ofReduceBool` dependency requires trust in native Boolean reduction.
+
+## Integer square root
+
+[IntegerRoot.lean](IntegerRoot.lean) checks the [128-byte target](../library/packer/targets/isqrt64.emp) against a decoder for one fixed control layout. The `image` theorem gives the unsigned floor square root and a charge of 231 for the modeled execution. Its input is a natural number below $2^{64}$. The theorem assumes the numerical word has already been read correctly. General validation, short budgets and x86-64 execution are outside this proof.
+
+Run `python -O tests/integer_root.py` from the root with Lean 4.19.0. The test checks nine dependency reports, compares the bytes on disk and requires five rejected changes. See [coverage](../library/packer/verification.md) and the [proof record](../evidence/b9/integer-root.json).
