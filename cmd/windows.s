@@ -175,7 +175,11 @@ start:
     ud2
 .balign 16
 engine:
+.ifdef EMP_TREE
+    .incbin "out/tree.bin"
+.else
     .incbin "out/compact.bin"
+.endif
 
 .bss
 .balign 16

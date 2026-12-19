@@ -1,0 +1,91 @@
+{
+  "proof": "6316e983f2285b50e1fd41a5a41c462836f72a004b2866b59d944376a5ba72cc",
+  "engines": {
+    "compact": {
+      "bytes": 2325,
+      "sha256": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+      "windows": [
+        651,
+        855,
+        1971,
+        2024
+      ],
+      "targets": {
+        "return": 1171,
+        "const": 855,
+        "put": 1159,
+        "high": 864,
+        "get8": 882,
+        "get64": 904,
+        "plus": 940,
+        "minus": 954,
+        "product": 968,
+        "divide": 982,
+        "remainder": 1001,
+        "and": 1023,
+        "or": 1031,
+        "xor": 1036,
+        "left": 1041,
+        "right": 1074,
+        "eq": 1089,
+        "lt": 1107,
+        "select": 1125,
+        "require": 1142,
+        "Lif": 2024,
+        "Ljump": 2043,
+        "Lend": 2132,
+        "Lrepeat": 2082,
+        "Lmemory": 2191,
+        "inconsistent": 1216
+      },
+      "transfers": 512
+    },
+    "tree": {
+      "bytes": 2426,
+      "sha256": "112aabc35484e264dec8be32b5b3119d984746f48373ce1a3944e9aedc58b763",
+      "windows": [
+        651,
+        956,
+        2072,
+        2125
+      ],
+      "targets": {
+        "return": 1272,
+        "const": 956,
+        "put": 1260,
+        "high": 965,
+        "get8": 983,
+        "get64": 1005,
+        "plus": 1041,
+        "minus": 1055,
+        "product": 1069,
+        "divide": 1083,
+        "remainder": 1102,
+        "and": 1124,
+        "or": 1132,
+        "xor": 1137,
+        "left": 1142,
+        "right": 1175,
+        "eq": 1190,
+        "lt": 1208,
+        "select": 1226,
+        "require": 1243,
+        "Lif": 2125,
+        "Ljump": 2144,
+        "Lend": 2233,
+        "Lrepeat": 2183,
+        "Lmemory": 2292,
+        "inconsistent": 1317
+      },
+      "transfers": 512
+    }
+  },
+  "claims": [
+    "'Emperor.Dispatch.compact_dispatch' depends on axioms: [propext, Quot.sound]",
+    "'Emperor.Dispatch.tree_dispatch' depends on axioms: [propext, Quot.sound]"
+  ],
+  "negative": 3,
+  "executable": "675d77383c12dda03289f00f4b149573b52204754a127b25521669c95f385c53",
+  "emulations": 133,
+  "processes": 332
+}

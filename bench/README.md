@@ -2,6 +2,8 @@
 
 A step is one instruction fetched by the Emperor engine. It is not one processor instruction or a unit of time. Validation scans the entire image before any steps are charged. Command startup, file I/O, calls into the engine, output handling and computation should be measured separately.
 
+[Varied-input dispatch measurements](dispatch.md) cover the standard runner and an optional comparison tree. They include scientific workloads, 32 placements and a separate check of the two machine-code dispatch sequences.
+
 ## Dispatch and validation
 
 Each row compares paired runs of two implementations on the same Windows x64 host. The reference uses an ordered sequence of opcode comparisons. The alternative uses a tree of direct branches. Each invocation validates the program and clears private storage. Ratios below 1 favor the alternative. The middle half contains the 25th through 75th percentiles of 280 paired ratios.

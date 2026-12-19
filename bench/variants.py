@@ -61,7 +61,7 @@ def generate(name):
                      f"    cmp ecx, 0x30\n    jb .Lunit\n    cmp ecx, 0x40\n"
                      f"    jae {fast}\n    jmp .block\n.Lunit:")
     if name in ("tree","combined","split","bounded"):
-        begin = s.index("    test r11d, r11d\n")
+        begin = s.index(".ifdef EMP_TREE\n")
         finish = s.index(".const:\n",begin)
         s = s[:begin]+dispatch()+s[finish:]
     if name in ("defer","combined","split","bounded"):

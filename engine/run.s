@@ -183,6 +183,9 @@ acr_run:
     and r10d, 15
     mov rax, [rdi + r9*8]
     mov rcx, [rdi + r10*8]
+.ifdef EMP_TREE
+    .include "engine/tree.inc"
+.else
     test r11d, r11d
     jz .return
     cmp r11d, 1
@@ -227,6 +230,7 @@ acr_run:
     jmp .extended
 .else
     jmp .inconsistent
+.endif
 .endif
 .const:
     mov eax, [rbp + rsi + 4]

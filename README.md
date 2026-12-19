@@ -53,7 +53,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 
 | Path | What it does | Start here |
 |---|---|---|
-| Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) |
+| Engine | Validates and executes a binary in private working memory | [Assembly](engine/compact.s) · [ABI](spec/abi.md) · [Optional dispatch tree](bench/dispatch.md) |
 | Programs | Allocates slots, updates balances, sorts bytes and schedules jobs | [Examples](examples/README.md) |
 | Library | Provides checked binary routines and a stateful stream consumer | [Library](library/README.md) · [Streams](library/stream/README.md) |
 | Program construction | Builds and checks fixed templates | [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
@@ -61,7 +61,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Emperor Science | Accumulates finite binary32 products exactly with a 592-bit integer | [Numerical contract](science/README.md) · [Cancellation input](science/cancellation.bin) |
 | Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
-| Lean | Checks byte-level contracts for bit selection and adder construction | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [Replay](proof/README.md) |
+| Lean | Checks selected byte-level contracts and opcode routing | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [x86-64 dispatch](proof/Dispatch.lean) · [Replay](proof/README.md) |
 | PCP-OS | Runs binaries in a disposable guest and captures their replies | [Guest setup](pcpos/README.md) |
 | Firmware | Runs a cooperative scheduler after UEFI handoff in QEMU | [Virtual machine test](kernel/README.md) |
 | Verification | Checks program behavior, implementation agreement and selected mathematical statements | [Test guide](tests/README.md) · [Evidence index](evidence/README.md) |
