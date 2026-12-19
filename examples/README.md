@@ -10,6 +10,8 @@ The .acr files in this directory are complete images. No text compilation is req
 
 See [profile 1 programs](profile1.md) for arithmetic, sorting, ordered records and whole-pair tests.
 
+B2 adds [cursor.acr](cursor.acr) and [rollback.acr](rollback.acr) for [scheduling and failure checks](../review/B2.md) without changing the language.
+
 ## Two limited applications of ACR Core
 
 For the universal claim that every unsigned byte has a representable byte successor, replay the second program on all 256 inputs. It returns zero only at 255. That is a counterexample. Substitution of 254 fails the witness test. Both invocations execute successfully. Only the values differ.

@@ -120,7 +120,7 @@ def monitor(proc):
     return stop
 
 
-def boot(work, elf, limit=120, label="AL0 PAIRS"):
+def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0):
     vm = work / "vm"
     fw = vm / "firmware"
     qemu = Path(os.environ.get("ACR_QEMU", work/"tools/qemu/qemu-system-x86_64.exe"))
@@ -166,8 +166,16 @@ def boot(work, elf, limit=120, label="AL0 PAIRS"):
     text = serial.read_text(encoding="utf8", errors="replace")
     need(KERNEL + " (measured; equal" in text, "kernel identity")
     need(digest(elf) in text, "application identity")
-    need(text.count("Research ended DONE: exit 0") == 1 and "ended FAULT" not in text, "guest exit")
+    need(type(expected_exit) is int and expected_exit in (0, 1), "unsupported guest expectation")
+    exit_label = "FAILED" if expected_exit else "DONE"
+    need(text.count(f"Research ended {exit_label}: exit {expected_exit} ") == 1 and
+         text.count("Research ended ") == 1 and "ended FAULT" not in text, "guest exit")
     lines = [s for s in text.splitlines() if label in s]
+    if trace is not None:
+        need(lines == [trace], "unexpected trace")
+        return dict(iso_disk=DISK, kernel=KERNEL, firmware=digest(firmware),
+                    qemu=digest(qemu), serial_sha256=digest(serial), trace=lines[0],
+                    application_exit=expected_exit, emulator_exit=proc.returncode, network=False)
     need(len(lines) == 1, "guest report")
     seen = lines[0].split(label)[1].split()
     expected = [d.hex() for d, ok in projections.pairs() if ok]

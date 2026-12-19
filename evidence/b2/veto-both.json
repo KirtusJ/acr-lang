@@ -1,0 +1,25 @@
+{
+  "engine": "69b600e5a1a71b41ddd6401faaf5f76ebb8dfbc8c388fcaf2f312b4a88cb5e2a",
+  "elf": "2d52a1ebcfc6077a2b18a7a5b5fc635f1a6fbc59925668a1d81ca6c280edaf3a",
+  "efi": "08ac84d5d4562c1de9e4ad213c5ce9e471ccca218add189fe26e83f1ff40030f",
+  "policy": "1226de64a5a11a27bd2cf8c4d485e84a4ac613bbb888cb38fafb7b8b8af00922",
+  "uefi": {
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "template": "ed96de34e0c58336a1f6b4b737f47e8b04edf3efd545e4e6d0558d0a88997968",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "emulator_exit": 35,
+    "network": false,
+    "trace": "XAL2 01_______\n"
+  },
+  "pcpos": {
+    "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "serial_sha256": "35cdfb4555a7f63f5b10f8b98bebf784160354776e3c2412bda2e4411fb524ef",
+    "trace": "AL2 01_______",
+    "application_exit": 1,
+    "emulator_exit": 0,
+    "network": false
+  }
+}
