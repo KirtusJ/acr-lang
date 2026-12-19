@@ -1,0 +1,130 @@
+[
+  [
+    "smaller",
+    0,
+    16,
+    0,
+    "Return the smaller of the two input words.",
+    "raw"
+  ],
+  [
+    "larger",
+    0,
+    16,
+    0,
+    "Return the larger of the two input words.",
+    "fields"
+  ],
+  [
+    "ceiling",
+    0,
+    16,
+    0,
+    "Return ceil(a / b) for the two input words. If b is zero, trap 34. Do not overflow for large a.",
+    "fields"
+  ],
+  [
+    "average",
+    0,
+    16,
+    0,
+    "Return floor((a + b) / 2) for the two input words. Do not overflow even when both input words are maximal.",
+    "raw"
+  ],
+  [
+    "past",
+    0,
+    24,
+    0,
+    "Return 1 if [a, a+b) fits in a buffer of length c, otherwise 0. Require a <= c even when b is zero. Overflowing sums never fit. No traps.",
+    "raw"
+  ],
+  [
+    "aligned",
+    0,
+    16,
+    0,
+    "Round a up to the closest multiple of 8 greater than or equal to a. Return it if representable and at most b. Otherwise trap 37, including on overflow.",
+    "fields"
+  ],
+  [
+    "rotl",
+    0,
+    16,
+    0,
+    "Rotate the first word left by the second word modulo 64, returning one word. Discard bits as needed without trapping.",
+    "fields"
+  ],
+  [
+    "rotr",
+    0,
+    16,
+    0,
+    "Rotate the first word right by the second word modulo 64, returning one word. Discard bits as needed without trapping.",
+    "raw"
+  ],
+  [
+    "sum",
+    1,
+    32,
+    0,
+    "The input is 32 arbitrary bytes. Return the sum of those bytes.",
+    "fields"
+  ],
+  [
+    "nonzero",
+    1,
+    32,
+    0,
+    "The input is 32 arbitrary bytes. Return the count of its nonzero bytes.",
+    "raw"
+  ],
+  [
+    "reverse",
+    1,
+    16,
+    16,
+    "The input is 16 arbitrary bytes. Write them in reverse byte order and return 16.",
+    "raw"
+  ],
+  [
+    "pair",
+    1,
+    16,
+    16,
+    "The input is 16 arbitrary bytes. Swap every adjacent pair (positions 0 and 1, then 2 and 3, etc.) in output, and return 16.",
+    "fields"
+  ],
+  [
+    "first",
+    1,
+    32,
+    0,
+    "Return the first index of a 0xFF byte in the 32-byte input, or 32 if absent. Indices start at zero.",
+    "fields"
+  ],
+  [
+    "last",
+    1,
+    32,
+    0,
+    "Return the last index of a zero byte in the 32-byte input, or 32 if absent. Indices start at zero.",
+    "raw"
+  ],
+  [
+    "exclude",
+    1,
+    16,
+    16,
+    "Compact a 16-byte input by omitting every zero byte. Emit survivors in their original order followed by zero padding to length 16. Return number of survivors.",
+    "raw"
+  ],
+  [
+    "even",
+    1,
+    16,
+    16,
+    "Compact a 16-byte input to keep only bytes whose unsigned values are even (including zero). Emit survivors in order and zero pad to length 16. Return number of survivors.",
+    "fields"
+  ]
+]
