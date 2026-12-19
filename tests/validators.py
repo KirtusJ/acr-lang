@@ -67,7 +67,7 @@ def field_checks():
 
 
 def bad_images():
-    # Fable identified two gaps in a separate experimental B0 suite.
+    # Regression cases for validation coverage.
     yield "N zero", image(), Result(6, 8)
     for n in (6, 12, 1024):
         good = [cell(1)] * (n-1) + [cell(0)]

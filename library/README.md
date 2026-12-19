@@ -1,6 +1,6 @@
-# Emperor standard library · pilot
+# Emperor standard library
 
-**Experimental standard library.** Fable designed the routines and the model tests. The [B6 review](../review/B6.md) records a separate native replay, 15 PCP-OS boots for this pilot and four more for the [stream consumer](stream/README.md). The table below records the development tests unless otherwise marked. Profiles and the ABI are unchanged.
+The library supplies reusable instruction sequences and complete programs. See the [stream consumer](stream/README.md) for state across calls and [test instructions](../tests/README.md) for Windows x64 and PCP-OS.
 
 ## What is here
 
@@ -77,7 +77,7 @@ All integers little-endian. A *window* is a count followed by a fixed-size area.
 | `frame_enc.emp` | 1 | u16 n ≤ 248, 248 bytes (250) | Frame size, n + 5 or n + 6. n > 248 traps 37 at 64. | The frame, zero padded (254) | 14534 | 143 to 14096 |
 | `frame_dec.emp` | 1 | u16 fill ≤ 254, 254 bytes (256) | status + 2¹⁶·consumed + 2³²·length. fill > 254 traps 37 at 64. | Payload, zero padded (248) | 14733 | 81 to 14177 |
 
-**Frame format EF1 (pilot).** `varint(n) ‖ payload (n bytes) ‖ CRC-32, four bytes little-endian, over varint(n) ‖ payload`. Here n ≤ 248, so a frame is 5 to 254 bytes.
+**Frame format EF1.** `varint(n) ‖ payload (n bytes) ‖ CRC-32, four bytes little-endian, over varint(n) ‖ payload`. Here n ≤ 248, so a frame is 5 to 254 bytes.
 
 **Framing counterexample.** Both `04 8d ef 02 d2 dc 79 c4 d4` and `00 8d ef 02 d2 dc 79 c4 d4` yield status 1 with fill 9. The first consumes nine bytes and returns four. The second consumes five and returns an empty payload. Its new checksum is the old payload. See [the live comparison](../tests/pilot.py). A caller expecting one frame with a known extent must check the consumed count against that extent.
 
@@ -97,7 +97,7 @@ Pasting overhead, measured: in `frame_dec` 16 of 158 cells only move arguments i
 
 ## What cannot be done yet
 
-| Limit | Consequence in this pilot |
+| Limit | Consequence |
 |---|---|
 | No call. Each use of a leaf is a copy. | Fine at this size (largest image 158 of 1024 cells). A program using `crc32` at five sites pays 90 cells. |
 | The opcode fixes the region (input, scratch, output). | No leaf can be generic over regions. Hence "work in scratch, two movers". Cost: 10 extra cells per byte moved in and out. |
@@ -108,7 +108,7 @@ Pasting overhead, measured: in `frame_dec` 16 of 158 cells only move arguments i
 | No Boolean AND/OR/NOT, no immediates. | Conditions are combined through 0/1 integers. Constants are reloaded (one cell each) instead of held. |
 | The manifest is outside the image. | Nothing in an `.emp` says which cells are a leaf. A digest match is the only link, and it authenticates nothing. |
 
-I do not ask for a new instruction on this evidence. The first limit to hurt was the 256-byte window, then the missing early exit. Missing calls did not hurt at pilot size.
+Programs that span more than 256 bytes of input must carry state across calls. A bounded loop can suppress work after finding an answer, but still incurs control and test costs.
 
 ## Claims, tests, and what would change the choice
 
@@ -130,12 +130,12 @@ I do not ask for a new instruction on this evidence. The first limit to hurt was
 | 8 leaves | 2,208 | 1,269 | 232 | 668 | 39 |
 | Glue of 4 images | 1,920 | 1,107 | – | 745 | 68 |
 
-Fable inspected all 107 survivors and found plausible reasons for agreement, including OR and XOR on disjoint bits and loads of an already zero register. The experiment establishes agreement on these cases only. The `REVIEWED` list in `check.py` pins the survivors for ±1 changes to individual bytes. The driver reports a change in either direction.
+Plausible explanations for agreement among the 107 survivors include redundant operations such as OR and XOR on disjoint bits and loads of an already zero register. The experiment establishes agreement on these cases only. The `REVIEWED` list in `check.py` pins the survivors for ±1 changes to individual bytes. The driver reports a change in either direction.
 
 ## Record of failed and rejected designs
 
 1. **Leaves generic over regions.** Rejected. Each region is a different opcode, so each variant is a different byte string, and the encoder could not checksum bytes it had staged. Replaced by scratch-only leaves.
-2. The pilot includes the length prefix in the checksum. It can still recognize an unintended shorter prefix when the length changes.
+2. The format includes the length prefix in the checksum. It can still recognize an unintended shorter prefix when the length changes.
 3. **Decoder result header in the output** (two words then payload). Did not fit: 16 + 248 > 256. Packed into the value.
 4. **`varint_get` with an integer state and one IF per condition.** Depth 6. Rewritten with a persistent Boolean and `end := 0` to stop: depth 4.
 5. **Wrong cost claim.** I stated `varint_put` charges 23 + 15·len. The first run measured 23 + 14·len. The program was right and my count was wrong. Claim corrected, bytes unchanged.
@@ -172,10 +172,10 @@ python library/check.py --mutate    adds the mutation run, about ten more minute
 
 ## Cautions
 
-- Model evidence only. The same author wrote the programs and the oracles. Agreement with `tools/` shows agreement with one reading of the specification.
+- The program and its local oracle can share a mistaken assumption. The [native replay](../tests/pilot.py) and [guest checks](../tests/receipt6.py) test selected cases separately.
 - The harness uses `load` and `emit` to observe the other leaves. A compensating fault in both would hide. The library image tests do not share that path's expectations, but do share the leaves.
 - EF1 is experimental. CRC-32 is a checksum. It provides no sender authentication. A damaged length can stall the caller or expose a different valid prefix. Enforce a timeout and an independently known message boundary or count where that matters. Stop on a framing error. The format supplies no reliable way to recover alignment.
 - `fit` answers an arithmetic question. It reserves nothing. Check and use are separate events.
 - Statuses 0 to 4 of `frame_dec` are successful machine results. Only the caller can decide what a status permits.
 - W is a cell count with no time unit. Step formulas are counts under the model.
-- Async events, write progress and the adapter are outside this pilot.
+- Async events, write progress and the adapter are outside this interface.

@@ -1,6 +1,6 @@
 # Direct Emperor programs
 
-Two OpenAI API routes supplied programs as complete hexadecimal byte streams. The extraction step only removed the transport formatting. The four payloads were preserved unchanged through [the migration](../../review/emperor.md). No compiler, generator, application helper or model inference runs inside these programs.
+The four images are complete byte sequences. No compiler, generator or application helper runs inside them. The [binary checks](../../tests/direct.py) use a separate oracle for the two arithmetic programs.
 
 All words are unsigned and little-endian. A slot mask uses bit zero for slot zero. A one indicates availability. The caller supplies an immutable snapshot and decides what to do with any returned proposal. There is no implicit persistence, mutual exclusion or transfer of ownership.
 
@@ -11,7 +11,7 @@ All words are unsigned and little-endian. A slot mask uses bit zero for slot zer
 | [admit.emp](admit.emp) · 208 bytes | A 64-bit mask and one byte for quantity | Return 1 and stage the residual and allocated masks on success. Return 0 and stage the original mask and zero if unavailable. A quantity above 64 traps. |
 | [charge.emp](charge.emp) · 232 bytes | Credit inputs followed by a 64-bit charge | Replenish as in credit, then accept the charge if affordable. Stage final balance and actual charge. Return 1 on acceptance and 0 on refusal. The replenishment survives refusal. |
 
-Requesting zero units succeeds. A refusal is a successful machine result. A trap publishes no payload, even if the program had already staged a word. See [the review](../../review/B4.md) for the measured scope and one corrected count.
+Requesting zero units succeeds. A refusal is a successful machine result. A trap publishes no payload, even if the program had already staged a word. See the [replay guide](../../tests/README.md) for the measured scope.
 
 ## Allocation example
 

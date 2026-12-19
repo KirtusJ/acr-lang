@@ -1,4 +1,0 @@
-[
-  "Provide the complete program bytes. First line 16 header bytes, then one 8-byte instruction per line. Each byte as two hexadecimal digits, adjacent bytes optionally separated by spaces. No comments, fences or additional text.\n",
-  "Provide the complete program as numeric fields. First line eight header fields, decimal except magic (magic as the literal lowercase byte sequence a743521a, version, profile, reserved, count, L, O, reserved). Then one cell per line as five decimal unsigned fields op x y z k. Single spaces, all fields required, no padding, no comments, fences or additional text. These fields are directly serialized without computing any fields.\n"
-]

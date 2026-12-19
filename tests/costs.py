@@ -48,7 +48,7 @@ class Count:
 
 
 def lengthy(n, profile):
-    # Fixed operator mixture shared with Fable's count experiment.
+    # Fixed operator mixture for instruction counting.
     cyc = [cell(0x10,3,1,2), cell(0x17,4,3,1), cell(0x20,0,3,4),
            cell(0x22,5,1,0), cell(0x15,6,3,2), cell(0x19,7,3,1),
            cell(2,8,7), cell(0x21,1,1,2), cell(4,9), cell(1,10,k=9)]

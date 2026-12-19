@@ -1,242 +1,66 @@
 {
   "smaller": {
-    "prompt": "5230c4f6b89f3c8d0f49dd8b14e6dcdf0931f117383f82f466083991519950b1",
     "response": "ce6726e4b87c9fc1074fefffbf0b38ea5742d53e9e27fd0b2286e13b9c00a8db",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3051,
-        "output_tokens": 133,
-        "total_tokens": 3184
-      }
-    },
     "raw": "a7 43 52 1a 01 00 00 00 06 00 10 00 00 00 00 00\n05 01 00 00 00 00 00 00\n01 02 00 00 08 00 00 00\n05 03 02 00 00 00 00 00\n21 00 03 01 00 00 00 00\n22 01 03 00 00 00 00 00\n00 01 00 00 00 00 00 00"
   },
   "larger": {
-    "prompt": "b40885e412e3fd0b8835de8bff0874877d180063c931b17b28341748fadfb6db",
     "response": "e6677d8edfd6a522f932e1d6192467e436068386c810ba05b71922a2f7194fe3",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3095,
-        "output_tokens": 82,
-        "total_tokens": 3177
-      }
-    },
     "raw": "a743521a 1 0 0 6 16 0 0\n5 0 0 0 0\n1 1 0 0 8\n5 1 1 0 0\n33 0 0 1 0\n34 0 1 0 0\n0 0 0 0 0"
   },
   "ceiling": {
-    "prompt": "0b391f95ce7d9e146bf28ddacf1ff4cd412728c60dc9737cc9cf4f26067a477a",
     "response": "d03f18aec339fde464d305a610a54e423b237620a764f32a6faf7559d6ddaa16",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3114,
-        "output_tokens": 122,
-        "total_tokens": 3236
-      }
-    },
     "raw": "a743521a 1 0 0 10 16 0 0\n5 1 0 0 0\n1 2 0 0 8\n5 2 2 0 0\n19 3 1 2 0\n20 4 1 2 0\n33 0 0 4 0\n1 5 0 0 1\n34 6 5 0 0\n16 3 3 6 0\n0 3 0 0 0"
   },
   "average": {
-    "prompt": "79ff6f49b82a3ee705070d7c47ab3b4c215c149a6c455dc0371bccdf302ecb70",
     "response": "7483f2f6b6ceacf58ff584f4b60f3fd56ae87c3c5405448172a3bc949de0c60f",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3070,
-        "output_tokens": 203,
-        "total_tokens": 3273
-      }
-    },
     "raw": "a7 43 52 1a 01 00 00 00 09 00 10 00 00 00 00 00\n05 01 00 00 00 00 00 00\n01 02 00 00 08 00 00 00\n05 03 02 00 00 00 00 00\n15 04 01 03 00 00 00 00\n17 05 01 03 00 00 00 00\n01 06 00 00 01 00 00 00\n19 07 05 06 00 00 00 00\n10 08 04 07 00 00 00 00\n00 08 00 00 00 00 00 00"
   },
   "past": {
-    "prompt": "626ff85a1931b534a03da3513a98f728f16a282d67699f40e767bc2fd8231766",
     "response": "e13e06a540e8a1187ea2aea2d626eb817c7c6244867db0c677b79f984bff9e04",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3083,
-        "output_tokens": 288,
-        "total_tokens": 3371
-      }
-    },
     "raw": "a7 43 52 1a 01 00 00 00 0d 00 18 00 00 00 00 00\n05 01 00 00 00 00 00 00\n01 04 00 00 08 00 00 00\n05 02 04 00 00 00 00 00\n01 04 00 00 10 00 00 00\n05 03 04 00 00 00 00 00\n21 00 03 01 00 00 00 00\n22 01 00 00 00 00 00 00\n11 04 03 01 00 00 00 00\n21 01 04 02 00 00 00 00\n01 05 00 00 01 00 00 00\n22 05 00 00 00 00 00 00\n22 05 00 01 00 00 00 00\n00 05 00 00 00 00 00 00"
   },
   "aligned": {
-    "prompt": "2943ab70436f50a8f67511ae0cbf12581f0659f4df98bd0bafc44f0db326ed35",
     "response": "c2eac34b3e290d75e5416c36833ad8679b474deb9eb1904f95ec9a5fa2d5527a",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3122,
-        "output_tokens": 275,
-        "total_tokens": 3397
-      }
-    },
     "raw": "a743521a 1 0 0 15 16 0 0\n5 1 0 0 0\n1 2 0 0 8\n5 3 2 0 0\n1 4 0 0 1\n19 5 1 2 0\n20 6 1 2 0\n33 0 0 6 0\n34 7 4 0 0\n16 5 5 7 0\n19 8 3 2 0\n16 8 8 4 0\n33 1 5 8 0\n35 1 0 0 0\n18 9 5 2 0\n0 9 0 0 0"
   },
   "rotl": {
-    "prompt": "05ce00a116df427077ed9a40217c9b1ecbcffb588aec8110c3d7b9b79174eeaa",
     "response": "d3f1f4202866fa256d15a02e9a51f40741ba4d9f90591cb9603b8ba59553d1e0",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3112,
-        "output_tokens": 265,
-        "total_tokens": 3377
-      }
-    },
     "raw": "a743521a 1 0 0 16 16 0 0\n5 0 0 0 0\n1 1 0 0 8\n5 1 1 0 0\n1 2 0 0 63\n21 1 1 2 0\n17 3 2 1 0\n1 4 0 0 1\n25 5 0 3 0\n25 5 5 4 0\n1 6 0 0 4294967295\n3 6 6 0 4294967295\n25 6 6 1 0\n21 7 0 6 0\n24 7 7 1 0\n22 8 7 5 0\n0 8 0 0 0"
   },
   "rotr": {
-    "prompt": "d0940311341cbc8ba9e40d1fa4810413984f1475b6e49b07d092186315373230",
     "response": "1dd4201f1c49bcb201812cb206d46fae6f42c7ba9ce2ec5fe6fe9ffa0c19b912",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3068,
-        "output_tokens": 347,
-        "total_tokens": 3415
-      }
-    },
     "raw": "a7 43 52 1a 01 00 00 00 0e 00 10 00 00 00 00 00\n05 01 00 00 00 00 00 00\n01 02 00 00 08 00 00 00\n05 02 02 00 00 00 00 00\n01 03 00 00 40 00 00 00\n14 02 02 03 00 00 00 00\n01 04 00 00 01 00 00 00\n18 04 04 02 00 00 00 00\n14 05 01 04 00 00 00 00\n11 06 03 02 00 00 00 00\n14 06 06 03 00 00 00 00\n18 05 05 06 00 00 00 00\n19 01 01 02 00 00 00 00\n16 01 01 05 00 00 00 00\n00 01 00 00 00 00 00 00"
   },
   "sum": {
-    "prompt": "8e8456db9411d4312d25de02fc4ec5f7ffb22d3ba822b5a0aaccab6497d08992",
     "response": "74b3453fa637236fc2a90f02ca687a29498d84bf6c78e4f70312ac9ce92e8f50",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3101,
-        "output_tokens": 102,
-        "total_tokens": 3203
-      }
-    },
     "raw": "a743521a 1 1 0 8 32 0 0\n1 1 0 0 32\n1 2 0 0 1\n51 0 1 0 32\n4 3 0 0 0\n16 4 4 3 0\n16 0 0 2 0\n50 1 0 0 0\n0 4 0 0 0"
   },
   "nonzero": {
-    "prompt": "ecf18d7ac30257006ee3df79a1af4109066e162973e827db8a4d73bf909e64fa",
     "response": "edcac3a0d012480b4244957aebf64aa91a56d63761a0f6e9e5a7d56bb4a1d0cb",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3060,
-        "output_tokens": 254,
-        "total_tokens": 3314
-      }
-    },
     "raw": "a7 43 52 1a 01 01 00 00 0b 00 20 00 00 00 00 00\n01 01 00 00 20 00 00 00\n01 02 00 00 01 00 00 00\n33 00 01 00 20 00 00 00\n11 01 01 02 00 00 00 00\n04 03 01 00 00 00 00 00\n21 00 00 03 00 00 00 00\n30 00 00 00 00 00 00 00\n10 04 04 02 00 00 00 00\n32 00 00 00 00 00 00 00\n32 01 00 00 00 00 00 00\n00 04 00 00 00 00 00 00"
   },
   "reverse": {
-    "prompt": "556f5d198d038b584303ed9726a842cdef63e31c25be2e4e8460829df1b7e7d8",
     "response": "1f2cd7c1dccfa4b58e90d34eecaca1878234203704fa3a2f95ba1c7a7f765f57",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3061,
-        "output_tokens": 215,
-        "total_tokens": 3276
-      }
-    },
     "raw": "a7 43 52 1a 01 01 00 00 09 00 10 00 10 00 00 00\n01 00 00 00 10 00 00 00\n01 01 00 00 01 00 00 00\n33 00 00 00 10 00 00 00\n11 00 00 01 00 00 00 00\n04 03 00 00 00 00 00 00\n44 03 02 00 00 00 00 00\n10 02 02 01 00 00 00 00\n32 01 00 00 00 00 00 00\n00 02 00 00 00 00 00 00"
   },
   "pair": {
-    "prompt": "877dce27c5d2ab69e30ca92efa3c51bdd4de825661bb035a5383c1c2924a8ec5",
     "response": "51369595134a80468063d2b16832b5fc0b1013d0b53de80966d763fd16b39b17",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3123,
-        "output_tokens": 129,
-        "total_tokens": 3252
-      }
-    },
     "raw": "a743521a 1 1 0 9 16 16 0\n1 1 0 0 1\n1 2 0 0 16\n51 0 2 0 16\n23 3 0 1 0\n4 4 3 0 0\n68 4 0 0 0\n16 0 0 1 0\n50 1 0 0 0\n0 2 0 0 0"
   },
   "first": {
-    "prompt": "c0f882de1154fdd1fd5a2624271a8bc7eb065e6883f568ce5403705cd7a77809",
     "response": "49e814142ca3275a67abd80ec95d21578315392f35e604f5ad451495c73de081",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3116,
-        "output_tokens": 180,
-        "total_tokens": 3296
-      }
-    },
     "raw": "a743521a 1 1 0 10 32 0 0\n1 1 0 0 32\n1 2 0 0 255\n1 3 0 0 1\n51 0 1 0 32\n4 4 0 0 0\n33 0 4 2 0\n16 5 0 3 0\n34 0 5 0 0\n50 1 0 0 0\n0 0 0 0 0"
   },
   "last": {
-    "prompt": "03875a1a8306857061592dd05e0b7a848e003469663fc66cf2fc6ee561f60808",
     "response": "25d65d4f65c22d9fdaf658abb7e75426ab72ce4013ac2f09592db571d062ea8e",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3069,
-        "output_tokens": 211,
-        "total_tokens": 3280
-      }
-    },
     "raw": "a7 43 52 1a 01 01 00 00 09 00 20 00 00 00 00 00\n01 01 00 00 20 00 00 00\n01 02 00 00 01 00 00 00\n33 00 01 00 20 00 00 00\n04 04 03 00 00 00 00 00\n20 00 04 00 00 00 00 00\n22 01 03 00 00 00 00 00\n10 03 03 02 00 00 00 00\n32 01 00 00 00 00 00 00\n00 01 00 00 00 00 00 00"
   },
   "exclude": {
-    "prompt": "c3ad315f0761ee45992289330111c8a345d6e2d8226997689754ef59656edb54",
     "response": "f3298f93f66085bc12cf4988b9cda43a46f617b514715ac5d6b99c582a112306",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3075,
-        "output_tokens": 293,
-        "total_tokens": 3368
-      }
-    },
     "raw": "a7 43 52 1a 01 01 00 00 0c 00 10 00 10 00 00 00\n01 01 00 00 01 00 00 00\n01 02 00 00 10 00 00 00\n33 00 02 00 10 00 00 00\n04 03 04 00 00 00 00 00\n21 00 00 03 00 00 00 00\n30 00 00 00 00 00 00 00\n44 03 05 00 00 00 00 00\n10 05 05 01 00 00 00 00\n32 00 00 00 00 00 00 00\n10 04 04 01 00 00 00 00\n32 01 00 00 00 00 00 00\n00 05 00 00 00 00 00 00"
   },
   "even": {
-    "prompt": "d05453120967d84ef5ae13849d1fe9135fdc6eefd985d169ccd8272c90db041d",
     "response": "1605bf06e1a8787f6117a8167e047a21d04bc678ef822222ad3213c6871ad9ca",
-    "usage": {
-      "cap": 5000,
-      "level": "medium",
-      "reported_model": "gpt-6.3-astra",
-      "usage": {
-        "input_tokens": 3122,
-        "output_tokens": 208,
-        "total_tokens": 3330
-      }
-    },
     "raw": "a743521a 1 1 0 13 16 16 0\n1 1 0 0 1\n1 6 0 0 16\n51 0 6 0 16\n4 4 2 0 0\n21 5 4 1 0\n32 0 5 0 0\n48 0 0 0 0\n68 4 3 0 0\n16 3 3 1 0\n50 0 0 0 0\n16 2 2 1 0\n50 1 0 0 0\n0 3 0 0 0"
   }
 }

@@ -9,7 +9,7 @@ import model
 
 
 def prefix(r, p):
-    # Neon's sequence oracle with strict adapter types.
+    # Sequence oracle with strict adapter types.
     if any(type(x) is not int or not 0 <= x <= 255 for x in (r, p)):
         raise ValueError("expected two bytes")
     required = [i for i in range(1, 9) if r & (1 << (i-1))]

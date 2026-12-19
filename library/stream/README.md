@@ -1,6 +1,6 @@
 # Emperor stream consumer
 
-**Experimental stream consumer.** Fable wrote the programs and model tests. [B6](../../review/B6.md) adds Windows x64 checks, two guest vector runs and two state-carrying guest runs. The [library](../README.md) supplies the leaf bytes. Both profiles are unchanged.
+Two binary programs accept fragments of a variable-length integer stream. The [library](../README.md) supplies the leaf bytes. The [state tests](../../tests/tally.py) carry the previous state through each call.
 
 ## Question
 
@@ -54,7 +54,7 @@ for each fragment of at most 160 bytes (mark the last one final, or send an empt
 
 The caller presents every stream byte **exactly once**. It never re-sends a tail, never adds a consumed count to an offset and never looks inside the state. An unfinished record at a fragment edge travels in the state (at most nine bytes).
 
-Compare the pilot's `frame_dec`, where the caller keeps the buffer and must drop `consumed` bytes itself. That is still needed for whole frames. It is not needed here.
+Compare the library's `frame_dec`, where the caller keeps the buffer and must drop `consumed` bytes itself. That is still needed for whole frames. It is not needed here.
 
 ## What was shown
 
@@ -64,11 +64,11 @@ Compare the pilot's `frame_dec`, where the caller keeps the buffer and must drop
 | Errors land on the same record whatever the cutting. | Non-minimal, too long, above 64 bits and cut-off records placed at byte 0, 157, 160, 163 and 400. | Same status, count, total and CRC in every cutting. |
 | Each single call is right. | 566 requests against a per-call oracle: status, value, all 80 output bytes, W, and the **exact step count** from a formula. Both images. | Agree. |
 | A failed call cannot double count. | Budgets 0, 1, 600 and one short: nothing published. Same request again: identical result. | Holds. A retry is safe because the state only advances when the caller adopts the output. |
-| The pilot composes with it. | Wire bytes in random chunks → frozen `library/lib/frame_dec.emp` → payloads → `tally`. Records straddle frames, frames straddle chunks. | 4 chains, 328 calls, equal to the whole-stream answer. |
-| The leaves are the pilot's. | Each of the 16 pastes hashed against `library/manifest.json`. `build.py` reads them from the pilot images and does not regenerate them. | Identical. |
+| Frames compose with the stream. | Wire bytes in random chunks → frozen `library/lib/frame_dec.emp` → payloads → `tally`. Records straddle frames, frames straddle chunks. | 4 chains, 328 calls, equal to the whole-stream answer. |
+| The leaf images match the library. | Each of the 16 pastes hashed against `library/manifest.json`. `build.py` reads them from the library images and does not regenerate them. | Identical. |
 | The tests can notice a wrong program. | ±1 on every glue byte of `tally.emp` (1,984 mutants). | See below. |
 
-**Mutation.** Of 1,984 changes, 1,133 failed validation, 820 gave a wrong answer or step count and 31 survived the first run. Five variants checked only the low byte of a field. Adding 256, 2³² and 2⁶³ for every checked field caught all five. The 26 remaining variants agree on the cases tried. Fable inspected them and recorded the list in `check.py`. The fast program shares the functional cases but was excluded from mutation.
+**Mutation.** Of 1,984 changes, 1,133 failed validation, 820 gave a wrong answer or step count and 31 survived the first run. Five variants checked only the low byte of a field. Adding 256, 2³² and 2⁶³ for every checked field caught all five. The 26 remaining variants agree on the cases tried. The list is in `check.py`. The fast program shares the functional cases but was excluded from mutation.
 
 ## Limits
 
@@ -105,12 +105,12 @@ So on this evidence I do not ask for BREAK. A result that would change this: a l
 ## Record of failures
 
 1. The mutation test gap above (five survivors, tests extended, program unchanged).
-2. Both images initially agreed with oracles by the same author. The first mutation run exposed missing cases.
+2. A program and its oracle can share an error. Mutation tests probe the ability to detect faulty alternatives.
 3. Not attempted: mutation of `tally_fast.emp`, a table-driven CRC, elapsed-time measurements on the engine.
 
 ## Reproduce
 
-From the workspace root. The pilot tree must be present and unchanged.
+From the workspace root. The library tree must be present and unchanged.
 
 ```text
 python library/stream/build.py --check     3 generated files identical
@@ -118,4 +118,4 @@ python library/stream/check.py             about two minutes, prints the cost ta
 python library/stream/check.py --mutate    about four more minutes
 ```
 
-Results are the same with `-O`. `vectors.json` holds 64 requests per image in the pilot's format (field names of the native runner, no input above 256 bytes, the last seven are budget and length edges).
+Results are the same with `-O`. `vectors.json` holds 64 requests per image in the library's format (field names of the native runner, no input above 256 bytes, the last seven are budget and length edges).

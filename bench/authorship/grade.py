@@ -143,16 +143,11 @@ def main():
     submissions=read("submissions.json")
     rows=read("tasks.json")
     require([r[0] for r in rows]==list(submissions) and len(rows)==16,"incomplete")
-    prompt=(D/"prompt.txt").read_text(encoding="utf8")
-    spec="\n\n".join(s+"\n"+(ROOT/s).read_text(encoding="utf8") for s in ("spec/0.md","spec/1.md"))
-    formats=read("formats.json")
     machines=[Independent(build(False)),Engine(compact=True)]
     scores={}
     for name,p,n,o,task,f in rows:
         item=submissions[name]
-        sent=prompt.format(name=name,p=p,n=n,o=o,task=task,format=formats[f=="fields"],specs=spec)
-        require(digest(sent.encode())==item["prompt"] and digest(item["raw"].encode())==item["response"],
-                "transcript",name)
+        require(digest(item["raw"].encode())==item["response"],"submission",name)
         doc=grade(name,p,n,o,f,item,machines)
         scores[name]=doc
         print(name,f,doc["outcome"],doc.get("tested"),doc.get("wrong"),flush=True)

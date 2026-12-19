@@ -29,11 +29,11 @@ op      = "+" | "*"
 
 ## Implementation and challenges
 
-Neon provided the arithmetic and digit-scanning cells and the interpretation design. Codex supplied wrappers, token boundaries, precedence management, field packing, the source transport and checks. Each file is a fixed profile 1 image. The ordinary engine executes the file, including all parsing and arithmetic. The PC adapter is responsible only for input framing and reporting.
+Each file is a fixed profile 1 image. The ordinary engine executes the file, including all parsing and arithmetic. The PC adapter is responsible only for input framing and reporting.
 
 | Binary | Bytes | Structural bound | Syntax probe |
 |---|---:|---:|---|
 | [c32.emp](c32.emp) | 1,304 | 16,027 | `+2u*3u` |
 | [rust32.emp](rust32.emp) | 1,328 | 11,138 | `+2u32*3u32` |
 
-The digit loop accepts its first digit and up to nine more. In the first integration, Codex's numeric example put a loop limit in the reserved z field. The engine rejected the two images at bytes 747 and 659. The correction moved that limit to k. [Tests](../../tests/source.py) reconstruct both failed images, exercise byte substitutions, distinguish zero from leading zeros and compare against an independent sum-of-products evaluator. The tests use Python. Neither interpreting a source file nor running the resulting computation requires Python.
+The digit loop accepts its first digit and up to nine more. Putting a loop limit in the reserved z field instead of k causes rejection at byte 747 or 659, depending on the image. [Tests](../../tests/source.py) reconstruct both failed images, exercise byte substitutions, distinguish zero from leading zeros and compare against an independent sum-of-products evaluator. The tests use Python. Neither interpreting a source file nor running the resulting computation requires Python.

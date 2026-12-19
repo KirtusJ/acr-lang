@@ -1,9 +1,9 @@
 import Std
 
 /- Mathematical obligations only. Not a theorem about assembly. -/
-namespace ACR.B0
+namespace Emperor.Bounds
 
--- Proposed by the OpenAI API collaborator. Natural indexing is intentional.
+-- Indices in the mathematical model are natural numbers.
 def accessOK (i len width : Nat) : Prop :=
   width ≤ len ∧ i ≤ len - width
 
@@ -89,4 +89,4 @@ theorem staged64 (i : BitVec 64) (len w : Nat) (hi : len ≤ 256) (hw : w = 1 �
 #print axioms accessOK_iff_bytes
 #print axioms access64
 #print axioms cellBounds
-end ACR.B0
+end Emperor.Bounds

@@ -3,7 +3,7 @@ import Std
 /- Counts of cells fetched by profile 1. The relation deliberately forgets data,
    permits either branch and allows any early stop. A smaller prefix can be
    charged as if it had completed. No decoder or x86 correspondence is assumed. -/
-namespace ACR.B1
+namespace Emperor.Control
 
 inductive Code where
   | empty
@@ -91,4 +91,4 @@ example : 1 + (65536 : BitVec 32) * (65535 + 1) = 1 ∧
 #print axioms attained
 #print axioms updateFits
 #print axioms preflight
-end ACR.B1
+end Emperor.Control

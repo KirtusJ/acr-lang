@@ -17,7 +17,7 @@ W is the structural upper bound on charged cells for a validated image. It exclu
 
 **sort16** uses private scratch, shrinking adjacent-exchange passes and two staged word stores. Each pass leaves the maximum of its active interval at the end. Exactly one inversion is removed per swap. The 120 comparisons therefore cost 975 + 3 times the initial inversion count including setup and return. Actual totals are 975 through 1335. Even for a reversed array the structural bound is loose because a repeat's static limit ignores how the inner count changes.
 
-## Two Core applications
+## Checking sequences and pairs for a review procedure
 
 [ACR Core §§3.3 and 6.1](https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/MODULES/01_Core/SOURCE/Specification.md) and [Record Contracts §4](https://github.com/KirtusJ/acr-protocol/blob/532032da7f9b6182f3da14076672cb0a590ec90f/method/SUPPLEMENTS/Core_Conditional/Record_Contracts.md) motivate both examples. The following encodings and local policies are stipulations of these examples.
 
@@ -25,4 +25,4 @@ W is the structural upper bound on charged cells for a validated image. It exclu
 
 **pair4** treats 1 through 254 as opaque labels, 255 as unknown and (0,0) as an empty grant slot. A zero in the request or a half-empty grant traps 37, including after an earlier exact match. A request containing unknown returns 2. For determinate requests, one matching whole pair returns 1. Otherwise a slot compatible with the request after replacing unknown fields returns 2. All other inputs return 0. A request (2,10) does not match grants (1,10) and (2,11). Even a return of 1 says nothing about the issuer's standing, consent, freshness, required authority families or the permissibility of any action.
 
-Fable proposed the pair encoding, ten tests and a finite alphabet census. Codex added the half-empty rejection and wrote the program. The OpenAI reading challenged the move from pair matching to permission. Neon's earlier prefix challenge motivated retaining raw order and multiplicity.
+Pair equality alone cannot show that a requested action is permitted. Sequence checks require the original order and multiplicity.

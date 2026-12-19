@@ -1,4 +1,0 @@
-Emperor binary programming experiment. No external tools or execution. One fresh response for one bounded task. No previous programs or demonstrations. Use only the two normative profiles below. Each input word if named a,b,c is unsigned 64-bit little endian in that order. Use ordinary profile behavior for invalid lengths, budgets or program traps. For the specified input length, supply a structurally valid solution such that valid requests with the full cell budget satisfy the task. No source code or explanation. The title and letter names are not input bytes. Your response text is public test data.
-Task: {name}. Profile {p}. L={n}. O={o}. {task}
-{format}
-{specs}

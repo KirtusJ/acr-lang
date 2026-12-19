@@ -1,7 +1,7 @@
 import Std
 
 /- Meaning of the reductions used by examples/gcd64.emp. -/
-namespace ACR.Euclid
+namespace Emperor.Euclid
 
 def fibPair : Nat → Nat × Nat
   | 0 => (0, 1)
@@ -132,4 +132,4 @@ theorem worstPair :
 #print axioms ceiling
 #print axioms invariant
 #print axioms result
-end ACR.Euclid
+end Emperor.Euclid

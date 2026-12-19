@@ -24,4 +24,4 @@ The constant registers for 0–4 are r8, r7, r13, r10 and r15. The last four are
 
 The third program uses `(1 << failure) >> 1`, producing 0, 1, 2 or 4. The previous range check is essential. For the cooldown, r11 starts at zero and receives one only for a positive count. Subtraction therefore cannot underflow. The code later reuses r11 for eligibility. Moving either use past a conflicting assignment can silently change the policy.
 
-Run [the comparison](../../tests/rook.py) from the repository root. See the [review](../../review/rook.md) for the pinned input, traces, failure cases and limits.
+Run [the comparison](../../tests/rook.py) from the repository root. See the [review](https://github.com/KirtusJ/emperor-lang/tree/8274521037bcf48364865471e07573e11fab0ecf/review/rook.md) for the pinned input, traces, failure cases and limits.

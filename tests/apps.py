@@ -72,12 +72,12 @@ def pack(full, required, passed):
 
 
 def peer_trials():
-    # Relative tail and exposure W predicted by Neon before execution.
+    # Relative tail and exposure W predicted by hand.
     code = [cell(1, k=65), cell(1, 1), cell(0x44, 0, 1), cell(1, 2, k=1),
             cell(1, k=300), cell(1, 1, k=256), repeat(3, 2), cell(0x44, 0, 1),
             done, cell(0)]
-    yield trial("Neon combined", code, 14, 8, status=36, fail_at=7, out=256)
-    yield trial("Neon fuel precedence", code, 14, 7, status=32, fail_at=7, out=256, fuel=7)
+    yield trial("combined", code, 14, 8, status=36, fail_at=7, out=256)
+    yield trial("fuel precedence", code, 14, 7, status=32, fail_at=7, out=256, fuel=7)
     yield trial("generator regression", [cell(1, 1, k=3), cell(0x45, 0, 1), cell(0)],
                 3, 2, status=36, fail_at=1, out=8)
 
@@ -89,7 +89,7 @@ def fixtures():
         yield "gcd64", struct.pack("<QQ", a, b), None
     for data in [bytes(16), bytes(range(16)), bytes(reversed(range(16))), bytes([0, 255])*8]:
         yield "sort16", data, None
-    # Fable's ten predictions plus three local challenges.
+    # Pair encoding and malformed-input cases.
     for slots, q, answer in [
         ([1,10,2,11], [2,10], 0), ([1,10,2,10], [2,10], 1),
         ([1,10,2,11], [1,10], 1), ([], [2,10], 0),

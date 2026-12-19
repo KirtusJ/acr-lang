@@ -1,12 +1,12 @@
 # Lean checks
 
-All proofs use Lean 4.19.0. No proof assistant runs in the Emperor engine. The [integration record](../review/B5.md) distinguishes a theorem, a file check and execution evidence.
+All proofs use Lean 4.19.0. No proof assistant runs in the Emperor engine. A theorem about a mathematical object, a comparison with the file on disk and a recorded execution check different properties.
 
 ## Fixed maker and checker
 
-Run `python -O tests/lean6.py` with the same toolchain. [Construct](Construct.lean) decodes the two fixed cell lists from literal 64-bit words. It models successful straight-line input accesses at fixed offsets, register operations, checked arithmetic and aligned output writes. [ConstructClaim](ConstructClaim.lean) states the acceptance condition using an explicit template and compares the fixed files against the word encoding. [The driver](../tests/lean6.py) reuses the B5 replay with a different list of names.
+Run `python -O tests/lean6.py` with the same toolchain. [Construct](Construct.lean) decodes the two fixed cell lists from literal 64-bit words. It models successful straight-line input accesses at fixed offsets, register operations, checked arithmetic and aligned output writes. [ConstructClaim](ConstructClaim.lean) states the acceptance condition using an explicit template and compares the fixed files against the word encoding. [The driver](../tests/lean6.py) checks the declarations and axiom dependencies.
 
-The theorem treats full input words and sufficient fuel as part of its domain. It drops the two header words before evaluating an image. It proves a statement about an already admitted subset. General validation, parsing arbitrary input bytes into words, precise traps, output publication, snapshot copying, x86 code and the host OS remain outside that proof. See the [B6 review](../review/B6.md) for the tests of those boundaries.
+The theorem treats full input words and sufficient fuel as part of its domain. It drops the two header words before evaluating an image. It proves a statement about an already admitted subset. General validation, parsing arbitrary input bytes into words, precise traps, output publication, snapshot copying, x86 code and the host OS remain outside that proof. See the [execution tests](../tests/construct.py).
 
 ## Recheck one binary
 

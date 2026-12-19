@@ -23,4 +23,4 @@ emperor [--raw] FILE.emp [HEX|- [BUDGET]]
 
 The launcher trusts its operating system, the command line supplied by its caller and the linked engine. It is a short-lived process. It has no service loop, signal recovery, isolation from administrators or time guarantee. Device paths, network shares, special files and concurrently modified files are outside the supported use. The [file API](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) and the [x64 calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention) are part of this interface. The bare engine has no such file dependency.
 
-For isolated command tests, run `python -O tests/cli.py` after building. [The B4 record](../review/B4.md) distinguishes checks of returned data from claims about the launcher.
+For isolated command tests, run `python -O tests/cli.py` after building. See [test coverage](../tests/README.md).

@@ -1,21 +1,32 @@
-# Benchmarks
+# Measuring Emperor
 
-[Binary authorship](authorship/README.md) records 16 independent task submissions and the [composition trial](authorship/chain-plan.md) poses a separate test.
+A step is one instruction fetched by the Emperor engine. It is not one processor instruction or a unit of time. Validation scans the entire image before any steps are charged. Command startup, file I/O, calls into the engine, output handling and computation should be measured separately.
 
-[Validation and dispatch after B5](../review/variants.md) covers private storage, memory validation and a direct dispatch tree. It includes the slower constant case and placement controls.
+## Dispatch and validation
 
-## Two validators on the same implementation
+Each row compares paired runs of two implementations on the same Windows x64 host. The reference uses an ordered sequence of opcode comparisons. The alternative uses a tree of direct branches. Each invocation validates the program and clears private storage. Ratios below 1 favor the alternative. The middle half contains the 25th through 75th percentiles of 280 paired ratios.
 
-B3 changes admission and structural accounting without changing program semantics. Read the [plan](plan.md), [results](../review/B3.md) and [paired measurements](../evidence/b3/ratios.json). Run `python -O bench/analyze.py` for the archived data. A host timing run requires the linked images and the Windows driver.
+| Workload | Median elapsed time ratio | Middle half |
+|---|---:|---:|
+| 16-byte reverse sort | 0.469 | 0.416–0.506 |
+| Bounded loop | 0.503 | 0.454–0.540 |
+| Greatest common divisor | 0.535 | 0.499–0.574 |
+| Memory operations | 0.605 | 0.588–0.631 |
+| Scheduler | 0.807 | 0.779–0.836 |
+| Mixed 1,024-cell program | 0.833 | 0.798–0.867 |
+| Late invalid instruction | 1.000 | 0.976–1.024 |
+| 1,023 constants and return | 1.112 | 1.048–1.178 |
 
-| Workload | B3 time divided by B1 time |
-|---|---:|
-| Mixed 1024-cell profile 1 | 0.735–0.740 |
-| 16-byte sort | 0.955–0.961 |
-| Early operand rejection | 0.992–1.003 |
+The programs with loops spend more of each call executing instructions. A constant appears near the beginning of the ordered chain, which helps explain why this case favors the reference. The experiment changes layout as well as control flow. The measured ratios do not isolate a single cause.
 
-These are ranges of five run medians from paired repeated calls on one Windows machine at a shared buffer address. The [complete table](../review/B3.md) includes the first series in which different addresses made a slowdown look attributable to the implementation. These data cannot support a speed claim against another language.
+The [test code](variants.py), [paired observations](../evidence/variants/variants-60491.json), [summary](../evidence/variants/summary.csv) and [analysis](report2.py) include placement controls and alternative validation strategies. Each workload used 40 placements and seven pairs per placement on one shared Windows 11 host. Requests were repeated within a process. There was no core pinning or frequency control. Do not extrapolate to a different processor, cold start or elapsed time on a physical target.
 
-## Comparison policy
+## Validator comparison
 
-Measured cells, emulator instruction events, elapsed time and a processor's worst-case time are different quantities. A cross-language claim needs matched input and output conventions, algorithm, host, workload, call boundaries and error semantics. Distinguish checking a fresh program on each call from running already admitted code. Account for runner size, reusable engine size and per-program image size separately. Retain unfavorable results.
+A separate experiment compares a compact validator with a direct one at a shared buffer address. Across five runs, median ratios ranged from 0.735 to 0.740 on a mixed 1,024-cell program, 0.955 to 0.961 on sorting and 0.992 to 1.003 for early operand rejection. [Measurements](../evidence/b3/ratios.json) · [Analysis](analyze.py).
+
+## Interpreting a comparison
+
+Keep input and output semantics, algorithm, host, workload, error behavior, call boundaries and correctness checks fixed. Vary inputs and include failing cases. Report any reused admission result and account for the cost of maintaining its validity. Record program size, engine size, scratch space, caller storage and the time or instruction counts separately. No current benchmark supplies a worst-case deadline or a general speed ranking against another language.
+
+[Binary authorship](authorship/README.md) measures a different question. Its trials examine whether directly specified images perform their assigned functions.

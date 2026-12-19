@@ -3,7 +3,7 @@ import Std
 /- Arithmetic behind the compact validator. The table itself is compared with
    the flat build in tests/validators.py. No theorem about an instruction
    decoder, the dispatch path or x86 atomicity follows from these identities. -/
-namespace ACR.Predicates
+namespace Emperor.Predicates
 
 abbrev Byte := BitVec 8
 
@@ -68,4 +68,4 @@ theorem priority (op x y z a b c i : Byte) (j : BitVec 32)
 #print axioms reserved
 #print axioms packed
 #print axioms repeatCap
-end ACR.Predicates
+end Emperor.Predicates

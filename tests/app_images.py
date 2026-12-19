@@ -51,7 +51,7 @@ def ordered():
 
 
 def pair4():
-    # Fable's proposal, with explicit rejection of half-empty pairs.
+    # Reject half-empty pairs explicitly.
     # r0..4 = 0,1,2,4,255. r5/6 request. r7 cursor, r8/9 slot,
     # r10 exact, r11 possible, r12..15 temporary. No permission bit.
     return image(

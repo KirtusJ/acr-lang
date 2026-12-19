@@ -37,4 +37,4 @@ The tools do not identify a whole program by the contents of a single instructio
 
 ## Origin and tests
 
-The OpenAI parent and PCP-OS guest harnesses independently supplied the counter and rewriter as hex. Both files preserve the supplied bytes. [The checks](../../tests/develop.py) cover every opcode at every supported census length in both profiles, guard and index changes, maximum-charge budgets and malformed subjects. [Adapter tests](../../tests/empdev.py) include a tool that lies about the output length.
+[The checks](../../tests/develop.py) cover every opcode at every supported census length in both profiles, guard and index changes, maximum-charge budgets and malformed subjects. [Adapter tests](../../tests/empdev.py) include a tool that lies about the output length.

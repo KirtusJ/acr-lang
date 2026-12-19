@@ -4,7 +4,9 @@ Read [profile 0](0.md) first. It defines the 16-byte header, eight-byte instruct
 
 A consumer must check the actual bytes. The file extension is `.emp`. Version and profile live at offsets 4 and 5. A kernel name, a familiar extension or a valid header never implies admission. Different programs can implement the same function.
 
-## Current limits
+See [software boundaries](scope.md) for the relationship to numerical and review software and [composition](composition.md) for the obligations of a caller.
+
+## Resource limits
 
 | Resource | Profile 0 | Profile 1 |
 |---|---:|---:|
