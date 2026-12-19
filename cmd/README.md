@@ -2,7 +2,7 @@
 
 The command is a native launcher for one local program at a time. It opens the named disk file for reading, supplies the bytes and optional input to the linked engine, and writes the result. There is no Python, runtime DLL from this project, source compiler or downloaded code on this path.
 
-For programs that build other images or interpret source data, see the [development adapter](empdev.md).
+For programs that build other images or interpret source data, see the [development adapter](empdev.md). For larger files see [stream processing](empflow.md).
 
 ## Build
 

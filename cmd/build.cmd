@@ -16,4 +16,7 @@ out\emperor.exe --help || exit /b 1
 "%CLANG%" -target x86_64-pc-windows-msvc -c cmd/empdev.s -o out/empdev.obj || exit /b 1
 "%LLD%" -flavor link /machine:x64 /nodefaultlib /subsystem:console /entry:start /timestamp:0 /out:out/empdev.exe out/empdev.obj out/kernel32.lib out/shell32.lib || exit /b 1
 out\empdev.exe --help || exit /b 1
+"%CLANG%" -target x86_64-pc-windows-msvc -c cmd/empflow.s -o out/empflow.obj || exit /b 1
+"%LLD%" -flavor link /machine:x64 /nodefaultlib /subsystem:console /entry:start /timestamp:0 /out:out/empflow.exe out/empflow.obj out/kernel32.lib out/shell32.lib || exit /b 1
+out\empflow.exe --help || exit /b 1
 exit /b 0
