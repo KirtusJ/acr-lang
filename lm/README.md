@@ -37,7 +37,8 @@ takes the other road, context mixing as in PAQ, and reworks it for a machine wit
 - Signed quantities are carried with a bias so the engine's overflow and underflow traps never fire.
 
 [twin.rs](twin.rs) is the same model in Rust with no engine. It defines the integers exactly and is fast enough
-for experiments. [check.py](check.py) proves that engine and twin agree.
+for experiments. [check.py](check.py) checks that engine and twin agree. [RESULTS.md](RESULTS.md) has the raw
+output, the commands and the experiments behind the design.
 
 ## Results
 
