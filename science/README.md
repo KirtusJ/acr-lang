@@ -2,6 +2,8 @@
 
 Emperor Science provides numerical programs that run on [Emperor Core](../spec/README.md). This module uses the same instructions, validation and error rules as other programs. Its contracts describe mathematical values and numerical choices. The [review procedures](../spec/scope.md) are separate.
 
+Use [round32.emp](round32.md) when the final result must be a nearest-even binary32 value. Keep the whole integer state between blocks.
+
 ## Exact dot product of finite binary32 inputs
 
 [dot32.emp](dot32.emp) accumulates a sequence of products into an integer with a fixed scale. It performs no floating-point operations and returns the exact integer representation. It accepts signed zeros and subnormal operands. It rejects NaNs and infinities, including an infinity multiplied by zero. It does not specify a rounded binary32 result, floating-point exceptions or the sign of a zero sum.

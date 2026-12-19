@@ -2,6 +2,8 @@
 
 Run the examples from the repository root in a fresh checkout. Use trusted build tools. A local build can exercise the engine and compare recorded replies without a network or an installed guest.
 
+For numerical work, use the comparison, fault injection and Lean checks for [exact accumulation](../science/README.md#verification) and [single rounding](../science/round32.md#verification-and-limits).
+
 ## Minimal Windows x64 check
 
 Install Python 3.11 or later, Clang and LLD. The command-line build uses LLVM's assembler and linker. The test build also creates the native library used by the Windows tests. Stop after a failing command.

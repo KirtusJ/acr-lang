@@ -1,0 +1,22 @@
+{
+  "image": "92a0bf2311cadc2a8a31e758557552b23fb7cf6efb335d1fda951a358b2d3c38",
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "trace": "ba6435d13e54eaab6adbe91f92269e57f74087abd49c297410d02359485e6245",
+  "full": true,
+  "rows": 62,
+  "cases": 97580,
+  "producer": 4016,
+  "counts": {
+    "0": 88026,
+    "12": 2,
+    "32": 6,
+    "37": 9546
+  },
+  "flags": {
+    "0": 9026,
+    "1": 52264,
+    "3": 26736
+  },
+  "min": 434,
+  "max": 444
+}

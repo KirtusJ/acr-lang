@@ -1,0 +1,120 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "Nearest.lean": "a4d45b04ea812683b439b4baddbaca2913970245641c2b531991562de997d2b7",
+    "Grid.lean": "b35123d0746c2a5b7e4d8311a441f280fd3b186d5019d52e106967cc40e78965",
+    "Optimal.lean": "13efe2c78b49bebb698fa837268f1ac80ae2bedb4f9670f8799048cdf1609ec6",
+    "Width.lean": "2fe07e81a434ffe052febe086b0b8ec3a48fdf2c6ac671acb2d0ca943155c76a",
+    "Round.lean": "66428a56f3c8ce9ed18fad2853418e76aad7d739811195a872f5ec8e10738dbd",
+    "Extract.lean": "23acb0c940942182733b6f39d08cd3540d6223d5b9d6ec60abc67837d4d3e9b2",
+    "Prefix.lean": "d407240e285b6748d40911fef57d280352054b0d666d41337473efdaa52c5e96",
+    "Guard.lean": "40147a1ec7082cf0444bb687ffa090d4e21308a5f7504d45345b05bd955980ed"
+  },
+  "claims": {
+    "EmperorScience.NearestEven.exact": [
+      "propext"
+    ],
+    "EmperorScience.NearestEven.midpoint": [
+      "propext"
+    ],
+    "EmperorScience.NearestEven.carry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.NearestEven.pick_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.NearestEven.roundIndex_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.point_strict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.grid": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.chooseWidth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.nearest_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.overflow_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.rounds_to_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.lowPrefix_eq_zero_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.digit_pair": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.lowPrefix_lt": [
+      "propext"
+    ],
+    "EmperorScience.Binary32.digits_round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.digit_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.extract": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.guard_round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EmperorScience.Binary32.magnitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    [
+      "Nearest",
+      "2 * r = d ∧ q % 2 = 0",
+      "2 * r = d ∧ q % 2 = 1"
+    ],
+    [
+      "Round",
+      "2^426 - 2^401 ≤ x",
+      "2^426 - 2^402 ≤ x"
+    ],
+    [
+      "Prefix",
+      "lowPrefix x i ||| digit x i",
+      "lowPrefix x i ^^^ digit x i"
+    ],
+    [
+      "Guard",
+      "sticky = true ∨ q % 2 = 1",
+      "sticky = false ∨ q % 2 = 1"
+    ]
+  ]
+}
