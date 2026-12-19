@@ -124,6 +124,22 @@ when used alone.
 - Without a live match, the match input is zero and its update goes to table entry 0, which no live match uses.
   This keeps the bit image free of a special case.
 
+## Pretraining experiment
+
+`twin p enwik8 - tests=<files> n=<bytes> slots=24 mt=24`, raw lines for n = 90,000,000. The `bpc` list is
+cold, warm, frozen, small as defined in [LANDSCAPE.md](LANDSCAPE.md), which has the full table.
+```
+{"test":"wiki_2k","bytes":2000,"pretrain":90000000,"cold":1042,"warm":387,"frozen":421,"small":993,"bpc":[4.168,1.548,1.684,3.972]}
+{"test":"wiki_20k","bytes":20000,"pretrain":90000000,"cold":6426,"warm":4062,"frozen":4735,"small":6116,"bpc":[2.570,1.625,1.894,2.446]}
+{"test":"wiki_200k","bytes":200000,"pretrain":90000000,"cold":50927,"warm":37492,"frozen":44908,"small":49188,"bpc":[2.037,1.500,1.796,1.968]}
+{"test":"wiki_2000k","bytes":2000000,"pretrain":90000000,"cold":422657,"warm":362484,"frozen":461685,"small":415234,"bpc":[1.691,1.450,1.847,1.661]}
+{"test":"book_2k","bytes":2000,"pretrain":90000000,"cold":980,"warm":598,"frozen":722,"small":942,"bpc":[3.920,2.392,2.888,3.768]}
+{"test":"book_20k","bytes":20000,"pretrain":90000000,"cold":6574,"warm":5053,"frozen":6731,"small":6396,"bpc":[2.630,2.021,2.692,2.558]}
+{"test":"book_200k","bytes":200000,"pretrain":90000000,"cold":48651,"warm":44092,"frozen":64075,"small":48026,"bpc":[1.946,1.764,2.563,1.921]}
+{"test":"license_35k","bytes":35149,"pretrain":90000000,"cold":9070,"warm":7051,"frozen":9387,"small":8836,"bpc":[2.064,1.605,2.137,2.011]}
+{"test":"code_200k","bytes":200000,"pretrain":90000000,"cold":31422,"warm":30345,"frozen":69691,"small":31203,"bpc":[1.257,1.214,2.788,1.248]}
+```
+
 ## Not done
 
 - A full enwik8 pass through the engine. It was started on 2026-12-19 at `slots=26 mt=24` and takes about four

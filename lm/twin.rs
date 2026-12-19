@@ -43,23 +43,28 @@ const M32: u64 = 0xffff_ffff;
 #[inline] fn wget(u: u16, init: i64) -> i64 { (((u as i64) + init + 32768) & 0xffff) - 32768 }
 #[inline] fn wput(w: i64, init: i64) -> u16 { ((w - init) & 0xffff) as u16 }
 
+#[derive(Clone)]
 pub struct Params { pub lr: i64, pub lr2: i64, pub sh: u32, pub nlim: i64, pub dmax: i64, pub winit: i64, pub w2init: i64,
                     pub apm_rate: u32, pub mlim: i64 }
 
+#[derive(Clone)]
 pub struct Model {
     pub lay: Layout, pub mem: Vec<u16>, pub par: Params,
     c0: u32, c4: u64, c8: u64, word: u64, word1: u64, inword: bool,
     keys: [u64; N], base: [u32; N], pos: u32, mptr: u32, mlen: u32, pred: u32, rng: u64,
     pub x1: u32, pub x2: u32, pub x: u32, pub out: Vec<u8>, pub bits: f64, pub quiet: bool, pub trace: u64,
+    // Experiments only, not part of the images: no parameter updates, and a slot of zeros for unknown contexts.
+    pub frozen: bool, zero_slot: u32,
 }
 
 impl Model {
     pub fn new(slog: u32, mtlog: u32, hist_len: u32, par: Params) -> Model {
         let lay = Layout::new(slog, mtlog, hist_len);
-        let mem = vec![0u16; lay.words as usize];
+        let mem = vec![0u16; lay.words as usize + 16];
+        let zero_slot = lay.words;
         let mut m = Model { lay, mem, par, c0: 1, c4: 0, c8: 0, word: 0, word1: 0, inword: false, keys: [0; N],
                             base: [0; N], pos: 0, mptr: 0, mlen: 0, pred: 0, rng: 1, x1: 0, x2: 0xffff_ffff, x: 0,
-                            out: Vec::new(), bits: 0.0, quiet: false, trace: 0 };
+                            out: Vec::new(), bits: 0.0, quiet: false, trace: 0, frozen: false, zero_slot };
         m.set_keys();
         m.resolve();
         m
@@ -86,7 +91,7 @@ impl Model {
             plan[i] = if ca == ck { (a, ck, false) } else if cb == ck { (b, ck, false) } else {
                 let pri = |c: u16, s: u16| -> u32 { if c == 0 { 0 } else { 1 + (s & 15) as u32 + ((s >> 4) & 15) as u32 } };
                 let (pa, pb) = (pri(ca, self.mem[a as usize + 1]), pri(cb, self.mem[b as usize + 1]));
-                (if pb < pa { b } else { a }, ck, true)
+                if self.frozen { (self.zero_slot, ck, false) } else { (if pb < pa { b } else { a }, ck, true) }
             };
         }
         // All eight decisions see the memory as it was. Claims are then applied in context order.
@@ -160,6 +165,11 @@ impl Model {
             self.x1 <<= 8; self.x2 = (self.x2 << 8) | 255;
         }
         self.bits -= ((if bit == 1 { p } else { 4096 - p }) as f64 / 4096.0).log2();
+        if self.frozen {
+            self.c0 = c0 * 2 + bit;
+            if self.c0 >= 256 { self.byte_end(); } else if self.c0 >= 16 && self.c0 < 32 { self.resolve(); }
+            return bit;
+        }
         // learn
         let b = bit as i64;
         self.rng = mix(self.pos as u64 * 256 + c0 as u64);
@@ -254,7 +264,7 @@ impl Model {
     }
     pub fn fnv(&self) -> u64 {
         let mut h = 0xcbf2_9ce4_8422_2325u64;
-        for &w in &self.mem { h = (h ^ w as u64).wrapping_mul(0x100_0000_01b3); }
+        for &w in &self.mem[..self.lay.words as usize] { h = (h ^ w as u64).wrapping_mul(0x100_0000_01b3); }
         h
     }
 }
@@ -266,8 +276,11 @@ fn main() {
     let data = fs::read(&args[2]).unwrap();
     let mut par = Params { lr: 10, lr2: 2, sh: 20, nlim: 1023, dmax: 2048, winit: 1228, w2init: 1365, apm_rate: 7, mlim: 1023 };
     let mut slog = 22; let mut mtlog = 22; let mut n = usize::MAX; let mut seed = 1u64; let mut trace = 0u64;
+    let mut tests: Vec<String> = Vec::new();
     for a in args.iter().skip(4) {
-        let (k, v) = a.split_once('=').unwrap(); let v: i64 = v.parse().unwrap();
+        let (k, v) = a.split_once('=').unwrap();
+        if k == "tests" { tests = v.split(',').map(|x| x.to_string()).collect(); continue; }
+        let v: i64 = v.parse().unwrap();
         match k { "lr" => par.lr = v, "lr2" => par.lr2 = v, "sh" => par.sh = v as u32, "nlim" => par.nlim = v, "dmax" => par.dmax = v,
                   "winit" => par.winit = v, "w2init" => par.w2init = v, "apmrate" => par.apm_rate = v as u32,
                   "mlim" => par.mlim = v, "slots" => slog = v as u32, "mt" => mtlog = v as u32, "n" => n = v as usize, "seed" => seed = v as u64, "trace" => trace = v as u64,
@@ -309,6 +322,40 @@ fn main() {
             for _ in 0..g { out.push(m.decode_byte(&mut src)); }
             fs::write(&args[3], &out).unwrap();
             println!("{{\"prompt\":{},\"generated\":{},\"fnv\":\"{:016x}\"}}", data.len(), g, m.fnv());
+        }
+        "p" => {
+            // Pretraining experiment: learn the first n bytes of <in>, then code each test file four ways.
+            let n = n.min(data.len());
+            let files: Vec<Vec<u8>> = tests.iter().map(|t| fs::read(t).unwrap()).collect();
+            let room = files.iter().map(|f| f.len()).max().unwrap_or(0);
+            let mut base = Model::new(slog, mtlog, (n + room) as u32 + 1, par.clone());
+            base.quiet = true;
+            for i in 0..n { base.encode_byte(data[i]); }
+            let code = |m: &mut Model, f: &[u8]| -> usize {
+                m.quiet = false; m.out.clear(); m.x1 = 0; m.x2 = 0xffff_ffff;
+                for &c in f { m.encode_byte(c); }
+                m.flush();
+                m.out.len()
+            };
+            for (name, f) in tests.iter().zip(&files) {
+                let mut cold = Model::new(slog, mtlog, f.len() as u32 + 1, par.clone());
+                let c = code(&mut cold, f);
+                drop(cold);
+                let mut m = base.clone();
+                let w = code(&mut m, f);
+                let mut m = base.clone(); m.frozen = true;
+                let z = code(&mut m, f);
+                // keep only the small learned parts: logit tables, weights, refinement tables
+                let mut m = base.clone();
+                let lay = m.lay;
+                for x in &mut m.mem[lay.slot as usize..lay.sm as usize] { *x = 0; }
+                for x in &mut m.mem[lay.mt as usize..lay.hist as usize] { *x = 0; }
+                m.mlen = 0;
+                let s = code(&mut m, f);
+                let bpc = |x: usize| x as f64 * 8.0 / f.len().max(1) as f64;
+                println!("{{\"test\":\"{}\",\"bytes\":{},\"pretrain\":{},\"cold\":{},\"warm\":{},\"frozen\":{},\"small\":{},\"bpc\":[{:.3},{:.3},{:.3},{:.3}]}}",
+                         name, f.len(), n, c, w, z, s, bpc(c), bpc(w), bpc(z), bpc(s));
+            }
         }
         _ => panic!("mode"),
     }

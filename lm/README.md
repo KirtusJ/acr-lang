@@ -38,7 +38,8 @@ takes the other road, context mixing as in PAQ, and reworks it for a machine wit
 
 [twin.rs](twin.rs) is the same model in Rust with no engine. It defines the integers exactly and is fast enough
 for experiments. [check.py](check.py) checks that engine and twin agree. [RESULTS.md](RESULTS.md) has the raw
-output, the commands and the experiments behind the design.
+output, the commands and the experiments behind the design. [LANDSCAPE.md](LANDSCAPE.md) places the model among
+published systems and reports what pretraining does for it.
 
 ## Results
 
