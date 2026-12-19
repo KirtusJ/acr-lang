@@ -12,7 +12,7 @@ Run `.\cmd\build.cmd` from a trusted checkout. It uses Clang's assembler and LLD
 emperor [--raw] FILE.emp [HEX|- [BUDGET]]
 ```
 
-- Use a stable, regular local program file. Paths follow [Windows argument splitting](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw). The launcher opens the exact path, including its suffix. There is no fallback search. Bytes select the format.
+- Use a stable, regular local program file. Paths follow [Windows argument splitting](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw). The launcher opens the exact path, including its suffix. There is no fallback search. Bytes select the format. Files of 8209 through 4294967295 bytes reach the length diagnostic without a body read (status 1, exit 1). A file of 4294967296 bytes or more has no u32 transport length. The launcher reports a file error and exits 2 without truncating the length.
 - Omit input or use a single hyphen for empty input. Otherwise supply one to 256 bytes as an even number of hexadecimal digits without a prefix, whitespace or separators. Do not pass secrets on a command line.
 - Budget defaults to 1048576. An explicit budget is one to ten unsigned decimal digits in the u32 range. Values above 1048576 reach the engine for the documented diagnostic.
 - Default output is one JSON object. Value is an unsigned decimal string. Output is lowercase hexadecimal. Offset is the failing byte or 4294967295 when no position is specified. Bound is the profile-1 W where defined. See the [result layout](../spec/0.md) and [profile 1](../spec/1.md).
