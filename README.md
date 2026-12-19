@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-<p align="center">A small binary programming language for bounded computation on x86-64.</p>
+<p align="center">A binary programming language for bounded computation.</p>
 
 <p align="center">
   <a href="#run-a-program">Quick start</a> ·
@@ -60,4 +60,8 @@ Expect status 32 at byte 24 and no published value. The [runner guide](cmd/READM
 | Bare metal experiment | Runs a cooperative scheduler after exiting boot services in QEMU | [Original](review/B2.md) · [Current](review/B5.md) |
 | Verification | Compares reference behavior, machine results and selected Lean statements | [Checks](review/README.md) · [Limitations](review/parent.md) |
 
-Emperor is named for the emperor penguin. Earlier work called it ACR Lang. [The transition](review/emperor.md) preserves the original program bytes. [ACR Core](https://github.com/KirtusJ/acr-protocol) is a review protocol used during development. Its examples use ordinary instructions and confer no authority.
+## Project
+
+Emperor is named for the emperor penguin. Read the [scope of the language, numerical software and review procedures](spec/scope.md).
+
+By **Kirtus Justus** · [MIT License](LICENSE) · [AI acknowledgements](ACKNOWLEDGEMENTS.md)
