@@ -4,6 +4,7 @@
 
 | Baseline | Question | Evidence |
 |---|---|---|
+| [B7–B9](B7-B9.md) | Can a consuming stage rely on its input, credit and generated programs? | [Tagged evidence, open limits and separate experiments](B7-B9.md) |
 | [B6](B6.md) | Can Emperor build and check a program and carry state between calls? | [Construction](../examples/construct/README.md) · [Library](../library/README.md) · [Records](../evidence/b6/) |
 | [B5](B5.md) | What can Lean check about one binary, and how can Rust call it? | [Lean](../proof/README.md) · [Rust](../rust/README.md) · [Records](../evidence/b5/) |
 | [B4](B4.md) | Can two collaborators supply working kernels and applications directly as bytes? | [Original images](../examples/direct/) · [Guest results](../evidence/b4/) · [Emperor migration](emperor.md) |

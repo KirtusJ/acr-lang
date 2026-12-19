@@ -1,0 +1,278 @@
+import Std
+
+namespace EmperorCRC32
+
+abbrev B4  := BitVec 4
+abbrev B8  := BitVec 8
+abbrev B32 := BitVec 32
+abbrev B64 := BitVec 64
+
+abbrev Table := B4 → B32
+
+/-!
+  The supplied reflected CRC-32 nibble table.
+
+  The final branch is necessarily index 15 because the argument
+  is a four-bit bit-vector.
+-/
+
+def crcTable (i : B4) : B32 :=
+  if i = 0  then 0x00000000 else
+  if i = 1  then 0x1DB71064 else
+  if i = 2  then 0x3B6E20C8 else
+  if i = 3  then 0x26D930AC else
+  if i = 4  then 0x76DC4190 else
+  if i = 5  then 0x6B6B51F4 else
+  if i = 6  then 0x4DB26158 else
+  if i = 7  then 0x5005713C else
+  if i = 8  then 0xEDB88320 else
+  if i = 9  then 0xF00F9344 else
+  if i = 10 then 0xD6D6A3E8 else
+  if i = 11 then 0xCB61B38C else
+  if i = 12 then 0x9B64C2B0 else
+  if i = 13 then 0x86D3D2D4 else
+  if i = 14 then 0xA00AE278 else
+                  0xBDBDF21C
+
+/-!
+  Fixed-width conversions and low-bit extraction.
+
+  All right shifts below are logical right shifts.
+-/
+
+def widen (s : B32) : B64 :=
+  s.zeroExtend 64
+
+def low32 (x : B64) : B32 :=
+  x.extractLsb' 0 32
+
+def lowByte (x : B64) : B8 :=
+  x.extractLsb' 0 8
+
+def idx32 (x : B32) : B4 :=
+  x.extractLsb' 0 4
+
+def idx64 (x : B64) : B4 :=
+  x.extractLsb' 0 4
+
+/-!
+  Separate the shift/XOR arithmetic from the table lookup.
+
+  The lookup result is always a 32-bit quantity, including
+  when the running state is a 64-bit quantity.
+-/
+
+def mix32 (x v : B32) : B32 :=
+  (x >>> 4) ^^^ v
+
+def mix64 (x : B64) (v : B32) : B64 :=
+  (x >>> 4) ^^^ widen v
+
+def nibble32 (t : Table) (x : B32) : B32 :=
+  mix32 x (t (idx32 x))
+
+def nibble64 (t : Table) (x : B64) : B64 :=
+  mix64 x (t (idx64 x))
+
+/-!
+  Reference implementation: XOR one byte into a 32-bit
+  internal accumulator, then consume two nibbles.
+-/
+
+def byteInput (s : B32) (b : B8) : B32 :=
+  s ^^^ b.zeroExtend 32
+
+def byteStep (t : Table) (s : B32) (b : B8) : B32 :=
+  nibble32 t (nibble32 t (byteInput s b))
+
+/-!
+  Two consecutive 64-bit nibble updates.
+-/
+
+def pair64 (t : Table) (x : B64) : B64 :=
+  nibble64 t (nibble64 t x)
+
+/-!
+  Three small arithmetic facts.
+
+  They contain no uninterpreted lookup functions.
+  In particular, v and w are arbitrary 32-bit values.
+-/
+
+/-- Both computations use the same first table index. -/
+theorem firstIndex (s : B32) (d : B64) :
+    idx64 (widen s ^^^ d) =
+      idx32 (byteInput s (lowByte d)) := by
+  unfold idx64 idx32 byteInput lowByte widen
+  bv_decide
+
+/--
+  If the first lookup returns v, both computations use the
+  same second table index.
+
+  The remaining seven bytes cannot yet affect that index.
+-/
+theorem secondIndex (s : B32) (d : B64) (v : B32) :
+    idx64 (mix64 (widen s ^^^ d) v) =
+      idx32 (mix32 (byteInput s (lowByte d)) v) := by
+  unfold idx64 idx32 mix64 mix32 byteInput lowByte widen
+  bv_decide
+
+/--
+  Once the two lookup results agree, the difference between
+  the two computations is exactly the unconsumed data.
+
+  This is an equality of full 64-bit words.
+-/
+theorem pairArithmetic
+    (s : B32) (d : B64) (v w : B32) :
+    mix64 (mix64 (widen s ^^^ d) v) w =
+      widen (mix32 (mix32 (byteInput s (lowByte d)) v) w)
+        ^^^ (d >>> 8) := by
+  unfold mix64 mix32 byteInput lowByte widen
+  bv_decide
+
+/-!
+  Main local simulation lemma.
+
+  No assumptions are made about the lookup function.
+-/
+
+theorem pairBridge (t : Table) (s : B32) (d : B64) :
+    pair64 t (widen s ^^^ d) =
+      widen (byteStep t s (lowByte d)) ^^^ (d >>> 8) := by
+  unfold pair64 byteStep nibble64 nibble32
+  rw [firstIndex s d]
+  rw [secondIndex s d]
+  apply pairArithmetic
+
+/-!
+  Loop models.
+
+  pairs64 n performs exactly 2*n nibble updates on a
+  64-bit word, without any intervening truncation.
+
+  bytes32 n consumes n bytes from a little-endian word,
+  least significant byte first.
+
+  remaining n is the unconsumed portion of the data word.
+-/
+
+def pairs64 (t : Table) : Nat → B64 → B64
+  | 0,     x => x
+  | n + 1, x => pairs64 t n (pair64 t x)
+
+def bytes32 (t : Table) : Nat → B32 → B64 → B32
+  | 0,     s, _ => s
+  | n + 1, s, d =>
+      bytes32 t n (byteStep t s (lowByte d)) (d >>> 8)
+
+def remaining : Nat → B64 → B64
+  | 0,     d => d
+  | n + 1, d => remaining n (d >>> 8)
+
+/-!
+  General simulation invariant.
+
+  After consuming n bytes, the wide state consists of the
+  zero-extended reference accumulator XOR the remaining data.
+-/
+
+theorem simulation (t : Table) (n : Nat) (s : B32) (d : B64) :
+    pairs64 t n (widen s ^^^ d) =
+      widen (bytes32 t n s d) ^^^ remaining n d := by
+  induction n generalizing s d with
+  | zero =>
+      rfl
+  | succ n ih =>
+      rw [pairs64, bytes32, remaining]
+      rw [pairBridge]
+      exact ih (byteStep t s (lowByte d)) (d >>> 8)
+
+/-!
+  Fixed-width endpoint facts.
+-/
+
+/-- Eight logical byte shifts exhaust a 64-bit data word. -/
+theorem remainingEight (d : B64) :
+    remaining 8 d = 0 := by
+  simp only [remaining]
+  bv_decide
+
+theorem xorZero64 (x : B64) :
+    x ^^^ (0 : B64) = x := by
+  bv_decide
+
+theorem low32Widen (s : B32) :
+    low32 (widen s) = s := by
+  unfold low32 widen
+  bv_decide
+
+theorem high32Widen (s : B32) :
+    (widen s >>> 32) = (0 : B64) := by
+  unfold widen
+  bv_decide
+
+/-!
+  One complete eight-byte block, still returning its full
+  64-bit intermediate result.
+-/
+
+def blockWide (t : Table) (s : B32) (d : B64) : B64 :=
+  pairs64 t 8 (widen s ^^^ d)
+
+/--
+  Strong form: all sixteen 64-bit nibble updates produce
+  exactly the zero extension of the eight-byte reference
+  result, not merely the same low 32 bits.
+-/
+theorem blockWide_equiv (t : Table) (s : B32) (d : B64) :
+    blockWide t s d = widen (bytes32 t 8 s d) := by
+  unfold blockWide
+  rw [simulation, remainingEight, xorZero64]
+
+/-- Consequently, truncation at the block boundary is safe. -/
+theorem blockWide_high_zero (t : Table) (s : B32) (d : B64) :
+    (blockWide t s d >>> 32) = (0 : B64) := by
+  rw [blockWide_equiv, high32Widen]
+
+/-- The optimized block update, with explicit final truncation. -/
+def block32 (t : Table) (s : B32) (d : B64) : B32 :=
+  low32 (blockWide t s d)
+
+/-- Eight-byte arithmetic equivalence for any four-bit table. -/
+theorem block32_equiv (t : Table) (s : B32) (d : B64) :
+    block32 t s d = bytes32 t 8 s d := by
+  unfold block32
+  rw [blockWide_equiv, low32Widen]
+
+/-!
+  Concrete CRC-32 specialization.
+-/
+
+/--
+  The principal requested result.
+
+  s is the incoming internal CRC accumulator.
+  d contains eight data bytes in little-endian order.
+  Neither side applies an initial or final complement.
+-/
+theorem crc32_block_equiv (s : B32) (d : B64) :
+    block32 crcTable s d = bytes32 crcTable 8 s d := by
+  exact block32_equiv crcTable s d
+
+/--
+  The full-width result at the block boundary also agrees
+  with the zero-extended reference accumulator.
+-/
+theorem crc32_block_wide_equiv (s : B32) (d : B64) :
+    blockWide crcTable s d =
+      widen (bytes32 crcTable 8 s d) := by
+  exact blockWide_equiv crcTable s d
+
+/-- No information is lost by the final narrowing to 32 bits. -/
+theorem crc32_block_high_zero (s : B32) (d : B64) :
+    (blockWide crcTable s d >>> 32) = (0 : B64) := by
+  exact blockWide_high_zero crcTable s d
+
+end EmperorCRC32

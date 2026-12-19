@@ -1,0 +1,177 @@
+{
+ "1 files": {
+  "library_images_unchanged": 14,
+  "sha256": "a026caacd459795f04e1a7d9520dde8c7bacac20d391d7e6899fa050ddfdbad9"
+ },
+ "2 static": {
+  "cells": 168,
+  "bytes": 1360,
+  "bound": 2772,
+  "library_cells": 42,
+  "library_bytes": 352,
+  "library_bound": 13082
+ },
+ "3 counts": {
+  "requests": 753,
+  "counts": "0..250, three previous values each"
+ },
+ "4 oversize": {
+  "requests": 2256,
+  "lowest": 251,
+  "highest": 65535
+ },
+ "5 adversarial": {
+  "requests": 448
+ },
+ "6 budgets": {
+  "requests": 196
+ },
+ "7 long data": {
+  "regular": [
+   {
+    "bytes": 0,
+    "calls": 1,
+    "steps": 70,
+    "library_steps": 26
+   },
+   {
+    "bytes": 1,
+    "calls": 1,
+    "steps": 84,
+    "library_steps": 77
+   },
+   {
+    "bytes": 249,
+    "calls": 1,
+    "steps": 2688,
+    "library_steps": 12725
+   },
+   {
+    "bytes": 250,
+    "calls": 1,
+    "steps": 2702,
+    "library_steps": 12776
+   },
+   {
+    "bytes": 251,
+    "calls": 2,
+    "steps": 2786,
+    "library_steps": 12853
+   },
+   {
+    "bytes": 499,
+    "calls": 2,
+    "steps": 5390,
+    "library_steps": 25501
+   },
+   {
+    "bytes": 500,
+    "calls": 2,
+    "steps": 5404,
+    "library_steps": 25552
+   },
+   {
+    "bytes": 4097,
+    "calls": 17,
+    "steps": 44324,
+    "library_steps": 209389
+   },
+   {
+    "bytes": 65537,
+    "calls": 263,
+    "steps": 708400,
+    "library_steps_by_formula": 3349225
+   },
+   {
+    "bytes": 1048579,
+    "calls": 4195,
+    "steps": 11333112,
+    "library_steps_by_formula": 53586599
+   }
+  ],
+  "irregular": {
+   "bytes": 20000,
+   "calls": 342,
+   "steps": 236432
+  }
+ },
+ "8 mutation": {
+  "mutants": 2720,
+  "requests_per_mutant": 15,
+  "step_cap": 2772,
+  "by_region": {
+   "header": {
+    "rejected": 28,
+    "wrong": 4,
+    "cost_only": 0,
+    "survived": 0
+   },
+   "cells": {
+    "rejected": 1489,
+    "wrong": 1185,
+    "cost_only": 6,
+    "survived": 8
+   }
+  },
+  "cost_only": [
+   [
+    540,
+    1
+   ],
+   [
+    541,
+    1
+   ],
+   [
+    1220,
+    1
+   ],
+   [
+    1221,
+    1
+   ],
+   [
+    1221,
+    -1
+   ],
+   [
+    1222,
+    1
+   ]
+  ],
+  "survived": [
+   [
+    18,
+    1
+   ],
+   [
+    18,
+    -1
+   ],
+   [
+    509,
+    1
+   ],
+   [
+    509,
+    -1
+   ],
+   [
+    510,
+    1
+   ],
+   [
+    510,
+    -1
+   ],
+   [
+    511,
+    1
+   ],
+   [
+    511,
+    -1
+   ]
+  ]
+ }
+}
