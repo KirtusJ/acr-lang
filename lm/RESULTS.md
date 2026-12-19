@@ -148,7 +148,32 @@ bytes for all 100,000,000 [enwik8](https://www.mattmahoney.net/dc/textdata.html)
 at `slots=26 mt=24`. All ten intermediate counts, the word count and the final fingerprint
 matched. The encoded file SHA-256 was
 `4144137abcd1196713a57e1198b290c48ddc1e22ea050d20e8cdbbb6e6fbfe00`.
-This is a twin result. The measurements here establish no full-file engine result.
+This is a twin result. The full-file engine result is recorded in the next section.
+
+## Full enwik8 through the engine
+
+Linux container, `slots=26 mt=24`, all 100,000,000 bytes coded by the three Emperor
+images through `out/emperor.so`:
+
+```
+{"out":19359208,"calls":1200000002,"cells":2705223440081,"words":1279736587,"seconds":10627.6,"fnv":"a6d5ec6a2d90ff4a"}
+```
+
+- The output file compared equal to the twin's with `cmp` (19,359,208 bytes), and its
+  SHA-256 is `4144137abcd1196713a57e1198b290c48ddc1e22ea050d20e8cdbbb6e6fbfe00`, the
+  value of the Windows twin run above. Word count and fingerprint equal the twin's.
+- 10,627.6 s of coding time is about 106 µs per input byte and 27,052 cells per byte.
+- The pass was not one uninterrupted process. The host used was a copy of the earlier
+  [host](host.rs) (commit 9a7d80f) with one addition: every 8 MiB of input it wrote the
+  whole word memory, carry and output so far to disk. The process was stopped twice
+  (a task time limit at 61.9 MB, a container restart at 76.5 MB) and resumed from the
+  checkpoints at 58,720,256 and 75,497,472 bytes. The seconds figure sums the three
+  segments and leaves out the repeated work. That host is not in the repository.
+- Before the run, a stop at 25,000 bytes followed by a resume gave the same output
+  as an uninterrupted run on a small input (32,170 bytes).
+- The three images used are byte-identical to what [gen.py](gen.py) produces now for
+  `26 24`.
+- The decode direction was not run through the engine at this size.
 
 On the first 1,000,000 bytes at 22/22, an instrumented replay compared all 226,992
 output bytes and all 148,937,803 final words directly. One deliberately changed final
