@@ -5,3 +5,4 @@
 *.elf binary
 *.dat binary
 *.vec binary
+*.zip binary
