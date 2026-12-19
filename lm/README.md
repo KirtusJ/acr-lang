@@ -52,7 +52,8 @@ Coded size in bytes; the model's output decodes back to the input exactly.
 | zstd -22 | 2,793,338 | 25,333,695 |
 | xz -9e | 2,720,256 | 24,831,648 |
 | 7z PPMd order 16 | 2,296,690 | 21,553,033 |
-| zpaq -m5 (context mixing, maximum) | 2,091,358 | 19,625,015 |
+| zpaq -m5 (context mixing, default 64 MB blocks) | 2,091,358 | 19,625,015 |
+| zpaq -m57 (one block; measured on the `codex/robird` branch, not here) | | 19,084,598 |
 | this model, 0.47 billion words (`slots=24`) | 2,100,446 | 19,705,456 |
 | this model, 1.28 billion words (`slots=26`) | | **19,359,208** (1.549 bits per byte) |
 
@@ -74,7 +75,7 @@ This model on the same megabyte: 1.82 bits per byte (twin 3 s, engine 138 s).
 Limits, stated plainly. From the published record, not measured here: large transformers trained for many
 passes on GPUs reach about 1.0 bits per byte on enwik8's test split, and the strongest context mixers (cmix,
 paq8) reach about 1.2 on the whole file. This
-model is not in that class. What it has instead: it beats zpaq's strongest setting, it learns in one pass with
+model is not in that class. What it has instead: it beats zpaq -m5 with default blocks but is 1.4% behind zpaq -m57 in a single block, it learns in one pass with
 no separate training, every run is bit-reproducible on any host, and each bit has a fixed cost bound checked by
 the engine before it runs.
 

@@ -16,7 +16,8 @@ measured here. Some are self-reported by their authors.
 | ts_zip (Bellard) | pretrained RWKV 169M, weights not counted | | 135,443,237 bytes, 1.084 bits/byte | GPU, up to 1 MB/s |
 | paq8px v206 -12L | context mixing, many specialised models | 15,849,084 bytes | | slow, CPU |
 | LLMZip, FineZip | pretrained 7B to 8B LLM + arithmetic coding | 0.71 bits/char on 1 MB of text8 (LLMZip) | | 9.5 days per 10 MB (LLMZip), 4 hours (FineZip) |
-| zpaq -m5 (measured here) | context mixing | 19,625,015 bytes | | 243 s |
+| zpaq -m57, one block (measured on the `codex/robird` branch) | context mixing | 19,084,598 bytes | | |
+| zpaq -m5, default blocks (measured here) | context mixing | 19,625,015 bytes | | 243 s |
 | **this model, 1.28 billion words (measured here, twin)** | context mixing in Emperor | **19,359,208 bytes** | | twin 3 µs/byte, engine about 130 µs/byte |
 
 Reading of the table:
