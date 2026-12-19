@@ -6,6 +6,7 @@ The library supplies reusable instruction sequences and complete programs. See t
 
 | Path | Content |
 |---|---|
+| [Weighted selection](choice/README.md) | Standalone page program, bounded host and Lean interval proof. Separate from the packed manifest below. |
 | [Program packer](packer/README.md) | Two producers, four request files and their executable products |
 | `lib/*.emp` | Four complete library images (one profile 0, three profile 1) |
 | `leaf/*.emp` | Eight complete test images, each carrying one reusable leaf |

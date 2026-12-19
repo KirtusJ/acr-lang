@@ -1,0 +1,24 @@
+{
+  "sha256": "d5b4ea710643e99743f7ada28db58c9dde1d0e571bf6a005885eca9e36157cab",
+  "bytes": 152,
+  "steps": 220,
+  "cases": 1054,
+  "evaluators": [
+    "profile",
+    "native",
+    "rust"
+  ],
+  "stale_rejected": true,
+  "valid_tickets": 6063,
+  "rejected_tables": 12,
+  "page_calls": 19296,
+  "guest": {
+    "new_cases": 124,
+    "total": 258,
+    "elf": "8fa3fdca4145697f88950e6959a05053374b3c4a376928cfc23f92b19f5a312e",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "serial_sha256": "6e40cfc494f0c019254c9b6d24ae0be4a326aaff52bb1950423d69bdeda81b91",
+    "application_exit": 0,
+    "emulator_exit": 0
+  }
+}

@@ -1,5 +1,7 @@
 # RoBird
 
+The [standalone RoBird repository](https://github.com/KirtusJ/RoBird) maintains the language model and English generation experiments. This directory contains the byte predictor for use with this Emperor checkout.
+
 RoBird is a byte language model for [Emperor](../README.md). It predicts the next bit,
 encodes or decodes it, and adapts immediately. A small trained file can initialize the
 predictor for a new document without bringing along the training text or its match index.
