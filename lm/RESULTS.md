@@ -1,7 +1,8 @@
-# Measurement record
+# RoBird measurement record
 
-Everything behind the numbers in [README.md](README.md): data, machine, commands, raw output, and the
-experiments that shaped the design. Dated 2026-12-19.
+The original cold measurements below used the model at
+[`9a7d80f`](https://github.com/KirtusJ/emperor-lang/tree/9a7d80f1a7e70f0355c6221f3564f5105285f8cb/lm).
+These results concern the cold predictor. [Transfer results](TRANSFER.md) cover the prior separately.
 
 ## Data and machine
 
@@ -22,7 +23,7 @@ gzip -9, bzip2 -9, xz -9e, zstd -19 and --ultra -22, 7z with PPMd at order 16, z
 ```
 
 `words` in the output counts every 16-bit word of state, including one word per input byte of history.
-`fnv` is FNV-1a over that whole memory.
+`fnv` is a diagnostic 64-bit FNV-style fold over 16-bit words, with one multiplication per word.
 
 ## Raw output: final design
 
@@ -57,7 +58,7 @@ First 1 MB, `slots=22 mt=22`, engine then twin. Output files compared equal with
 {"bytes":1000000,"coded":226992,"bpc":1.8159,"model_bpc":1.8147,"words":148937803,"fnv":"0974aa14bd35d431"}
 ```
 
-Transformer reference, first 1 MB:
+Transformer reference, first 1 MB (historical output, `coded` is an estimate based on cross-entropy):
 ```
 {"bytes": 999424, "coded": 496170, "bpc": 3.9717, "seconds": 189, "parameters": 693760, "d": 128, "layers": 3, "streams": 32, "step": 128, "ctx": 128, "lr": 0.002, "threads": 2}
 ```
@@ -124,9 +125,46 @@ when used alone.
 - Without a live match, the match input is zero and its update goes to table entry 0, which no live match uses.
   This keeps the bit image free of a special case.
 
-## Not done
+## Independent reproduction and interpretation
 
-- A full enwik8 pass through the engine. It was started on 2026-12-19 at `slots=26 mt=24` and takes about four
-  hours; this record will be updated if it completes. Until then the 100 MB figures are twin results, backed by
-  the engine and twin agreeing word for word on 1 MB and on the cases in `check.py`.
-- The Windows-only tests of the repository were not run; this work was done on Linux.
+On Windows x64, a separate build of the original Rust twin reproduced **19,359,208**
+bytes for all 100,000,000 [enwik8](https://www.mattmahoney.net/dc/textdata.html) bytes
+at `slots=26 mt=24`. All ten intermediate counts, the word count and the final fingerprint
+matched. The encoded file SHA-256 was
+`4144137abcd1196713a57e1198b290c48ddc1e22ea050d20e8cdbbb6e6fbfe00`.
+This is a twin result. The measurements here establish no full-file engine result.
+
+On the first 1,000,000 bytes at 22/22, an instrumented replay compared all 226,992
+output bytes and all 148,937,803 final words directly. One deliberately changed final
+word was detected. The engine reported 12,000,002 calls and 27,154,317,884 cells.
+A separate sparse-memory check at 26/24 matched the twin on a 65,536-byte prefix
+(18,534 encoded bytes). That check does not exercise the full allocation.
+The ordinary [test suite](check.py) compares fingerprints for the Rust paths.
+Output equality, final word equality and per-step equivalence are different claims.
+
+### Block size in ZPAQ
+
+A separate Windows x64 comparison used the [ZPAQ 7.15 distribution](https://mattmahoney.net/dc/zpaq.html)
+and two fresh archives. Both commands used a single thread. See the
+[method and block-size options](https://mattmahoney.net/dc/zpaqdoc.html).
+
+| Command | Blocks logged | Archive bytes |
+|---|---:|---:|
+| `zpaq64 a enwik8-m5.zpaq enwik8 -m5 -threads 1` | 2 | 19,625,017 |
+| `zpaq64 a enwik8-m57.zpaq enwik8 -m57 -threads 1` | 1 | 19,084,598 |
+
+The local default result differs by two bytes from the earlier 19,625,015.
+The twin stream is smaller than either default result and **274,610 bytes larger**
+than the single-block archive. Both methods use level 5. The block exponent changes
+from 6 to 7. Archive metadata and RoBird framing differ. These file sizes establish
+neither a ranking across methods nor a speed comparison.
+
+### Neural reference
+
+The historical 3.9717 figure is a predictive log loss over 999,424 byte targets
+in 32 parallel streams. Each stream omits 18 tail bytes. The transformer updates
+after each of 244 batches. RoBird's 1.815936 is eight times the actual frame length
+divided by all 1,000,000 input bytes, with per-bit updates. Different targets, metrics,
+memory budgets and update schedules prevent interpreting this pair as a controlled
+architecture comparison. The baseline requires positive context. With zero context
+the old indexing exposed a target at its own input position. The recorded run used 128.

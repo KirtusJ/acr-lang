@@ -1,18 +1,11 @@
-// Host for the language model images. It owns a word memory and calls the Emperor engine.
-// It gathers the words each image names, runs the image, and stores what comes back.
-// There is no model arithmetic here: no hashing, no probabilities, no coding, no learning.
-//
-//   host c|d|g <images dir> <in> <out> [n=bytes] [seed=1]
+// RoBird host for the Emperor images. The model, updates and range coding run in Emperor.
+mod engine;
+mod robird;
+mod sampling;
+
 use std::env;
-use std::ffi::{c_char, c_int, c_void, CString};
 use std::fs;
 use std::time::Instant;
-
-#[link(name = "dl")]
-extern "C" {
-    fn dlopen(path: *const c_char, flag: c_int) -> *mut c_void;
-    fn dlsym(handle: *mut c_void, name: *const c_char) -> *mut c_void;
-}
 
 const C: usize = 56;
 const IN_C: usize = 5;
@@ -35,15 +28,44 @@ struct Image { code: Vec<u8>, size: usize, xw: i64, zf: i64, sr: i64, req: usize
 #[repr(align(64))]
 struct Mailbox([u8; 16384]);
 
+/// Once the prompt has been consumed, peeks may repeat the same four bytes.
+/// Refill only positions consumed by the last image.
+struct Window {
+    rng: sampling::Source,
+    bytes: [u8; 4],
+    end: usize,
+}
+
+impl Window {
+    fn peek(&mut self, at: usize) -> [u8; 4] {
+        assert!(at <= self.end && self.end <= at + 4);
+        while self.end < at + 4 {
+            self.bytes.rotate_left(1);
+            self.bytes[3] = self.rng.next();
+            self.end += 1;
+        }
+        self.bytes
+    }
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
+    assert!(args.len() >= 5, "host c|d|g|t IMAGES IN OUT [prior=FILE]");
     let mode = args[1].as_str();
     let dir = &args[2];
     let data = fs::read(&args[3]).unwrap();
     let (mut n, mut seed) = (usize::MAX, 1u64);
+    let mut prior = None;
+    let mut limit = robird::LIMIT;
     for a in args.iter().skip(5) {
         let (k, v) = a.split_once('=').unwrap();
-        match k { "n" => n = v.parse().unwrap(), "seed" => seed = v.parse().unwrap(), _ => panic!("arg") }
+        match k {
+            "n" => { n = v.parse().unwrap(); assert!(n <= robird::LIMIT); }
+            "seed" => seed = robird::seed(v),
+            "prior" => { assert!(prior.is_none()); prior = Some(robird::Prior::read(v)); }
+            "limit" => { limit = v.parse().unwrap(); assert!(limit <= robird::LIMIT); }
+            _ => panic!("arg")
+        }
     }
     // manifest
     let mut words = 0usize;
@@ -72,27 +94,43 @@ fn main() {
             _ => panic!("manifest"),
         }
     }
-    // the job: one stream in, one stream out
-    let (m0, stream, rem, rem2): (u8, Vec<u8>, usize, usize) = match mode {
-        "c" => { let n = n.min(data.len()); (0, data[..n].to_vec(), n, 0) }
-        "d" => { let n = u32::from_le_bytes([data[0], data[1], data[2], data[3]]) as usize; (1, data[4..].to_vec(), n, 0) }
-        "g" => {
-            let g = if n == usize::MAX { 256 } else { n };
-            let mut s = data.clone();
-            let mut st = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
-            for _ in 0..4 * g + 64 { st ^= st << 13; st ^= st >> 7; st ^= st << 17; s.push((st >> 24) as u8); }
-            (2, s, data.len(), g)
+    // Old cold-only image folders need no sidecar.
+    let (mut logs, mut start) = ((0, 0), 0usize);
+    if mode == "t" || prior.is_some() {
+        let profile = fs::read_to_string(format!("{}/profile.txt", dir)).expect("regenerate images with gen.py");
+        let mut fields = profile.split_whitespace();
+        assert_eq!(fields.next(), Some("RBP1"));
+        let mut number = || fields.next().unwrap().parse::<u32>().unwrap();
+        logs = (number(), number());
+        robird::layout(logs.0, logs.1);
+        start = number() as usize;
+        let end = number() as usize;
+        assert_eq!(start, 16usize << logs.0);
+        assert_eq!(end, start + robird::WORDS);
+        assert_eq!(imgs[2].gather[8].base as usize, start);
+        assert_eq!(imgs[2].gather[21].base as usize, end);
+        assert_eq!(words, end + (65536 + (1 << 22)) * 17 + (2usize << logs.1));
+    }
+
+    // Training uses the ordinary prompt path with zero samples.
+    let (m0, stream, rem, rem2, check) = match mode {
+        "c" | "t" => {
+            let n = n.min(data.len());
+            (if mode == "t" { 2 } else { 0 }, &data[..n], n, 0, None)
         }
+        "d" => {
+            let (n, payload, check) = robird::unframe(&data, prior.as_ref(), logs, limit);
+            (1, payload, n, 0, check)
+        }
+        "g" => (2, &data[..], data.len(), if n == usize::MAX { 256 } else { n }, None),
         _ => panic!("mode"),
     };
-    let mut mem = vec![0u16; words + rem + rem2 + 1];
-    let entry: extern "C" fn(*mut u8) = unsafe {
-        let so = CString::new(env::var("EMPEROR_SO").unwrap_or("../out/emperor.so".into())).unwrap();
-        let h = dlopen(so.as_ptr(), 2);
-        assert!(!h.is_null(), "engine not found");
-        let name = CString::new("emp_sysv").unwrap();
-        std::mem::transmute(dlsym(h, name.as_ptr()))
-    };
+    let history = robird::history(rem.checked_add(rem2).unwrap(), limit) as usize;
+    assert!(words <= u32::MAX as usize - history);
+    let mut mem = vec![0u16; words + history];
+    if let Some(p) = &prior { p.install(&mut mem[start..start+robird::WORDS]); }
+    let mut window = Window { rng: sampling::Source::new(seed), bytes: [0; 4], end: 0 };
+    let entry = engine::load();
     let mut boxed = Box::new(Mailbox([0; 16384]));
     let mb = &mut boxed.0;
     let mut reg = [0u64; 8];
@@ -107,7 +145,9 @@ fn main() {
     let (mut calls, mut cells) = (0u64, 0u64);
     let t0 = Instant::now();
     let mut mark = 1usize << 20;
+    let expected_calls = 12 * (rem + rem2) as u64 + 2;
     while img != 255 {
+        assert!(calls < expected_calls, "job budget exhausted");
         let m = &imgs[img];
         if loaded != img { mb[1024..1024 + m.code.len()].copy_from_slice(&m.code); loaded = img; }
         mb[496..500].copy_from_slice(&(m.code.len() as u32).to_le_bytes());
@@ -115,7 +155,13 @@ fn main() {
         mb[504..508].copy_from_slice(&(1u32 << 20).to_le_bytes());
         let inp = &mut mb[512..512 + m.size];
         inp[0] = 0;
-        for j in 0..4 { inp[1 + j] = if at + j < stream.len() { stream[at + j] } else { 0 }; }
+        if rem2 > 0 && at >= stream.len() {
+            inp[1..5].copy_from_slice(&window.peek(at - stream.len()));
+        } else {
+            let peek = &stream[at..stream.len().min(at + 4)];
+            inp[1..5].fill(0);
+            inp[1..1+peek.len()].copy_from_slice(peek);
+        }
         inp[IN_C..IN_C + C].copy_from_slice(&carry);
         for e in &m.echo { inp[e[0]..e[0] + e[2]].copy_from_slice(&req[e[1]..e[1] + e[2]]); }
         for (gi, x) in m.gather.iter().enumerate() {
@@ -132,7 +178,8 @@ fn main() {
             addrs[gi] = a;
             for j in 0..x.n { inp[x.at + 2 * j..x.at + 2 * j + 2].copy_from_slice(&mem[a + j].to_le_bytes()); }
         }
-        entry(mb.as_mut_ptr());
+        // Aligned private mailbox, ABI chosen for the current target in engine.rs.
+        unsafe { entry(mb.as_mut_ptr()); }
         let status = u32::from_le_bytes([mb[0], mb[1], mb[2], mb[3]]);
         if status != 0 {
             let off = u32::from_le_bytes([mb[4], mb[5], mb[6], mb[7]]);
@@ -142,7 +189,9 @@ fn main() {
         cells += u32::from_le_bytes([mb[8], mb[9], mb[10], mb[11]]) as u64;
         let o = &mb[32..288];
         let next = o[0] as usize;
+        assert!(o[1] <= 4 && o[2] <= 4);
         at += o[1] as usize;
+        if rem2 == 0 { assert!(at <= stream.len(), "truncated input"); }
         for j in 0..o[2] as usize { out.push(o[7 - j]); }
         for w in &m.wb {
             let x = &m.gather[w[0]];
@@ -169,6 +218,9 @@ fn main() {
             for j in 0..8 { reg[j] = u32::from_le_bytes([o[p + 4 * j], o[p + 4 * j + 1], o[p + 4 * j + 2], o[p + 4 * j + 3]]) as u64; }
         }
         req[..m.req_len].copy_from_slice(&o[m.req..m.req + m.req_len]);
+        if carry[0] == 2 && o[m.carry] == 1 {
+            assert!(rem2 > 0 && at == stream.len() + 4, "incorrect sampling boundary");
+        }
         carry.copy_from_slice(&o[m.carry..m.carry + C]);
         img = next;
         if at >= mark && mode == "c" {
@@ -176,10 +228,26 @@ fn main() {
             mark += 1 << 20;
         }
     }
+    if mode == "d" {
+        let u = |i: usize| u32::from_le_bytes([carry[i], carry[i+1], carry[i+2], carry[i+3]]);
+        robird::finish(stream.len() - at, u(48), u(40), &out, check);
+        assert_eq!(out.len(), rem);
+    }
+    assert_eq!(calls, expected_calls);
     let mut h = 0xcbf2_9ce4_8422_2325u64;
     for &w in &mem { h = (h ^ w as u64).wrapping_mul(0x100_0000_01b3); }
-    let body = if mode == "c" { let mut b = (rem as u32).to_le_bytes().to_vec(); b.extend_from_slice(&out); b } else { out };
-    fs::write(&args[4], &body).unwrap();
-    println!("{{\"out\":{},\"calls\":{},\"cells\":{},\"words\":{},\"seconds\":{:.1},\"fnv\":\"{:016x}\"}}",
-             body.len(), calls, cells, mem.len(), t0.elapsed().as_secs_f64(), h);
+    let consumed = at.checked_sub(stream.len()).expect("incomplete stream");
+    if rem2 > 0 { assert!((4..=32 * rem2 + 4).contains(&consumed)); }
+    let size = if mode == "t" {
+        assert!(out.is_empty());
+        robird::write_prior(&args[4], &mem[start..start+robird::WORDS]);
+        8 + 2 * robird::WORDS
+    } else {
+        if mode == "g" { assert_eq!(out.len(), rem2); }
+        let body = if mode == "c" { robird::frame(stream, &out, prior.as_ref(), logs) } else { out };
+        fs::write(&args[4], &body).unwrap();
+        body.len()
+    };
+    println!("{{\"out\":{},\"calls\":{},\"cells\":{},\"words\":{},\"seconds\":{:.1},\"fnv\":\"{:016x}\",\"consumed\":{}}}",
+             size, calls, cells, mem.len(), t0.elapsed().as_secs_f64(), h, consumed);
 }

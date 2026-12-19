@@ -1,7 +1,7 @@
 """Neural reference point: a byte-level transformer trained online, in one pass, on the CPU.
 
-Same protocol as the language model in this directory: every byte is predicted before it is learned,
-and the cost is the sum of -log2 p over the file. The file is cut into `streams` contiguous parts that
+Estimates cross-entropy over complete batches. It does not emit a compressed stream.
+Weights update after each batch and incomplete tails are omitted. The file is cut into `streams` contiguous parts that
 advance together; each step predicts the next `step` bytes of every part from the `ctx` bytes before them.
 
 Usage: transformer.py <file> <bytes> [d=128] [layers=3] [streams=32] [step=128] [ctx=128] [lr=0.002] [threads=2]
@@ -52,6 +52,8 @@ def main():
     torch.manual_seed(1)
     data = open(path, "rb").read(n)
     S, T, K = o["streams"], o["step"], o["ctx"]
+    if min(S, T, K) < 1 or len(data) < S * T:
+        raise ValueError("positive streams, step, ctx and at least one complete batch required")
     part = len(data) // S
     steps = part // T
     used = S * steps * T
@@ -65,7 +67,7 @@ def main():
         lo = i * T
         x = buf[:, lo + 1:lo + 1 + K + T]                     # context and the bytes before each target
         y = buf[:, lo + K + 1:lo + K + 1 + T]
-        logits = model(x)[:, K - 1:K - 1 + T] if K else model(x)
+        logits = model(x)[:, K - 1:K - 1 + T]
         loss = F.cross_entropy(logits.reshape(-1, 256), y.reshape(-1), reduction="sum")
         bits += loss.item() / math.log(2)
         opt.zero_grad()
@@ -75,7 +77,7 @@ def main():
         if (i + 1) % 50 == 0:
             done = (i + 1) * S * T
             print("%d bytes, %.4f bpc so far, %.0f s" % (done, bits / done, time.time() - t0), file=sys.stderr, flush=True)
-    print(json.dumps(dict(bytes=used, coded=int(bits / 8), bpc=round(bits / used, 4), seconds=round(time.time() - t0),
+    print(json.dumps(dict(bytes=used, estimated_bytes=int(bits / 8), bpc=round(bits / used, 4), seconds=round(time.time() - t0),
                           parameters=sum(p.numel() for p in model.parameters()), **o)))
 
 

@@ -1,5 +1,7 @@
-// Fast twin of the Emperor language model. Same integers, same memory image, no engine.
+// Fast Rust twin of RoBird. Same integers, same memory image, no engine.
 // Every operation here must have an exact counterpart in the generated Emperor images.
+mod robird;
+mod sampling;
 use std::env;
 use std::fs;
 
@@ -16,8 +18,9 @@ pub struct Layout { pub slog: u32, pub slot: u32, pub sm: u32, pub msm: u32, pub
                     pub apm: u32, pub apm2: u32, pub mt: u32, pub hist: u32, pub words: u32, pub mtlog: u32 }
 impl Layout {
     pub fn new(slog: u32, mtlog: u32, hist_len: u32) -> Layout {
+        robird::layout(slog, mtlog);
         let mut a = 0u32;
-        let mut take = |n: u32| { let b = a; a += n; b };
+        let mut take = |n: u32| { let b = a; a = a.checked_add(n).expect("word address"); b };
         let slot = take(16 << slog);
         let sm = take(N as u32 * STATES * 2);
         let msm = take(64 * 2);
@@ -260,55 +263,91 @@ impl Model {
 }
 
 fn main() {
-    // twin c|d|g <in> <out> [n] [k=v ...]   (g: n = bytes to generate after the prompt in <in>)
+    // twin c|d|g|t <in> <out> [n] [k=v ...]   (g: n = bytes to generate after the prompt in <in>)
     let args: Vec<String> = env::args().collect();
+    assert!(args.len() >= 4, "twin c|d|g|t IN OUT [slots=N] [mt=N] [prior=FILE]");
     let mode = args[1].as_str();
     let data = fs::read(&args[2]).unwrap();
     let mut par = Params { lr: 10, lr2: 2, sh: 20, nlim: 1023, dmax: 2048, winit: 1228, w2init: 1365, apm_rate: 7, mlim: 1023 };
     let mut slog = 22; let mut mtlog = 22; let mut n = usize::MAX; let mut seed = 1u64; let mut trace = 0u64;
+    let mut prior = None;
+    let mut custom = false;
+    let mut limit = robird::LIMIT;
     for a in args.iter().skip(4) {
-        let (k, v) = a.split_once('=').unwrap(); let v: i64 = v.parse().unwrap();
+        let (k, v) = a.split_once('=').unwrap();
+        match k {
+            "prior" => { assert!(prior.is_none()); prior = Some(robird::Prior::read(v)); continue; }
+            "seed" => { seed = robird::seed(v); continue; }
+            "limit" => { limit = v.parse().unwrap(); assert!(limit <= robird::LIMIT); continue; }
+            "slots" => { slog = v.parse::<u32>().unwrap(); continue; }
+            "mt" => { mtlog = v.parse::<u32>().unwrap(); continue; }
+            "n" => { n = v.parse::<usize>().unwrap(); assert!(n <= robird::LIMIT); continue; }
+            "trace" => { trace = v.parse::<u64>().unwrap(); continue; }
+            _ => custom = true,
+        }
+        let v: i64 = v.parse().unwrap();
         match k { "lr" => par.lr = v, "lr2" => par.lr2 = v, "sh" => par.sh = v as u32, "nlim" => par.nlim = v, "dmax" => par.dmax = v,
                   "winit" => par.winit = v, "w2init" => par.w2init = v, "apmrate" => par.apm_rate = v as u32,
-                  "mlim" => par.mlim = v, "slots" => slog = v as u32, "mt" => mtlog = v as u32, "n" => n = v as usize, "seed" => seed = v as u64, "trace" => trace = v as u64,
+                  "mlim" => par.mlim = v,
                   _ => panic!("arg") }
     }
+    assert!(!custom || (mode != "t" && prior.is_none()), "RBP1 uses default parameters");
+    let logs = (slog, mtlog);
+    let init = |len| {
+        let mut m = Model::new(slog, mtlog, robird::history(len, limit), par);
+        // new() resolves only empty context slots. They are outside the transfer region.
+        if let Some(p) = &prior {
+            p.install(&mut m.mem[m.lay.sm as usize..m.lay.apm as usize]);
+        }
+        m
+    };
     match mode {
-        "c" => {
+        "c" | "t" => {
             let n = n.min(data.len());
-            let mut m = Model::new(slog, mtlog, n as u32 + 1, par);
+            let mut m = init(n);
+            m.quiet = mode == "t";
             m.trace = trace;
-            for i in 0..n { m.encode_byte(data[i]); if (i + 1) % 10_000_000 == 0 { eprintln!("{} {}", i + 1, m.out.len()); } }
+            for i in 0..n {
+                m.encode_byte(data[i]);
+                if (i + 1) % 10_000_000 == 0 { eprintln!("{} {}", i + 1, m.out.len()); }
+            }
+            if mode == "t" {
+                robird::write_prior(&args[3], &m.mem[m.lay.sm as usize..m.lay.apm as usize]);
+                println!("{{\"bytes\":{},\"prior_words\":{},\"fnv\":\"{:016x}\"}}", n, robird::WORDS, m.fnv());
+                return;
+            }
             m.flush();
-            let mut out = (n as u32).to_le_bytes().to_vec(); out.extend_from_slice(&m.out);
+            let out = robird::frame(&data[..n], &m.out, prior.as_ref(), logs);
             fs::write(&args[3], &out).unwrap();
             println!("{{\"bytes\":{},\"coded\":{},\"bpc\":{:.4},\"model_bpc\":{:.4},\"words\":{},\"fnv\":\"{:016x}\"}}",
                      n, out.len(), out.len() as f64 * 8.0 / n.max(1) as f64, m.bits / n.max(1) as f64, m.lay.words, m.fnv());
         }
         "d" => {
-            let n = u32::from_le_bytes([data[0], data[1], data[2], data[3]]) as usize;
-            let mut at = 4usize;
-            let mut src = || { let c = if at < data.len() { data[at] } else { 0 }; at += 1; c };
-            let mut m = Model::new(slog, mtlog, n as u32 + 1, par);
+            let (n, payload, check) = robird::unframe(&data, prior.as_ref(), logs, limit);
+            let mut iter = payload.iter();
+            let mut src = || *iter.next().expect("truncated range code");
+            let mut m = init(n);
             m.start_decode(&mut src);
             let mut out = Vec::with_capacity(n);
             for _ in 0..n { out.push(m.decode_byte(&mut src)); }
+            robird::finish(iter.len(), m.x, m.x1, &out, check);
             fs::write(&args[3], &out).unwrap();
             println!("{{\"bytes\":{},\"fnv\":\"{:016x}\"}}", n, m.fnv());
         }
         "g" => {
-            // learn the prompt, then decode a pseudo-random stream: sampling from the model
             let g = if n == usize::MAX { 256 } else { n };
-            let mut m = Model::new(slog, mtlog, (data.len() + g) as u32 + 1, par);
+            let mut m = init(data.len().checked_add(g).unwrap());
             m.quiet = true;
             for &c in &data { m.encode_byte(c); }
-            let mut st = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
-            let mut src = || { st ^= st << 13; st ^= st >> 7; st ^= st << 17; (st >> 24) as u8 };
-            m.start_decode(&mut src);
+            let mut rng = sampling::Source::new(seed);
+            let mut consumed = 0usize;
+            let mut src = || { consumed += 1; rng.next() };
+            if g != 0 { m.start_decode(&mut src); }
             let mut out = Vec::with_capacity(g);
             for _ in 0..g { out.push(m.decode_byte(&mut src)); }
             fs::write(&args[3], &out).unwrap();
-            println!("{{\"prompt\":{},\"generated\":{},\"fnv\":\"{:016x}\"}}", data.len(), g, m.fnv());
+            println!("{{\"prompt\":{},\"generated\":{},\"consumed\":{},\"fnv\":\"{:016x}\"}}",
+                     data.len(), g, consumed, m.fnv());
         }
         _ => panic!("mode"),
     }
