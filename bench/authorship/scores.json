@@ -1,0 +1,130 @@
+{
+  "aligned": {
+    "calls": 498,
+    "image": "2be1be6e4dfee897b91f320a63c3cca3c7e9f95f3a5675b4f4a55033e4bd5cc4",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "af387b0c6825838555687fc3d213023ec7fbee4d502ee36f2be474ff24b00667",
+    "wrong": 0
+  },
+  "average": {
+    "calls": 498,
+    "image": "2993fa3358261b26d5eec680135bda5556aa4641b944c7d8e0e70efcf0b639a1",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "72815693785e6669b4fcc006cf36d18c194c29bbe6f678cccd8c00fbec1f5178",
+    "wrong": 0
+  },
+  "ceiling": {
+    "calls": 498,
+    "image": "f7829cca82a65cb683cd1fbad19b4c388acaf6c228550719c5683adf51c321cd",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "34adf45e137861c9e6c10e6a81ed5964dbdd16267a2d91e59bacbe0407c20b31",
+    "wrong": 0
+  },
+  "even": {
+    "calls": 210,
+    "image": "2e66ebf4e560a8e670fb7fb359506aab0d29d8ad00fc2903a13baa78dfc82a5c",
+    "outcome": "pass",
+    "tested": 203,
+    "trace": "dfb91829bc893baf3e359c327b3e8c1de995a2fa7c03c9b8dee8701e1df972bc",
+    "wrong": 0
+  },
+  "exclude": {
+    "calls": 210,
+    "image": "7879c871265e191508439cd45ba156e19efa66de96976686e9ef32d55bd432c4",
+    "outcome": "pass",
+    "tested": 203,
+    "trace": "94cca3ce6930a8ecc0819337682fc9411ec901bf2dbfe5d50292a6accc66e63c",
+    "wrong": 0
+  },
+  "first": {
+    "calls": 274,
+    "image": "a96539ad985fa470cb0b7c7b0aa81467a129bcc1370da747299159da9e4e2971",
+    "outcome": "pass",
+    "tested": 267,
+    "trace": "af4e326566e3c0efa04b64f5159ac604cf6a97e0f4eef67afd7310cb2f8197ed",
+    "wrong": 0
+  },
+  "larger": {
+    "calls": 498,
+    "image": "14b0a9e34aad7a0af1c03a30d92a4f3382375a2bbf2c88f7431a8ad4db81f095",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "a1ab2ce01a25fa0c96c9751488f902c4d5a54a9456dcb0d387354b09ba147efa",
+    "wrong": 0
+  },
+  "last": {
+    "calls": 274,
+    "image": "2c73dc9adae96a5eeba77d577f10f46eafa1319d0bf23a4ad32b65c3ebe56cdd",
+    "outcome": "pass",
+    "tested": 267,
+    "trace": "210601ffd523335f65f12e20d1b8842b934545c4e859001c8e60393e62adf7ed",
+    "wrong": 0
+  },
+  "nonzero": {
+    "calls": 274,
+    "image": "582fa76bde77f807655171c1737619ecddb7fd4202b8b6557d462f039d38b139",
+    "outcome": "pass",
+    "tested": 267,
+    "trace": "68ee36b5e8a7c87a9c2af0c78b5d3378dd0507659619af6e48888d79092b331a",
+    "wrong": 0
+  },
+  "pair": {
+    "calls": 210,
+    "image": "6ced2fb320a1e85f66c0778b8f60f1d87657e8882426ac3fbd431cda3995471d",
+    "outcome": "pass",
+    "tested": 203,
+    "trace": "1a1ecad0663348b959651d01257f405a72700171b8edf29cdac6de8eca044871",
+    "wrong": 0
+  },
+  "past": {
+    "calls": 7061,
+    "image": "f439cc80b4309d63da73706260500adc929af66e7bf69b8e5a62ce4bf4d0a7b7",
+    "outcome": "pass",
+    "tested": 6987,
+    "trace": "2bac271462c1e99a4fb959ab2f5ef0fe8c258d7292cbf337d7324f529db91987",
+    "wrong": 0
+  },
+  "reverse": {
+    "calls": 210,
+    "image": "a9a69ddc4d5117c9d77ba04fb28b5d665c3f4e11c1abe1709571e78c8506f300",
+    "outcome": "pass",
+    "tested": 203,
+    "trace": "75b1ea5bed82516ff595a7175793bbabf1125d1308a00ecbf98ef00b092a1024",
+    "wrong": 0
+  },
+  "rotl": {
+    "calls": 498,
+    "image": "c713dcf9748ad1b011107f05b6a9646aaa3ed37e9e7ce4b4a66b9ddd93f24b72",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "dd7b5e0b2e7de6f887e0d21a73a3cabb20207cfddbc905a352626a620f45fde0",
+    "wrong": 0
+  },
+  "rotr": {
+    "calls": 498,
+    "image": "0ee6be8c6e37fa3cef73c56f9f5e04f58339d1844ea2d175622acc5499aebf79",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "442874b172bce639bb22182ee0b0471cebffcc0f23a108b46a7975afdc574895",
+    "wrong": 0
+  },
+  "smaller": {
+    "calls": 498,
+    "image": "4e321138690e53a9d187112033604e6d2c20d294fb38b84c07cf855a893319f5",
+    "outcome": "pass",
+    "tested": 489,
+    "trace": "e43260a7ec3ccc3b726660aebe63cdf6bb9aaf1bb010480ecf43377eff00cf8e",
+    "wrong": 0
+  },
+  "sum": {
+    "calls": 274,
+    "image": "d19e2ccdfe982c008264f10770483f66fecd7cb8cdc0d8e1212f28c80241c560",
+    "outcome": "pass",
+    "tested": 267,
+    "trace": "8d7b4220268d761b9b45adcbb9ca83b2169c0514bb0ef53a877f81c208adf07f",
+    "wrong": 0
+  }
+}

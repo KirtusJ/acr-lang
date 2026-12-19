@@ -1,5 +1,7 @@
 # Benchmarks
 
+[Binary authorship](authorship/README.md) records 16 independent task submissions and the [composition trial](authorship/chain-plan.md) poses a separate test.
+
 [Validation and dispatch after B5](../review/variants.md) covers private storage, memory validation and a direct dispatch tree. It includes the slower constant case and placement controls.
 
 ## Two validators on the same implementation
