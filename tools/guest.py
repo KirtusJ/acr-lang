@@ -189,12 +189,19 @@ def main():
     arg = argparse.ArgumentParser()
     arg.add_argument("--work", type=Path, help="PCP-OS lab root. Omit for build only.")
     arg.add_argument("--extended", action="store_true")
+    arg.add_argument("--compact", action="store_true")
     args = arg.parse_args()
     flat = OUT / ("extended.bin" if args.extended else "engine.bin")
+    if args.compact:
+        args.extended = True
+        flat = OUT/"compact.bin"
     need(flat.is_file(), "build the engine first")
     examples.check_or_write(False)
     n = fixtures(args.extended)
-    if args.extended:
+    if args.compact:
+        elf = link("trial3", "pcpos/compact.s", flat)
+        label, suite = "AL3 GCD8 SORTBITS PAIRS", "suite1.bin"
+    elif args.extended:
         elf = link("profile1", "pcpos/extended.s", flat)
         label, suite = "AL1 GCD8 SORTBITS PAIRS", "suite1.bin"
     else:

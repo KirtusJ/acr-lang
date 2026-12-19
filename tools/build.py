@@ -17,12 +17,14 @@ def assembly(src, target, output):
     call(os.getenv("CLANG", "clang"), "-c", "-target", target, src, "-o", output)
 
 
-def build(extended=False):
+def build(extended=False, compact=False):
     OUT.mkdir(exist_ok=True)
     name = "acr1" if extended else "acr"
     asm = ROOT / ("engine/extended.s" if extended else "engine/run.s")
-    obj = OUT / (name + ".o")
     flat = OUT / ("extended.bin" if extended else "engine.bin")
+    if compact:
+        name, asm, flat = "acr2", ROOT/"engine/compact.s", OUT/"compact.bin"
+    obj = OUT / (name + ".o")
     assembly(asm, "x86_64-unknown-none-elf", obj)
     lld = os.getenv("LLD", "lld")
     call(lld, "-flavor", "gnu", "-m", "elf_x86_64", "-Ttext=0", "--oformat=binary",
@@ -52,3 +54,4 @@ def build(extended=False):
 if __name__ == "__main__":
     build()
     build(True)
+    build(compact=True)

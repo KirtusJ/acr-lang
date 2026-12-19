@@ -87,6 +87,9 @@ acr_run:
     # Preflight. No execution until even the last cell passes.
     mov esi, 16
     lea rdi, [rip + .shape]
+.ifdef PREDICATES
+    .include "engine/check.inc"
+.else
 .validate:
     movzx ecx, byte ptr [rbp + rsi]
     mov edx, esi
@@ -142,6 +145,7 @@ acr_run:
     mov esi, r9d
     cmp esi, r12d
     jb .validate
+.endif
     mov eax, 12
     mov edx, 10
     movzx ecx, word ptr [rbp + 10]
@@ -375,6 +379,10 @@ acr_run:
 
 # For each op, exclusive x, y, z limits and whether k may be nonzero.
 .shape:
+.ifdef PREDICATES
+    .include "engine/predicates.inc"
+    .include "engine/blocks.inc"
+.else
     .byte 16,1,1,0, 16,1,1,1, 16,16,1,0, 16,16,1,1
     .byte 16,16,1,0, 16,16,1,0
     .zero 40
@@ -391,4 +399,5 @@ acr_run:
     .byte 16,16,1,0
     .endr
     .include "engine/blocks.inc"
+.endif
 .endif

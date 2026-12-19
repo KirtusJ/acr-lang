@@ -10,16 +10,19 @@ ZERO = bytes(6144)
 
 
 class Engine:
-    def __init__(self, extended=False):
+    def __init__(self, extended=False, compact=False):
         if platform.machine().lower() not in ("amd64", "x86_64") or ct.sizeof(ct.c_void_p) != 8:
             raise RuntimeError("x86-64 host required")
         windows = os.name == "nt"
         name = "acr1" if extended else "acr"
+        if compact:
+            name = "acr2"
         self.lib = ct.CDLL(str(OUT / (name + (".dll" if windows else ".so"))))
         self.entry = self.lib.acr_run if windows else self.lib.acr_sysv
         self.entry.argtypes = [ct.c_void_p]
         self.entry.restype = None
-        self.blob = (OUT / ("extended.bin" if extended else "engine.bin")).read_bytes()
+        flat = "compact.bin" if compact else ("extended.bin" if extended else "engine.bin")
+        self.blob = (OUT / flat).read_bytes()
         pc = ct.cast(self.lib.acr_run, ct.c_void_p).value
         if not self.blob or ct.string_at(pc, len(self.blob)) != self.blob:
             raise RuntimeError("export text mismatch")

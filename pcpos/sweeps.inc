@@ -51,6 +51,10 @@
     lea rdi, [rbx + 1024]
     rep movsb
     mov dword ptr [rbx + 496], 248
+    # Preserve the original B1 probe bytes for historical replay.
+.ifdef COMPACT
+    mov dword ptr [rbx + 500], 16
+.endif
     mov dword ptr [rbx + 504], 2385
     xor r15d, r15d
 .LsortBits:

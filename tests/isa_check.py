@@ -28,9 +28,10 @@ def new_cpu(blob):
     return cpu
 
 
-def exercise(extra=False):
+def exercise(extra=False, compact=False):
     import control
-    blob = (ROOT / ("out/extended.bin" if extra else "out/engine.bin")).read_bytes()
+    path = "out/compact.bin" if compact else ("out/extended.bin" if extra else "out/engine.bin")
+    blob = (ROOT / path).read_bytes()
     cpu = new_cpu(blob)
     touched = []
     violations = []
@@ -96,3 +97,4 @@ def exercise(extra=False):
 if __name__ == "__main__":
     exercise()
     exercise(True)
+    exercise(True, True)

@@ -110,7 +110,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=171)
+    parser.add_argument("--compact", action="store_true")
     args = parser.parse_args()
     if not 0 < args.count <= 2000000:
         raise ValueError("campaign size")
-    print(json.dumps(campaign(Engine(True), args.count, args.seed)))
+    print(json.dumps(campaign(Engine(True, compact=args.compact), args.count, args.seed)))

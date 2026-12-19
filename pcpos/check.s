@@ -174,7 +174,11 @@ _start:
 .balign 16
 engine:
 .ifdef EXTENDED
+.ifdef COMPACT
+    .incbin "out/compact.bin"
+.else
     .incbin "out/extended.bin"
+.endif
 .else
     .incbin "out/engine.bin"
 .endif
@@ -205,7 +209,11 @@ suite:
 .data
 report:
 .ifdef EXTENDED
+.ifdef COMPACT
+    .ascii "AL3 GCD8 SORTBITS PAIRS"
+.else
     .ascii "AL1 GCD8 SORTBITS PAIRS"
+.endif
 .else
     .ascii "AL0 PAIRS"
 .endif
