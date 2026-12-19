@@ -1,0 +1,71 @@
+{
+ "what_if_cases": 307,
+ "crc": {
+  "library": {
+   "calls": 17,
+   "steps": 209389,
+   "insn": 11064467,
+   "rep": 27268,
+   "entry": 1122,
+   "validate": 26741,
+   "execute": 11036145,
+   "exit": 459,
+   "chain": 6262817,
+   "bytes": 4097,
+   "cells": 42,
+   "bound": 13082
+  },
+  "what_if": {
+   "calls": 17,
+   "steps": 58446,
+   "insn": 3209294,
+   "rep": 27268,
+   "entry": 1122,
+   "validate": 49045,
+   "execute": 3158668,
+   "exit": 459,
+   "chain": 1803292,
+   "bytes": 4097,
+   "cells": 78,
+   "bound": 3564
+  }
+ },
+ "native": {
+  "crc_bitwise": {
+   "insn": 192013,
+   "bytes": 4000
+  },
+  "crc_nibble": {
+   "insn": 46017,
+   "bytes": 4000
+  }
+ },
+ "tally": {
+  "tally": {
+   "calls": 35,
+   "steps": 847904,
+   "insn": 44141589,
+   "rep": 56140,
+   "entry": 2310,
+   "validate": 324590,
+   "execute": 43813744,
+   "exit": 945,
+   "chain": 24861228,
+   "bytes": 5524,
+   "records": 5497
+  },
+  "tally_fast": {
+   "calls": 35,
+   "steps": 519987,
+   "insn": 26340387,
+   "rep": 56140,
+   "entry": 2310,
+   "validate": 344050,
+   "execute": 25993082,
+   "exit": 945,
+   "chain": 14626900,
+   "bytes": 5524,
+   "records": 5497
+  }
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "validation": [
+  {
+   "name": "benchmark mixed p1_1024 (recorded)",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 32683,
+   "validate": 32594,
+   "rep": 1572,
+   "cond": 12204,
+   "taken": 2155
+  },
+  {
+   "name": "benchmark mixed p0_1024 (recorded)",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 23449,
+   "validate": 23360,
+   "rep": 1572,
+   "cond": 9127,
+   "taken": 3178
+  },
+  {
+   "name": "constants, profile 0",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 21611,
+   "validate": 21522,
+   "rep": 1572,
+   "cond": 8208,
+   "taken": 4097
+  },
+  {
+   "name": "constants, profile 1",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 30845,
+   "validate": 30756,
+   "rep": 1572,
+   "cond": 11285,
+   "taken": 3074
+  },
+  {
+   "name": "output word stores",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 55397,
+   "validate": 55308,
+   "rep": 1572,
+   "cond": 19469,
+   "taken": 3074
+  },
+  {
+   "name": "IF END pairs",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 58950,
+   "validate": 58861,
+   "rep": 1572,
+   "cond": 17928,
+   "taken": 3074
+  },
+  {
+   "name": "IF ELSE END triples",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 57784,
+   "validate": 57695,
+   "rep": 1572,
+   "cond": 18105,
+   "taken": 3074
+  },
+  {
+   "name": "REPEAT END pairs",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 63038,
+   "validate": 62949,
+   "rep": 1572,
+   "cond": 19461,
+   "taken": 4607
+  },
+  {
+   "name": "IF nested 16 with ELSE",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 57965,
+   "validate": 57876,
+   "rep": 1572,
+   "cond": 17735,
+   "taken": 3074
+  },
+  {
+   "name": "REPEAT nested 16",
+   "cells": 1024,
+   "status": 32,
+   "steps": 0,
+   "insn": 62093,
+   "validate": 62004,
+   "rep": 1572,
+   "cond": 19221,
+   "taken": 4562
+  },
+  {
+   "name": "bad last field after 1,023 cells",
+   "cells": 1024,
+   "status": 11,
+   "steps": 0,
+   "insn": 30792,
+   "validate": 30710,
+   "rep": 1572,
+   "cond": 11269,
+   "taken": 3073
+  },
+  {
+   "name": "bad last field after IF ELSE END",
+   "cells": 1024,
+   "status": 11,
+   "steps": 0,
+   "insn": 57731,
+   "validate": 57649,
+   "rep": 1572,
+   "cond": 18089,
+   "taken": 3073
+  }
+ ],
+ "per_step": {
+  "01": 23.0,
+  "02": 23.0,
+  "03": 30.0,
+  "04": 31.0,
+  "05": 36.0,
+  "10": 34.0,
+  "11": 36.0,
+  "12": 38.0,
+  "13": 42.0,
+  "14": 45.0,
+  "15": 43.0,
+  "16": 45.0,
+  "17": 47.0,
+  "18": 56.0,
+  "19": 53.0,
+  "20": 54.0,
+  "21": 56.0,
+  "22": 59.0,
+  "23": 60.0,
+  "40": 83.0,
+  "41": 85.0,
+  "42": 85.0,
+  "43": 85.0,
+  "44": 87.0,
+  "45": 87.0,
+  "30": 66.0,
+  "31": 69.0,
+  "32": 79.88,
+  "33": 77.0
+ },
+ "full_budget": {
+  "dearest: output word stores": {
+   "iterations": 1032,
+   "steps": 1048517,
+   "insn": 91268691,
+   "insn_per_step": 87.0455042693633
+  },
+  "cheapest: constants": {
+   "iterations": 1032,
+   "steps": 1048517,
+   "insn": 24205611,
+   "insn_per_step": 23.085568474330888
+  },
+  "64-bit divisions": {
+   "iterations": 1032,
+   "steps": 1048519,
+   "insn": 44109874,
+   "insn_per_step": 42.06874076673861
+  }
+ }
+}

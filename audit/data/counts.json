@@ -1,0 +1,865 @@
+{
+ "engine": {
+  "bytes": 2325,
+  "sha256": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90"
+ },
+ "rows": [
+  {
+   "name": "answer",
+   "profile": 0,
+   "cells": 2,
+   "status": 0,
+   "steps": 2,
+   "bound": 0,
+   "insn": 192,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 60,
+   "execute": 39,
+   "exit": 27,
+   "chain": 6,
+   "cond": 37,
+   "taken": 10,
+   "wbytes": 12872,
+   "stack": -64
+  },
+  {
+   "name": "successor",
+   "profile": 0,
+   "cells": 7,
+   "status": 0,
+   "steps": 7,
+   "bound": 0,
+   "insn": 508,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 173,
+   "execute": 242,
+   "exit": 27,
+   "chain": 108,
+   "cond": 145,
+   "taken": 31,
+   "wbytes": 12905,
+   "stack": -64
+  },
+  {
+   "name": "prefix",
+   "profile": 0,
+   "cells": 22,
+   "status": 0,
+   "steps": 22,
+   "bound": 0,
+   "insn": 1448,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 510,
+   "execute": 845,
+   "exit": 27,
+   "chain": 418,
+   "cond": 465,
+   "taken": 95,
+   "wbytes": 13018,
+   "stack": -64
+  },
+  {
+   "name": "direct/reserve",
+   "profile": 0,
+   "cells": 7,
+   "status": 0,
+   "steps": 7,
+   "bound": 0,
+   "insn": 535,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 175,
+   "execute": 267,
+   "exit": 27,
+   "chain": 130,
+   "cond": 158,
+   "taken": 30,
+   "wbytes": 12905,
+   "stack": -64
+  },
+  {
+   "name": "direct/credit",
+   "profile": 0,
+   "cells": 14,
+   "status": 0,
+   "steps": 14,
+   "bound": 0,
+   "insn": 1007,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 334,
+   "execute": 580,
+   "exit": 27,
+   "chain": 298,
+   "cond": 325,
+   "taken": 61,
+   "wbytes": 12923,
+   "stack": -64
+  },
+  {
+   "name": "direct/admit",
+   "profile": 1,
+   "cells": 24,
+   "status": 0,
+   "steps": 17,
+   "bound": 465,
+   "insn": 1828,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 950,
+   "execute": 785,
+   "exit": 27,
+   "chain": 419,
+   "cond": 603,
+   "taken": 82,
+   "wbytes": 13112,
+   "stack": -64
+  },
+  {
+   "name": "direct/charge",
+   "profile": 1,
+   "cells": 27,
+   "status": 0,
+   "steps": 25,
+   "bound": 25,
+   "insn": 2205,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1003,
+   "execute": 1109,
+   "exit": 27,
+   "chain": 578,
+   "cond": 731,
+   "taken": 97,
+   "wbytes": 13132,
+   "stack": -64
+  },
+  {
+   "name": "lib/fit",
+   "profile": 0,
+   "cells": 40,
+   "status": 0,
+   "steps": 40,
+   "bound": 0,
+   "insn": 2525,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 914,
+   "execute": 1518,
+   "exit": 27,
+   "chain": 730,
+   "cond": 829,
+   "taken": 179,
+   "wbytes": 13085,
+   "stack": -64
+  },
+  {
+   "name": "construct/adder",
+   "profile": 1,
+   "cells": 31,
+   "status": 0,
+   "steps": 31,
+   "bound": 31,
+   "insn": 2537,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1148,
+   "execute": 1296,
+   "exit": 27,
+   "chain": 594,
+   "cond": 816,
+   "taken": 125,
+   "wbytes": 13228,
+   "stack": -64
+  },
+  {
+   "name": "construct/accept",
+   "profile": 0,
+   "cells": 45,
+   "status": 0,
+   "steps": 45,
+   "bound": 0,
+   "insn": 2726,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1017,
+   "execute": 1616,
+   "exit": 27,
+   "chain": 712,
+   "cond": 866,
+   "taken": 199,
+   "wbytes": 13201,
+   "stack": -64
+  },
+  {
+   "name": "cursor",
+   "profile": 1,
+   "cells": 29,
+   "status": 0,
+   "steps": 107,
+   "bound": 113,
+   "insn": 6601,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1108,
+   "execute": 5400,
+   "exit": 27,
+   "chain": 3147,
+   "cond": 2284,
+   "taken": 209,
+   "wbytes": 13521,
+   "stack": -64
+  },
+  {
+   "name": "schedule/shift",
+   "profile": 1,
+   "cells": 75,
+   "status": 0,
+   "steps": 86,
+   "bound": 93,
+   "insn": 7198,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 2756,
+   "execute": 4349,
+   "exit": 27,
+   "chain": 2513,
+   "cond": 2500,
+   "taken": 278,
+   "wbytes": 13647,
+   "stack": -64
+  },
+  {
+   "name": "schedule/select",
+   "profile": 1,
+   "cells": 82,
+   "status": 0,
+   "steps": 93,
+   "bound": 100,
+   "insn": 7855,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 3031,
+   "execute": 4731,
+   "exit": 27,
+   "chain": 2771,
+   "cond": 2738,
+   "taken": 306,
+   "wbytes": 13696,
+   "stack": -64
+  },
+  {
+   "name": "schedule/pool",
+   "profile": 1,
+   "cells": 93,
+   "status": 0,
+   "steps": 94,
+   "bound": 115,
+   "insn": 8761,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 3791,
+   "execute": 4877,
+   "exit": 27,
+   "chain": 2863,
+   "cond": 3015,
+   "taken": 345,
+   "wbytes": 13908,
+   "stack": -64
+  },
+  {
+   "name": "ordered",
+   "profile": 1,
+   "cells": 47,
+   "status": 0,
+   "steps": 152,
+   "bound": 161,
+   "insn": 9638,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1798,
+   "execute": 7747,
+   "exit": 27,
+   "chain": 4569,
+   "cond": 3354,
+   "taken": 311,
+   "wbytes": 13742,
+   "stack": -64
+  },
+  {
+   "name": "pair4",
+   "profile": 1,
+   "cells": 47,
+   "status": 0,
+   "steps": 116,
+   "bound": 128,
+   "insn": 7544,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1683,
+   "execute": 5768,
+   "exit": 27,
+   "chain": 3381,
+   "cond": 2613,
+   "taken": 253,
+   "wbytes": 13489,
+   "stack": -64
+  },
+  {
+   "name": "gcd64 (84,30)",
+   "profile": 1,
+   "cells": 15,
+   "status": 0,
+   "steps": 308,
+   "bound": 680,
+   "insn": 21252,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 620,
+   "execute": 20539,
+   "exit": 27,
+   "chain": 12496,
+   "cond": 7761,
+   "taken": 450,
+   "wbytes": 13575,
+   "stack": -64
+  },
+  {
+   "name": "gcd64 (adverse)",
+   "profile": 1,
+   "cells": 15,
+   "status": 0,
+   "steps": 660,
+   "bound": 680,
+   "insn": 34276,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 620,
+   "execute": 33563,
+   "exit": 27,
+   "chain": 19624,
+   "cond": 11985,
+   "taken": 978,
+   "wbytes": 15687,
+   "stack": -64
+  },
+  {
+   "name": "sort16 sorted",
+   "profile": 1,
+   "cells": 29,
+   "status": 0,
+   "steps": 975,
+   "bound": 2385,
+   "insn": 60375,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1378,
+   "execute": 58904,
+   "exit": 27,
+   "chain": 34552,
+   "cond": 21658,
+   "taken": 1220,
+   "wbytes": 18434,
+   "stack": -64
+  },
+  {
+   "name": "sort16 reversed",
+   "profile": 1,
+   "cells": 29,
+   "status": 0,
+   "steps": 1335,
+   "bound": 2385,
+   "insn": 87615,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1378,
+   "execute": 86144,
+   "exit": 27,
+   "chain": 53152,
+   "cond": 32458,
+   "taken": 2060,
+   "wbytes": 18674,
+   "stack": -64
+  },
+  {
+   "name": "source/c32 add.c",
+   "profile": 1,
+   "cells": 161,
+   "status": 0,
+   "steps": 1620,
+   "bound": 16027,
+   "insn": 89376,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5729,
+   "execute": 83554,
+   "exit": 27,
+   "chain": 47501,
+   "cond": 31203,
+   "taken": 2581,
+   "wbytes": 20586,
+   "stack": -64
+  },
+  {
+   "name": "source/c32 longest",
+   "profile": 1,
+   "cells": 161,
+   "status": 0,
+   "steps": 5081,
+   "bound": 16027,
+   "insn": 243623,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5729,
+   "execute": 237801,
+   "exit": 27,
+   "chain": 130891,
+   "cond": 81922,
+   "taken": 6094,
+   "wbytes": 37676,
+   "stack": -64
+  },
+  {
+   "name": "source/rust32 add.rs",
+   "profile": 1,
+   "cells": 164,
+   "status": 0,
+   "steps": 1643,
+   "bound": 11138,
+   "insn": 90657,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5829,
+   "execute": 84735,
+   "exit": 27,
+   "chain": 48268,
+   "cond": 31679,
+   "taken": 2620,
+   "wbytes": 20596,
+   "stack": -64
+  },
+  {
+   "name": "source/rust32 longest",
+   "profile": 1,
+   "cells": 164,
+   "status": 0,
+   "steps": 4388,
+   "bound": 11138,
+   "insn": 213789,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5829,
+   "execute": 207867,
+   "exit": 27,
+   "chain": 115850,
+   "cond": 72507,
+   "taken": 5363,
+   "wbytes": 33914,
+   "stack": -64
+  },
+  {
+   "name": "lib/crc32 min",
+   "profile": 1,
+   "cells": 42,
+   "status": 0,
+   "steps": 26,
+   "bound": 13082,
+   "insn": 2575,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1573,
+   "execute": 909,
+   "exit": 27,
+   "chain": 394,
+   "cond": 825,
+   "taken": 144,
+   "wbytes": 13285,
+   "stack": -64
+  },
+  {
+   "name": "lib/crc32 max",
+   "profile": 1,
+   "cells": 42,
+   "status": 0,
+   "steps": 12776,
+   "bound": 13082,
+   "insn": 675061,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 1573,
+   "execute": 673395,
+   "exit": 27,
+   "chain": 382144,
+   "cond": 235319,
+   "taken": 15390,
+   "wbytes": 104559,
+   "stack": -64
+  },
+  {
+   "name": "lib/frame_enc min",
+   "profile": 1,
+   "cells": 75,
+   "status": 0,
+   "steps": 143,
+   "bound": 14534,
+   "insn": 10395,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 2866,
+   "execute": 7436,
+   "exit": 27,
+   "chain": 4104,
+   "cond": 3574,
+   "taken": 378,
+   "wbytes": 14211,
+   "stack": -64
+  },
+  {
+   "name": "lib/frame_enc max",
+   "profile": 1,
+   "cells": 75,
+   "status": 0,
+   "steps": 14096,
+   "bound": 14534,
+   "insn": 759686,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 2866,
+   "execute": 756727,
+   "exit": 27,
+   "chain": 430050,
+   "cond": 265858,
+   "taken": 17069,
+   "wbytes": 112390,
+   "stack": -64
+  },
+  {
+   "name": "lib/frame_dec min",
+   "profile": 1,
+   "cells": 158,
+   "status": 0,
+   "steps": 81,
+   "bound": 14733,
+   "insn": 9975,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5915,
+   "execute": 3967,
+   "exit": 27,
+   "chain": 2165,
+   "cond": 3422,
+   "taken": 513,
+   "wbytes": 14240,
+   "stack": -64
+  },
+  {
+   "name": "lib/frame_dec max",
+   "profile": 1,
+   "cells": 158,
+   "status": 0,
+   "steps": 14177,
+   "bound": 14733,
+   "insn": 766188,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 5915,
+   "execute": 760180,
+   "exit": 27,
+   "chain": 431937,
+   "cond": 268058,
+   "taken": 17379,
+   "wbytes": 113261,
+   "stack": -64
+  },
+  {
+   "name": "stream/tally min",
+   "profile": 1,
+   "cells": 240,
+   "status": 0,
+   "steps": 852,
+   "bound": 76766,
+   "insn": 57322,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 9274,
+   "execute": 47955,
+   "exit": 27,
+   "chain": 26225,
+   "cond": 20094,
+   "taken": 1770,
+   "wbytes": 19285,
+   "stack": -64
+  },
+  {
+   "name": "stream/tally max",
+   "profile": 1,
+   "cells": 240,
+   "status": 0,
+   "steps": 24596,
+   "bound": 76766,
+   "insn": 1280158,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 9274,
+   "execute": 1270791,
+   "exit": 27,
+   "chain": 721099,
+   "cond": 442846,
+   "taken": 30978,
+   "wbytes": 138941,
+   "stack": -64
+  },
+  {
+   "name": "stream/tally_fast min",
+   "profile": 1,
+   "cells": 253,
+   "status": 0,
+   "steps": 852,
+   "bound": 78287,
+   "insn": 57878,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 9830,
+   "execute": 47955,
+   "exit": 27,
+   "chain": 26225,
+   "cond": 20282,
+   "taken": 1805,
+   "wbytes": 19399,
+   "stack": -64
+  },
+  {
+   "name": "stream/tally_fast max",
+   "profile": 1,
+   "cells": 253,
+   "status": 0,
+   "steps": 15004,
+   "bound": 78287,
+   "insn": 759900,
+   "rep": 1604,
+   "entry": 66,
+   "validate": 9830,
+   "execute": 749977,
+   "exit": 27,
+   "chain": 422069,
+   "cond": 261488,
+   "taken": 19183,
+   "wbytes": 104026,
+   "stack": -64
+  }
+ ],
+ "probe": {
+  "01": {
+   "insn": 23
+  },
+  "02": {
+   "insn": 23
+  },
+  "03": {
+   "insn": 30
+  },
+  "04": {
+   "insn": 31
+  },
+  "05": {
+   "insn": 36
+  },
+  "10": {
+   "insn": 34
+  },
+  "11": {
+   "insn": 36
+  },
+  "12": {
+   "insn": 38
+  },
+  "13": {
+   "insn": 42
+  },
+  "14": {
+   "insn": 45
+  },
+  "15": {
+   "insn": 43
+  },
+  "16": {
+   "insn": 45
+  },
+  "17": {
+   "insn": 47
+  },
+  "18": {
+   "insn": 56
+  },
+  "19": {
+   "insn": 53
+  },
+  "20": {
+   "insn": 54
+  },
+  "21": {
+   "insn": 56
+  },
+  "22": {
+   "insn": 57
+  },
+  "23": {
+   "insn": 60
+  },
+  "30": {
+   "insn": 62
+  },
+  "31": {
+   "insn": 69
+  },
+  "32": {
+   "insn": 65
+  },
+  "33": {
+   "insn": 77
+  },
+  "40": {
+   "insn": 83
+  },
+  "41": {
+   "insn": 85
+  },
+  "42": {
+   "insn": 85
+  },
+  "43": {
+   "insn": 85
+  },
+  "44": {
+   "insn": 87
+  },
+  "45": {
+   "insn": 87
+  }
+ },
+ "mix": {
+  "00": [
+   34,
+   0
+  ],
+  "01": [
+   7314,
+   168222
+  ],
+  "02": [
+   2699,
+   62077
+  ],
+  "03": [
+   634,
+   19020
+  ],
+  "04": [
+   3050,
+   94550
+  ],
+  "05": [
+   50,
+   1800
+  ],
+  "10": [
+   8392,
+   285328
+  ],
+  "11": [
+   495,
+   17820
+  ],
+  "12": [
+   8565,
+   325470
+  ],
+  "13": [
+   6,
+   252
+  ],
+  "14": [
+   101,
+   4545
+  ],
+  "15": [
+   8769,
+   377067
+  ],
+  "16": [
+   514,
+   23130
+  ],
+  "17": [
+   9664,
+   454208
+  ],
+  "18": [
+   189,
+   10584
+  ],
+  "19": [
+   8978,
+   475834
+  ],
+  "20": [
+   1787,
+   96498
+  ],
+  "21": [
+   5876,
+   329056
+  ],
+  "22": [
+   2834,
+   162980
+  ],
+  "23": [
+   1176,
+   70560
+  ],
+  "30": [
+   4084,
+   271608
+  ],
+  "31": [
+   653,
+   45057
+  ],
+  "32": [
+   16943,
+   1326001
+  ],
+  "33": [
+   1441,
+   111084
+  ],
+  "40": [
+   2637,
+   218871
+  ],
+  "41": [
+   41,
+   3485
+  ],
+  "42": [
+   1731,
+   147135
+  ],
+  "43": [
+   18,
+   1530
+  ],
+  "44": [
+   781,
+   67947
+  ],
+  "45": [
+   15,
+   1305
+  ]
+ }
+}

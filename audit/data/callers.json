@@ -1,0 +1,434 @@
+{
+ "elf": [
+  {
+   "file": "evidence/b0/profile0.elf",
+   "symbols": {
+    "box": {
+     "address": "0x8000415210",
+     "mod32": 16,
+     "mod64": 16
+    }
+   },
+   "data": "0x8000415000"
+  },
+  {
+   "file": "evidence/b1/profile1.elf",
+   "symbols": {
+    "box": {
+     "address": "0x800040b220",
+     "mod32": 0,
+     "mod64": 32
+    }
+   },
+   "data": "0x800040b000"
+  },
+  {
+   "file": "evidence/b3/trial3.elf",
+   "symbols": {
+    "box": {
+     "address": "0x800040b220",
+     "mod32": 0,
+     "mod64": 32
+    }
+   },
+   "data": "0x800040b000"
+  },
+  {
+   "file": "evidence/b4/run_admit.elf",
+   "symbols": {
+    "box": {
+     "address": "0x8000401250",
+     "mod32": 16,
+     "mod64": 16
+    }
+   },
+   "data": "0x8000401000"
+  },
+  {
+   "file": "evidence/b4/run_charge.elf",
+   "symbols": {
+    "box": {
+     "address": "0x8000401250",
+     "mod32": 16,
+     "mod64": 16
+    }
+   },
+   "data": "0x8000401000"
+  },
+  {
+   "file": "evidence/b4/run_credit.elf",
+   "symbols": {
+    "box": {
+     "address": "0x8000401250",
+     "mod32": 16,
+     "mod64": 16
+    }
+   },
+   "data": "0x8000401000"
+  },
+  {
+   "file": "evidence/b4/run_reserve.elf",
+   "symbols": {
+    "box": {
+     "address": "0x8000401250",
+     "mod32": 16,
+     "mod64": 16
+    }
+   },
+   "data": "0x8000401000"
+  }
+ ],
+ "sources": [
+  {
+   "file": "cmd/empdev.s",
+   "line": 464,
+   "label": "mailbox",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "cmd/empdev.s",
+   "line": 465,
+   "label": "trial",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "cmd/windows.s",
+   "line": 182,
+   "label": "mailbox",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "pcpos/check.s",
+   "line": 223,
+   "label": "box",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "pcpos/oversize.s",
+   "line": 38,
+   "label": "box",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "pcpos/run.s",
+   "line": 66,
+   "label": "box",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "pcpos/tally.s",
+   "line": 67,
+   "label": "box",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "kernel/cycle.inc",
+   "line": 220,
+   "label": "mailbox",
+   "alignment": ".balign 16"
+  },
+  {
+   "file": "rust/lib.rs",
+   "line": 23,
+   "label": "pub struct Workspace {",
+   "alignment": "#[repr(C, align(64))]"
+  }
+ ],
+ "images": [
+  {
+   "file": "examples/answer.emp",
+   "cells": 2,
+   "zero_immediate": 1,
+   "zero_bytes": 14,
+   "body_bytes": 16,
+   "constant_cells": 1
+  },
+  {
+   "file": "examples/construct/accept.emp",
+   "cells": 45,
+   "zero_immediate": 29,
+   "zero_bytes": 202,
+   "body_bytes": 360,
+   "constant_cells": 17
+  },
+  {
+   "file": "examples/construct/adder.emp",
+   "cells": 31,
+   "zero_immediate": 15,
+   "zero_bytes": 141,
+   "body_bytes": 248,
+   "constant_cells": 16
+  },
+  {
+   "file": "examples/cursor.emp",
+   "cells": 29,
+   "zero_immediate": 24,
+   "zero_bytes": 148,
+   "body_bytes": 232,
+   "constant_cells": 4
+  },
+  {
+   "file": "examples/develop/census.emp",
+   "cells": 76,
+   "zero_immediate": 56,
+   "zero_bytes": 393,
+   "body_bytes": 608,
+   "constant_cells": 18
+  },
+  {
+   "file": "examples/develop/rewrite.emp",
+   "cells": 61,
+   "zero_immediate": 47,
+   "zero_bytes": 302,
+   "body_bytes": 488,
+   "constant_cells": 15
+  },
+  {
+   "file": "examples/direct/admit.emp",
+   "cells": 24,
+   "zero_immediate": 20,
+   "zero_bytes": 124,
+   "body_bytes": 192,
+   "constant_cells": 3
+  },
+  {
+   "file": "examples/direct/charge.emp",
+   "cells": 27,
+   "zero_immediate": 22,
+   "zero_bytes": 143,
+   "body_bytes": 216,
+   "constant_cells": 6
+  },
+  {
+   "file": "examples/direct/credit.emp",
+   "cells": 14,
+   "zero_immediate": 12,
+   "zero_bytes": 72,
+   "body_bytes": 112,
+   "constant_cells": 2
+  },
+  {
+   "file": "examples/direct/reserve.emp",
+   "cells": 7,
+   "zero_immediate": 6,
+   "zero_bytes": 38,
+   "body_bytes": 56,
+   "constant_cells": 1
+  },
+  {
+   "file": "examples/gcd64.emp",
+   "cells": 15,
+   "zero_immediate": 12,
+   "zero_bytes": 86,
+   "body_bytes": 120,
+   "constant_cells": 2
+  },
+  {
+   "file": "examples/ordered.emp",
+   "cells": 47,
+   "zero_immediate": 38,
+   "zero_bytes": 255,
+   "body_bytes": 376,
+   "constant_cells": 9
+  },
+  {
+   "file": "examples/pair4.emp",
+   "cells": 47,
+   "zero_immediate": 40,
+   "zero_bytes": 244,
+   "body_bytes": 376,
+   "constant_cells": 8
+  },
+  {
+   "file": "examples/prefix.emp",
+   "cells": 22,
+   "zero_immediate": 16,
+   "zero_bytes": 105,
+   "body_bytes": 176,
+   "constant_cells": 6
+  },
+  {
+   "file": "examples/rollback.emp",
+   "cells": 4,
+   "zero_immediate": 3,
+   "zero_bytes": 25,
+   "body_bytes": 32,
+   "constant_cells": 1
+  },
+  {
+   "file": "examples/schedule/pool.emp",
+   "cells": 93,
+   "zero_immediate": 81,
+   "zero_bytes": 526,
+   "body_bytes": 744,
+   "constant_cells": 11
+  },
+  {
+   "file": "examples/schedule/select.emp",
+   "cells": 82,
+   "zero_immediate": 70,
+   "zero_bytes": 439,
+   "body_bytes": 656,
+   "constant_cells": 11
+  },
+  {
+   "file": "examples/schedule/shift.emp",
+   "cells": 75,
+   "zero_immediate": 63,
+   "zero_bytes": 400,
+   "body_bytes": 600,
+   "constant_cells": 11
+  },
+  {
+   "file": "examples/sort16.emp",
+   "cells": 29,
+   "zero_immediate": 22,
+   "zero_bytes": 155,
+   "body_bytes": 232,
+   "constant_cells": 5
+  },
+  {
+   "file": "examples/source/c32.emp",
+   "cells": 161,
+   "zero_immediate": 123,
+   "zero_bytes": 835,
+   "body_bytes": 1288,
+   "constant_cells": 43
+  },
+  {
+   "file": "examples/source/rust32.emp",
+   "cells": 164,
+   "zero_immediate": 127,
+   "zero_bytes": 859,
+   "body_bytes": 1312,
+   "constant_cells": 41
+  },
+  {
+   "file": "examples/successor.emp",
+   "cells": 7,
+   "zero_immediate": 5,
+   "zero_bytes": 39,
+   "body_bytes": 56,
+   "constant_cells": 2
+  },
+  {
+   "file": "library/leaf/crc32.emp",
+   "cells": 129,
+   "zero_immediate": 82,
+   "zero_bytes": 559,
+   "body_bytes": 1032,
+   "constant_cells": 53
+  },
+  {
+   "file": "library/leaf/emit.emp",
+   "cells": 118,
+   "zero_immediate": 75,
+   "zero_bytes": 515,
+   "body_bytes": 944,
+   "constant_cells": 50
+  },
+  {
+   "file": "library/leaf/load.emp",
+   "cells": 118,
+   "zero_immediate": 75,
+   "zero_bytes": 515,
+   "body_bytes": 944,
+   "constant_cells": 50
+  },
+  {
+   "file": "library/leaf/sat_add.emp",
+   "cells": 120,
+   "zero_immediate": 76,
+   "zero_bytes": 518,
+   "body_bytes": 960,
+   "constant_cells": 53
+  },
+  {
+   "file": "library/leaf/sat_mul.emp",
+   "cells": 125,
+   "zero_immediate": 81,
+   "zero_bytes": 543,
+   "body_bytes": 1000,
+   "constant_cells": 53
+  },
+  {
+   "file": "library/leaf/span_ok.emp",
+   "cells": 121,
+   "zero_immediate": 79,
+   "zero_bytes": 530,
+   "body_bytes": 968,
+   "constant_cells": 51
+  },
+  {
+   "file": "library/leaf/varint_get.emp",
+   "cells": 165,
+   "zero_immediate": 112,
+   "zero_bytes": 755,
+   "body_bytes": 1320,
+   "constant_cells": 67
+  },
+  {
+   "file": "library/leaf/varint_put.emp",
+   "cells": 130,
+   "zero_immediate": 83,
+   "zero_bytes": 580,
+   "body_bytes": 1040,
+   "constant_cells": 56
+  },
+  {
+   "file": "library/lib/crc32.emp",
+   "cells": 42,
+   "zero_immediate": 30,
+   "zero_bytes": 208,
+   "body_bytes": 336,
+   "constant_cells": 13
+  },
+  {
+   "file": "library/lib/fit.emp",
+   "cells": 40,
+   "zero_immediate": 32,
+   "zero_bytes": 190,
+   "body_bytes": 320,
+   "constant_cells": 11
+  },
+  {
+   "file": "library/lib/frame_dec.emp",
+   "cells": 158,
+   "zero_immediate": 124,
+   "zero_bytes": 817,
+   "body_bytes": 1264,
+   "constant_cells": 49
+  },
+  {
+   "file": "library/lib/frame_enc.emp",
+   "cells": 75,
+   "zero_immediate": 55,
+   "zero_bytes": 386,
+   "body_bytes": 600,
+   "constant_cells": 23
+  },
+  {
+   "file": "library/stream/tally.emp",
+   "cells": 240,
+   "zero_immediate": 171,
+   "zero_bytes": 1215,
+   "body_bytes": 1920,
+   "constant_cells": 78
+  },
+  {
+   "file": "library/stream/tally_fast.emp",
+   "cells": 253,
+   "zero_immediate": 182,
+   "zero_bytes": 1287,
+   "body_bytes": 2024,
+   "constant_cells": 81
+  }
+ ],
+ "image_total": {
+  "cells": 2896,
+  "zero_immediate": 2089,
+  "zero_bytes": 14163,
+  "body_bytes": 23168,
+  "constant_cells": 921
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "note": "elapsed time, shared host, minimum of five batches",
+ "rows": [
+  {
+   "name": "lib/fit",
+   "cells": 40,
+   "steps": 40,
+   "run_us": 76.129296875,
+   "decode_us": 44.1298583984375,
+   "decode_share": 0.5796698539183441,
+   "us_per_step": 0.7999859619140625
+  },
+  {
+   "name": "schedule/pool",
+   "cells": 93,
+   "steps": 94,
+   "run_us": 249.955859375,
+   "decode_us": 161.30146484375,
+   "decode_share": 0.6453197986519494,
+   "us_per_step": 0.9431318567154255
+  },
+  {
+   "name": "gcd64 (adverse)",
+   "cells": 15,
+   "steps": 660,
+   "run_us": 533.36328125,
+   "decode_us": 28.204833984375,
+   "decode_share": 0.05288109432331681,
+   "us_per_step": 0.7653915867660985
+  },
+  {
+   "name": "sort16 reversed",
+   "cells": 29,
+   "steps": 1335,
+   "run_us": 1167.478125,
+   "decode_us": 51.0291015625,
+   "decode_share": 0.0437088288592131,
+   "us_per_step": 0.8362914033239701
+  },
+  {
+   "name": "lib/crc32 max",
+   "cells": 42,
+   "steps": 12776,
+   "run_us": 12060.425,
+   "decode_us": 73.10908203125,
+   "decode_share": 0.006061899313767964,
+   "us_per_step": 0.9382683091710042
+  },
+  {
+   "name": "lib/frame_dec min",
+   "cells": 158,
+   "steps": 81,
+   "run_us": 330.145703125,
+   "decode_us": 260.60546875,
+   "decode_share": 0.7893650175762832,
+   "us_per_step": 0.858521412037037
+  },
+  {
+   "name": "stream/tally min",
+   "cells": 240,
+   "steps": 852,
+   "run_us": 1173.6140625,
+   "decode_us": 392.003125,
+   "decode_share": 0.334013657066247,
+   "us_per_step": 0.9173837294600938
+  },
+  {
+   "name": "stream/tally max",
+   "cells": 240,
+   "steps": 24596,
+   "run_us": 22938.275,
+   "decode_us": 389.352734375,
+   "decode_share": 0.016973932624619766,
+   "us_per_step": 0.9167719249318994
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# Execution timing on varied inputs
+
+Compare the 2,325-byte ordered-chain implementation 68b252b0 with the direct comparison tree in bench/variants.py and a second tree testing the constant opcode first. An ordered chain from the same implementation in a second placement serves as control. Use no indirect opcode branches, no unchecked indices and no validation caching. Require unchanged validator and operation bodies. Compare code bytes across builds.
+
+Before host timing, check alternate paths under instruction emulation and against the compact implementation on valid, malformed and boundary cases. Do not run a candidate natively until the emulator controls pass. Compile the same engine into each guest driver. Record link identity separately from fresh serial evidence.
+
+Timing covers whole calls including validation and clearing. Feed at least 16 input rows per distribution to each implementation in the same order. Start each batch from matching immutable images and input snapshots. Check full output records after each batch and the sum of execution charges. Include constant-heavy, mixed, early failure, arithmetic, sorting, control, stream and numerical workloads. Inspect at multiple code and mailbox placements, compare at the same address within a pair and randomize pair order. Use descriptive quantiles, preserve raw pairs and avoid p-values on correlated timings. Disclose system load and lack of core pinning.
+
+A viable optional implementation should speed up loop workloads by at least 15 percent in median across placements on this host, have no unresolved disagreement and stay within 256 added bytes. For a default change also require no median slowdown above 5 percent in any workload beyond the scale of the placement controls, an independent validation of ABI-preserving rejection paths, a guest replay and a documented fallback. The measurements cannot justify a portable speed claim. Actual deployment deadlines remain outside scope.

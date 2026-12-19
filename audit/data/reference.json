@@ -1,0 +1,1704 @@
+{
+ "text_bytes": {
+  "asm": 2325,
+  "rust_O3": 4687,
+  "rust_Os": 4383,
+  "rust_O3_window": 4335,
+  "rust_O3_masked": 4111
+ },
+ "rustc": "x86_64-unknown-none, panic=abort, codegen-units=1, fat LTO with the audit entry",
+ "rows": [
+  {
+   "name": "answer",
+   "steps": 2,
+   "cells": 2,
+   "asm": {
+    "insn": 192,
+    "rep": 1604,
+    "zero_budget": 149,
+    "stack": -64,
+    "cond": 37,
+    "taken": 10
+   },
+   "rust_O3": {
+    "insn": 680,
+    "rep": 611,
+    "zero_budget": 518,
+    "stack": -5016,
+    "indirect": 4,
+    "cond": 77,
+    "taken": 17
+   },
+   "rust_Os": {
+    "insn": 693,
+    "rep": 626,
+    "zero_budget": 514,
+    "stack": -5048,
+    "indirect": 4,
+    "cond": 81,
+    "taken": 19
+   },
+   "rust_O3_window": {
+    "insn": 514,
+    "rep": 611,
+    "zero_budget": 439,
+    "stack": -4984,
+    "indirect": 4,
+    "cond": 51,
+    "taken": 16
+   },
+   "rust_O3_masked": {
+    "insn": 512,
+    "rep": 611,
+    "zero_budget": 439,
+    "stack": -4984,
+    "indirect": 4,
+    "cond": 49,
+    "taken": 16
+   }
+  },
+  {
+   "name": "successor",
+   "steps": 7,
+   "cells": 7,
+   "asm": {
+    "insn": 508,
+    "rep": 1604,
+    "zero_budget": 262,
+    "stack": -64,
+    "cond": 145,
+    "taken": 31
+   },
+   "rust_O3": {
+    "insn": 1662,
+    "rep": 611,
+    "zero_budget": 1087,
+    "stack": -5016,
+    "indirect": 15,
+    "cond": 242,
+    "taken": 58
+   },
+   "rust_Os": {
+    "insn": 1757,
+    "rep": 626,
+    "zero_budget": 1100,
+    "stack": -5048,
+    "indirect": 13,
+    "cond": 257,
+    "taken": 75
+   },
+   "rust_O3_window": {
+    "insn": 1057,
+    "rep": 611,
+    "zero_budget": 798,
+    "stack": -4984,
+    "indirect": 15,
+    "cond": 151,
+    "taken": 57
+   },
+   "rust_O3_masked": {
+    "insn": 1043,
+    "rep": 611,
+    "zero_budget": 798,
+    "stack": -4984,
+    "indirect": 15,
+    "cond": 137,
+    "taken": 56
+   }
+  },
+  {
+   "name": "prefix",
+   "steps": 22,
+   "cells": 22,
+   "asm": {
+    "insn": 1448,
+    "rep": 1604,
+    "zero_budget": 599,
+    "stack": -64,
+    "cond": 465,
+    "taken": 95
+   },
+   "rust_O3": {
+    "insn": 4616,
+    "rep": 611,
+    "zero_budget": 2805,
+    "stack": -5016,
+    "indirect": 52,
+    "cond": 733,
+    "taken": 171
+   },
+   "rust_Os": {
+    "insn": 4921,
+    "rep": 626,
+    "zero_budget": 2873,
+    "stack": -5048,
+    "indirect": 36,
+    "cond": 785,
+    "taken": 247
+   },
+   "rust_O3_window": {
+    "insn": 2696,
+    "rep": 611,
+    "zero_budget": 1886,
+    "stack": -4984,
+    "indirect": 52,
+    "cond": 447,
+    "taken": 170
+   },
+   "rust_O3_masked": {
+    "insn": 2647,
+    "rep": 611,
+    "zero_budget": 1886,
+    "stack": -4984,
+    "indirect": 52,
+    "cond": 398,
+    "taken": 168
+   }
+  },
+  {
+   "name": "direct/reserve",
+   "steps": 7,
+   "cells": 7,
+   "asm": {
+    "insn": 535,
+    "rep": 1604,
+    "zero_budget": 264,
+    "stack": -64,
+    "cond": 158,
+    "taken": 30
+   },
+   "rust_O3": {
+    "insn": 1681,
+    "rep": 611,
+    "zero_budget": 1090,
+    "stack": -5016,
+    "indirect": 16,
+    "cond": 247,
+    "taken": 58
+   },
+   "rust_Os": {
+    "insn": 1775,
+    "rep": 626,
+    "zero_budget": 1101,
+    "stack": -5048,
+    "indirect": 12,
+    "cond": 263,
+    "taken": 78
+   },
+   "rust_O3_window": {
+    "insn": 1075,
+    "rep": 611,
+    "zero_budget": 801,
+    "stack": -4984,
+    "indirect": 16,
+    "cond": 156,
+    "taken": 57
+   },
+   "rust_O3_masked": {
+    "insn": 1059,
+    "rep": 611,
+    "zero_budget": 801,
+    "stack": -4984,
+    "indirect": 16,
+    "cond": 140,
+    "taken": 56
+   }
+  },
+  {
+   "name": "direct/credit",
+   "steps": 14,
+   "cells": 14,
+   "asm": {
+    "insn": 1007,
+    "rep": 1604,
+    "zero_budget": 423,
+    "stack": -64,
+    "cond": 325,
+    "taken": 61
+   },
+   "rust_O3": {
+    "insn": 3037,
+    "rep": 611,
+    "zero_budget": 1884,
+    "stack": -5016,
+    "indirect": 30,
+    "cond": 476,
+    "taken": 119
+   },
+   "rust_Os": {
+    "insn": 3258,
+    "rep": 626,
+    "zero_budget": 1919,
+    "stack": -5048,
+    "indirect": 26,
+    "cond": 506,
+    "taken": 155
+   },
+   "rust_O3_window": {
+    "insn": 1820,
+    "rep": 611,
+    "zero_budget": 1301,
+    "stack": -4984,
+    "indirect": 30,
+    "cond": 294,
+    "taken": 118
+   },
+   "rust_O3_masked": {
+    "insn": 1789,
+    "rep": 611,
+    "zero_budget": 1301,
+    "stack": -4984,
+    "indirect": 30,
+    "cond": 265,
+    "taken": 118
+   }
+  },
+  {
+   "name": "direct/admit",
+   "steps": 17,
+   "cells": 24,
+   "asm": {
+    "insn": 1828,
+    "rep": 1604,
+    "zero_budget": 1039,
+    "stack": -64,
+    "cond": 603,
+    "taken": 82
+   },
+   "rust_O3": {
+    "insn": 4639,
+    "rep": 613,
+    "zero_budget": 3244,
+    "stack": -5016,
+    "indirect": 44,
+    "cond": 739,
+    "taken": 191
+   },
+   "rust_Os": {
+    "insn": 4927,
+    "rep": 628,
+    "zero_budget": 3313,
+    "stack": -5048,
+    "indirect": 39,
+    "cond": 773,
+    "taken": 237
+   },
+   "rust_O3_window": {
+    "insn": 2753,
+    "rep": 613,
+    "zero_budget": 2126,
+    "stack": -4984,
+    "indirect": 44,
+    "cond": 455,
+    "taken": 190
+   },
+   "rust_O3_masked": {
+    "insn": 2720,
+    "rep": 613,
+    "zero_budget": 2126,
+    "stack": -4984,
+    "indirect": 44,
+    "cond": 422,
+    "taken": 188
+   }
+  },
+  {
+   "name": "direct/charge",
+   "steps": 25,
+   "cells": 27,
+   "asm": {
+    "insn": 2205,
+    "rep": 1604,
+    "zero_budget": 1092,
+    "stack": -64,
+    "cond": 731,
+    "taken": 97
+   },
+   "rust_O3": {
+    "insn": 5541,
+    "rep": 613,
+    "zero_budget": 3499,
+    "stack": -5016,
+    "indirect": 56,
+    "cond": 895,
+    "taken": 229
+   },
+   "rust_Os": {
+    "insn": 5955,
+    "rep": 628,
+    "zero_budget": 3587,
+    "stack": -5048,
+    "indirect": 50,
+    "cond": 943,
+    "taken": 288
+   },
+   "rust_O3_window": {
+    "insn": 3227,
+    "rep": 613,
+    "zero_budget": 2314,
+    "stack": -4984,
+    "indirect": 56,
+    "cond": 549,
+    "taken": 228
+   },
+   "rust_O3_masked": {
+    "insn": 3178,
+    "rep": 613,
+    "zero_budget": 2314,
+    "stack": -4984,
+    "indirect": 56,
+    "cond": 502,
+    "taken": 228
+   }
+  },
+  {
+   "name": "lib/fit",
+   "steps": 40,
+   "cells": 40,
+   "asm": {
+    "insn": 2525,
+    "rep": 1604,
+    "zero_budget": 1003,
+    "stack": -64,
+    "cond": 829,
+    "taken": 179
+   },
+   "rust_O3": {
+    "insn": 8045,
+    "rep": 611,
+    "zero_budget": 4839,
+    "stack": -5016,
+    "indirect": 87,
+    "cond": 1309,
+    "taken": 331
+   },
+   "rust_Os": {
+    "insn": 8625,
+    "rep": 626,
+    "zero_budget": 4972,
+    "stack": -5048,
+    "indirect": 73,
+    "cond": 1395,
+    "taken": 439
+   },
+   "rust_O3_window": {
+    "insn": 4554,
+    "rep": 611,
+    "zero_budget": 3164,
+    "stack": -4984,
+    "indirect": 87,
+    "cond": 789,
+    "taken": 330
+   },
+   "rust_O3_masked": {
+    "insn": 4464,
+    "rep": 611,
+    "zero_budget": 3164,
+    "stack": -4984,
+    "indirect": 87,
+    "cond": 706,
+    "taken": 329
+   }
+  },
+  {
+   "name": "construct/adder",
+   "steps": 31,
+   "cells": 31,
+   "asm": {
+    "insn": 2537,
+    "rep": 1604,
+    "zero_budget": 1237,
+    "stack": -64,
+    "cond": 816,
+    "taken": 125
+   },
+   "rust_O3": {
+    "insn": 6433,
+    "rep": 618,
+    "zero_budget": 3875,
+    "stack": -5016,
+    "indirect": 61,
+    "cond": 1041,
+    "taken": 274
+   },
+   "rust_Os": {
+    "insn": 6934,
+    "rep": 633,
+    "zero_budget": 3997,
+    "stack": -5048,
+    "indirect": 49,
+    "cond": 1100,
+    "taken": 364
+   },
+   "rust_O3_window": {
+    "insn": 3735,
+    "rep": 618,
+    "zero_budget": 2578,
+    "stack": -4984,
+    "indirect": 61,
+    "cond": 638,
+    "taken": 273
+   },
+   "rust_O3_masked": {
+    "insn": 3682,
+    "rep": 618,
+    "zero_budget": 2578,
+    "stack": -4984,
+    "indirect": 61,
+    "cond": 585,
+    "taken": 273
+   }
+  },
+  {
+   "name": "construct/accept",
+   "steps": 45,
+   "cells": 45,
+   "asm": {
+    "insn": 2726,
+    "rep": 1604,
+    "zero_budget": 1106,
+    "stack": -64,
+    "cond": 866,
+    "taken": 199
+   },
+   "rust_O3": {
+    "insn": 9168,
+    "rep": 611,
+    "zero_budget": 5434,
+    "stack": -5016,
+    "indirect": 107,
+    "cond": 1491,
+    "taken": 353
+   },
+   "rust_Os": {
+    "insn": 9874,
+    "rep": 626,
+    "zero_budget": 5605,
+    "stack": -5048,
+    "indirect": 73,
+    "cond": 1598,
+    "taken": 517
+   },
+   "rust_O3_window": {
+    "insn": 5233,
+    "rep": 611,
+    "zero_budget": 3549,
+    "stack": -4984,
+    "indirect": 107,
+    "cond": 906,
+    "taken": 352
+   },
+   "rust_O3_masked": {
+    "insn": 5140,
+    "rep": 611,
+    "zero_budget": 3549,
+    "stack": -4984,
+    "indirect": 107,
+    "cond": 814,
+    "taken": 352
+   }
+  },
+  {
+   "name": "cursor",
+   "steps": 107,
+   "cells": 29,
+   "asm": {
+    "insn": 6601,
+    "rep": 1604,
+    "zero_budget": 1197,
+    "stack": -64,
+    "cond": 2284,
+    "taken": 209
+   },
+   "rust_O3": {
+    "insn": 12485,
+    "rep": 613,
+    "zero_budget": 3817,
+    "stack": -5016,
+    "indirect": 172,
+    "cond": 2044,
+    "taken": 356
+   },
+   "rust_Os": {
+    "insn": 13615,
+    "rep": 628,
+    "zero_budget": 3907,
+    "stack": -5048,
+    "indirect": 132,
+    "cond": 2209,
+    "taken": 553
+   },
+   "rust_O3_window": {
+    "insn": 6310,
+    "rep": 613,
+    "zero_budget": 2489,
+    "stack": -4984,
+    "indirect": 172,
+    "cond": 1185,
+    "taken": 355
+   },
+   "rust_O3_masked": {
+    "insn": 6076,
+    "rep": 613,
+    "zero_budget": 2489,
+    "stack": -4984,
+    "indirect": 172,
+    "cond": 961,
+    "taken": 353
+   }
+  },
+  {
+   "name": "schedule/shift",
+   "steps": 86,
+   "cells": 75,
+   "asm": {
+    "insn": 7198,
+    "rep": 1604,
+    "zero_budget": 2845,
+    "stack": -64,
+    "cond": 2500,
+    "taken": 278
+   },
+   "rust_O3": {
+    "insn": 16266,
+    "rep": 616,
+    "zero_budget": 9292,
+    "stack": -5016,
+    "indirect": 182,
+    "cond": 2684,
+    "taken": 639
+   },
+   "rust_Os": {
+    "insn": 17470,
+    "rep": 631,
+    "zero_budget": 9528,
+    "stack": -5048,
+    "indirect": 152,
+    "cond": 2837,
+    "taken": 843
+   },
+   "rust_O3_window": {
+    "insn": 8999,
+    "rep": 616,
+    "zero_budget": 5919,
+    "stack": -4984,
+    "indirect": 182,
+    "cond": 1615,
+    "taken": 638
+   },
+   "rust_O3_masked": {
+    "insn": 8823,
+    "rep": 616,
+    "zero_budget": 5919,
+    "stack": -4984,
+    "indirect": 182,
+    "cond": 1442,
+    "taken": 634
+   }
+  },
+  {
+   "name": "schedule/select",
+   "steps": 93,
+   "cells": 82,
+   "asm": {
+    "insn": 7855,
+    "rep": 1604,
+    "zero_budget": 3120,
+    "stack": -64,
+    "cond": 2738,
+    "taken": 306
+   },
+   "rust_O3": {
+    "insn": 17672,
+    "rep": 616,
+    "zero_budget": 10181,
+    "stack": -5016,
+    "indirect": 198,
+    "cond": 2915,
+    "taken": 698
+   },
+   "rust_Os": {
+    "insn": 18961,
+    "rep": 631,
+    "zero_budget": 10433,
+    "stack": -5048,
+    "indirect": 168,
+    "cond": 3078,
+    "taken": 910
+   },
+   "rust_O3_window": {
+    "insn": 9740,
+    "rep": 616,
+    "zero_budget": 6457,
+    "stack": -4984,
+    "indirect": 198,
+    "cond": 1748,
+    "taken": 697
+   },
+   "rust_O3_masked": {
+    "insn": 9548,
+    "rep": 616,
+    "zero_budget": 6457,
+    "stack": -4984,
+    "indirect": 198,
+    "cond": 1562,
+    "taken": 694
+   }
+  },
+  {
+   "name": "schedule/pool",
+   "steps": 94,
+   "cells": 93,
+   "asm": {
+    "insn": 8761,
+    "rep": 1604,
+    "zero_budget": 3880,
+    "stack": -64,
+    "cond": 3015,
+    "taken": 345
+   },
+   "rust_O3": {
+    "insn": 19692,
+    "rep": 616,
+    "zero_budget": 12211,
+    "stack": -5016,
+    "indirect": 222,
+    "cond": 3231,
+    "taken": 771
+   },
+   "rust_Os": {
+    "insn": 20998,
+    "rep": 631,
+    "zero_budget": 12510,
+    "stack": -5048,
+    "indirect": 196,
+    "cond": 3373,
+    "taken": 947
+   },
+   "rust_O3_window": {
+    "insn": 10819,
+    "rep": 616,
+    "zero_budget": 7569,
+    "stack": -4984,
+    "indirect": 222,
+    "cond": 1925,
+    "taken": 770
+   },
+   "rust_O3_masked": {
+    "insn": 10653,
+    "rep": 616,
+    "zero_budget": 7569,
+    "stack": -4984,
+    "indirect": 222,
+    "cond": 1759,
+    "taken": 770
+   }
+  },
+  {
+   "name": "ordered",
+   "steps": 152,
+   "cells": 47,
+   "asm": {
+    "insn": 9638,
+    "rep": 1604,
+    "zero_budget": 1887,
+    "stack": -64,
+    "cond": 3354,
+    "taken": 311
+   },
+   "rust_O3": {
+    "insn": 18214,
+    "rep": 611,
+    "zero_budget": 6105,
+    "stack": -5016,
+    "indirect": 241,
+    "cond": 2993,
+    "taken": 530
+   },
+   "rust_Os": {
+    "insn": 19948,
+    "rep": 626,
+    "zero_budget": 6249,
+    "stack": -5048,
+    "indirect": 203,
+    "cond": 3203,
+    "taken": 780
+   },
+   "rust_O3_window": {
+    "insn": 9161,
+    "rep": 611,
+    "zero_budget": 3910,
+    "stack": -4984,
+    "indirect": 241,
+    "cond": 1724,
+    "taken": 529
+   },
+   "rust_O3_masked": {
+    "insn": 8856,
+    "rep": 611,
+    "zero_budget": 3910,
+    "stack": -4984,
+    "indirect": 241,
+    "cond": 1436,
+    "taken": 528
+   }
+  },
+  {
+   "name": "pair4",
+   "steps": 116,
+   "cells": 47,
+   "asm": {
+    "insn": 7544,
+    "rep": 1604,
+    "zero_budget": 1772,
+    "stack": -64,
+    "cond": 2613,
+    "taken": 253
+   },
+   "rust_O3": {
+    "insn": 15092,
+    "rep": 611,
+    "zero_budget": 5919,
+    "stack": -5016,
+    "indirect": 177,
+    "cond": 2475,
+    "taken": 490
+   },
+   "rust_Os": {
+    "insn": 16533,
+    "rep": 626,
+    "zero_budget": 6047,
+    "stack": -5048,
+    "indirect": 167,
+    "cond": 2667,
+    "taken": 692
+   },
+   "rust_O3_window": {
+    "insn": 7689,
+    "rep": 611,
+    "zero_budget": 3778,
+    "stack": -4984,
+    "indirect": 177,
+    "cond": 1429,
+    "taken": 489
+   },
+   "rust_O3_masked": {
+    "insn": 7429,
+    "rep": 611,
+    "zero_budget": 3778,
+    "stack": -4984,
+    "indirect": 177,
+    "cond": 1186,
+    "taken": 485
+   }
+  },
+  {
+   "name": "gcd64 (84,30)",
+   "steps": 308,
+   "cells": 15,
+   "asm": {
+    "insn": 21252,
+    "rep": 1604,
+    "zero_budget": 709,
+    "stack": -64,
+    "cond": 7761,
+    "taken": 450
+   },
+   "rust_O3": {
+    "insn": 26444,
+    "rep": 611,
+    "zero_budget": 2200,
+    "stack": -5016,
+    "indirect": 330,
+    "cond": 4427,
+    "taken": 704
+   },
+   "rust_Os": {
+    "insn": 29262,
+    "rep": 626,
+    "zero_budget": 2241,
+    "stack": -5048,
+    "indirect": 326,
+    "cond": 4645,
+    "taken": 733
+   },
+   "rust_O3_window": {
+    "insn": 11848,
+    "rep": 611,
+    "zero_budget": 1460,
+    "stack": -4984,
+    "indirect": 330,
+    "cond": 2460,
+    "taken": 703
+   },
+   "rust_O3_masked": {
+    "insn": 11431,
+    "rep": 611,
+    "zero_budget": 1460,
+    "stack": -4984,
+    "indirect": 330,
+    "cond": 2043,
+    "taken": 703
+   }
+  },
+  {
+   "name": "gcd64 (adverse)",
+   "steps": 660,
+   "cells": 15,
+   "asm": {
+    "insn": 34276,
+    "rep": 1604,
+    "zero_budget": 709,
+    "stack": -64,
+    "cond": 11985,
+    "taken": 978
+   },
+   "rust_O3": {
+    "insn": 53900,
+    "rep": 611,
+    "zero_budget": 2200,
+    "stack": -5016,
+    "indirect": 770,
+    "cond": 8827,
+    "taken": 1186
+   },
+   "rust_Os": {
+    "insn": 59182,
+    "rep": 626,
+    "zero_budget": 2241,
+    "stack": -5048,
+    "indirect": 678,
+    "cond": 9309,
+    "taken": 1525
+   },
+   "rust_O3_window": {
+    "insn": 23552,
+    "rep": 611,
+    "zero_budget": 1460,
+    "stack": -4984,
+    "indirect": 770,
+    "cond": 4748,
+    "taken": 1185
+   },
+   "rust_O3_masked": {
+    "insn": 22519,
+    "rep": 611,
+    "zero_budget": 1460,
+    "stack": -4984,
+    "indirect": 770,
+    "cond": 3715,
+    "taken": 1185
+   }
+  },
+  {
+   "name": "sort16 sorted",
+   "steps": 975,
+   "cells": 29,
+   "asm": {
+    "insn": 60375,
+    "rep": 1604,
+    "zero_budget": 1467,
+    "stack": -64,
+    "cond": 21658,
+    "taken": 1220
+   },
+   "rust_O3": {
+    "insn": 83548,
+    "rep": 613,
+    "zero_budget": 4080,
+    "stack": -5016,
+    "indirect": 1154,
+    "cond": 13948,
+    "taken": 1736
+   },
+   "rust_Os": {
+    "insn": 97931,
+    "rep": 628,
+    "zero_budget": 4171,
+    "stack": -5048,
+    "indirect": 1000,
+    "cond": 15182,
+    "taken": 2649
+   },
+   "rust_O3_window": {
+    "insn": 38065,
+    "rep": 613,
+    "zero_budget": 2636,
+    "stack": -4984,
+    "indirect": 1154,
+    "cond": 7867,
+    "taken": 1735
+   },
+   "rust_O3_masked": {
+    "insn": 36303,
+    "rep": 613,
+    "zero_budget": 2636,
+    "stack": -4984,
+    "indirect": 1154,
+    "cond": 6105,
+    "taken": 1735
+   }
+  },
+  {
+   "name": "sort16 reversed",
+   "steps": 1335,
+   "cells": 29,
+   "asm": {
+    "insn": 87615,
+    "rep": 1604,
+    "zero_budget": 1467,
+    "stack": -64,
+    "cond": 32458,
+    "taken": 2060
+   },
+   "rust_O3": {
+    "insn": 112228,
+    "rep": 613,
+    "zero_budget": 4080,
+    "stack": -5016,
+    "indirect": 1514,
+    "cond": 18748,
+    "taken": 2216
+   },
+   "rust_Os": {
+    "insn": 133451,
+    "rep": 628,
+    "zero_budget": 4171,
+    "stack": -5048,
+    "indirect": 1360,
+    "cond": 20462,
+    "taken": 3729
+   },
+   "rust_O3_window": {
+    "insn": 50785,
+    "rep": 613,
+    "zero_budget": 2636,
+    "stack": -4984,
+    "indirect": 1514,
+    "cond": 10507,
+    "taken": 2215
+   },
+   "rust_O3_masked": {
+    "insn": 48543,
+    "rep": 613,
+    "zero_budget": 2636,
+    "stack": -4984,
+    "indirect": 1514,
+    "cond": 8265,
+    "taken": 2215
+   }
+  },
+  {
+   "name": "source/c32 add.c",
+   "steps": 1620,
+   "cells": 161,
+   "asm": {
+    "insn": 89376,
+    "rep": 1604,
+    "zero_budget": 5818,
+    "stack": -64,
+    "cond": 31203,
+    "taken": 2581
+   },
+   "rust_O3": {
+    "insn": 152237,
+    "rep": 611,
+    "zero_budget": 19737,
+    "stack": -5016,
+    "indirect": 2078,
+    "cond": 25783,
+    "taken": 3894
+   },
+   "rust_Os": {
+    "insn": 172654,
+    "rep": 626,
+    "zero_budget": 20308,
+    "stack": -5048,
+    "indirect": 1784,
+    "cond": 28004,
+    "taken": 6122
+   },
+   "rust_O3_window": {
+    "insn": 71176,
+    "rep": 611,
+    "zero_budget": 12352,
+    "stack": -4984,
+    "indirect": 2078,
+    "cond": 14859,
+    "taken": 3893
+   },
+   "rust_O3_masked": {
+    "insn": 67830,
+    "rep": 611,
+    "zero_budget": 12352,
+    "stack": -4984,
+    "indirect": 2078,
+    "cond": 11727,
+    "taken": 3853
+   }
+  },
+  {
+   "name": "source/c32 longest",
+   "steps": 5081,
+   "cells": 161,
+   "asm": {
+    "insn": 243623,
+    "rep": 1604,
+    "zero_budget": 5818,
+    "stack": -64,
+    "cond": 81922,
+    "taken": 6094
+   },
+   "rust_O3": {
+    "insn": 424143,
+    "rep": 611,
+    "zero_budget": 19737,
+    "stack": -5016,
+    "indirect": 6029,
+    "cond": 70116,
+    "taken": 8706
+   },
+   "rust_Os": {
+    "insn": 480927,
+    "rep": 626,
+    "zero_budget": 20308,
+    "stack": -5048,
+    "indirect": 5245,
+    "cond": 77252,
+    "taken": 16390
+   },
+   "rust_O3_window": {
+    "insn": 186371,
+    "rep": 611,
+    "zero_budget": 12352,
+    "stack": -4984,
+    "indirect": 6029,
+    "cond": 38426,
+    "taken": 8705
+   },
+   "rust_O3_masked": {
+    "insn": 176625,
+    "rep": 611,
+    "zero_budget": 12352,
+    "stack": -4984,
+    "indirect": 6029,
+    "cond": 28682,
+    "taken": 8383
+   }
+  },
+  {
+   "name": "source/rust32 add.rs",
+   "steps": 1643,
+   "cells": 164,
+   "asm": {
+    "insn": 90657,
+    "rep": 1604,
+    "zero_budget": 5918,
+    "stack": -64,
+    "cond": 31679,
+    "taken": 2620
+   },
+   "rust_O3": {
+    "insn": 154306,
+    "rep": 611,
+    "zero_budget": 20082,
+    "stack": -5016,
+    "indirect": 2107,
+    "cond": 26126,
+    "taken": 3951
+   },
+   "rust_Os": {
+    "insn": 174982,
+    "rep": 626,
+    "zero_budget": 20656,
+    "stack": -5048,
+    "indirect": 1809,
+    "cond": 28384,
+    "taken": 6221
+   },
+   "rust_O3_window": {
+    "insn": 72095,
+    "rep": 611,
+    "zero_budget": 12571,
+    "stack": -4984,
+    "indirect": 2107,
+    "cond": 15043,
+    "taken": 3950
+   },
+   "rust_O3_masked": {
+    "insn": 68710,
+    "rep": 611,
+    "zero_budget": 12571,
+    "stack": -4984,
+    "indirect": 2107,
+    "cond": 11878,
+    "taken": 3916
+   }
+  },
+  {
+   "name": "source/rust32 longest",
+   "steps": 4388,
+   "cells": 164,
+   "asm": {
+    "insn": 213789,
+    "rep": 1604,
+    "zero_budget": 5918,
+    "stack": -64,
+    "cond": 72507,
+    "taken": 5363
+   },
+   "rust_O3": {
+    "insn": 370248,
+    "rep": 611,
+    "zero_budget": 20082,
+    "stack": -5016,
+    "indirect": 5239,
+    "cond": 61421,
+    "taken": 7824
+   },
+   "rust_Os": {
+    "insn": 420746,
+    "rep": 626,
+    "zero_budget": 20656,
+    "stack": -5048,
+    "indirect": 4554,
+    "cond": 67768,
+    "taken": 14664
+   },
+   "rust_O3_window": {
+    "insn": 163768,
+    "rep": 611,
+    "zero_budget": 12571,
+    "stack": -4984,
+    "indirect": 5239,
+    "cond": 33868,
+    "taken": 7823
+   },
+   "rust_O3_masked": {
+    "insn": 155301,
+    "rep": 611,
+    "zero_budget": 12571,
+    "stack": -4984,
+    "indirect": 5239,
+    "cond": 25404,
+    "taken": 7529
+   }
+  },
+  {
+   "name": "lib/crc32 min",
+   "steps": 26,
+   "cells": 42,
+   "asm": {
+    "insn": 2575,
+    "rep": 1604,
+    "zero_budget": 1662,
+    "stack": -64,
+    "cond": 825,
+    "taken": 144
+   },
+   "rust_O3": {
+    "insn": 7463,
+    "rep": 611,
+    "zero_budget": 5421,
+    "stack": -5016,
+    "indirect": 77,
+    "cond": 1198,
+    "taken": 309
+   },
+   "rust_Os": {
+    "insn": 7859,
+    "rep": 626,
+    "zero_budget": 5566,
+    "stack": -5048,
+    "indirect": 59,
+    "cond": 1263,
+    "taken": 403
+   },
+   "rust_O3_window": {
+    "insn": 4356,
+    "rep": 611,
+    "zero_budget": 3488,
+    "stack": -4984,
+    "indirect": 77,
+    "cond": 727,
+    "taken": 308
+   },
+   "rust_O3_masked": {
+    "insn": 4313,
+    "rep": 611,
+    "zero_budget": 3488,
+    "stack": -4984,
+    "indirect": 77,
+    "cond": 684,
+    "taken": 308
+   }
+  },
+  {
+   "name": "lib/crc32 max",
+   "steps": 12776,
+   "cells": 42,
+   "asm": {
+    "insn": 675061,
+    "rep": 1604,
+    "zero_budget": 1662,
+    "stack": -64,
+    "cond": 235319,
+    "taken": 15390
+   },
+   "rust_O3": {
+    "insn": 1097957,
+    "rep": 611,
+    "zero_budget": 5421,
+    "stack": -5016,
+    "indirect": 21827,
+    "cond": 184196,
+    "taken": 20303
+   },
+   "rust_Os": {
+    "insn": 1224593,
+    "rep": 626,
+    "zero_budget": 5566,
+    "stack": -5048,
+    "indirect": 12809,
+    "cond": 203761,
+    "taken": 42901
+   },
+   "rust_O3_window": {
+    "insn": 511850,
+    "rep": 611,
+    "zero_budget": 3488,
+    "stack": -4984,
+    "indirect": 21827,
+    "cond": 107225,
+    "taken": 20302
+   },
+   "rust_O3_masked": {
+    "insn": 482807,
+    "rep": 611,
+    "zero_budget": 3488,
+    "stack": -4984,
+    "indirect": 21827,
+    "cond": 78182,
+    "taken": 20302
+   }
+  },
+  {
+   "name": "lib/frame_enc min",
+   "steps": 143,
+   "cells": 75,
+   "asm": {
+    "insn": 10395,
+    "rep": 1604,
+    "zero_budget": 2955,
+    "stack": -64,
+    "cond": 3574,
+    "taken": 378
+   },
+   "rust_O3": {
+    "insn": 21226,
+    "rep": 648,
+    "zero_budget": 9523,
+    "stack": -5016,
+    "indirect": 278,
+    "cond": 3508,
+    "taken": 729
+   },
+   "rust_Os": {
+    "insn": 22972,
+    "rep": 663,
+    "zero_budget": 9790,
+    "stack": -5048,
+    "indirect": 204,
+    "cond": 3731,
+    "taken": 1005
+   },
+   "rust_O3_window": {
+    "insn": 11257,
+    "rep": 648,
+    "zero_budget": 6031,
+    "stack": -4984,
+    "indirect": 278,
+    "cond": 2083,
+    "taken": 728
+   },
+   "rust_O3_masked": {
+    "insn": 11003,
+    "rep": 648,
+    "zero_budget": 6031,
+    "stack": -4984,
+    "indirect": 278,
+    "cond": 1830,
+    "taken": 728
+   }
+  },
+  {
+   "name": "lib/frame_enc max",
+   "steps": 14096,
+   "cells": 75,
+   "asm": {
+    "insn": 759686,
+    "rep": 1604,
+    "zero_budget": 2955,
+    "stack": -64,
+    "cond": 265858,
+    "taken": 17069
+   },
+   "rust_O3": {
+    "insn": 1215597,
+    "rep": 648,
+    "zero_budget": 9523,
+    "stack": -5016,
+    "indirect": 23695,
+    "cond": 204551,
+    "taken": 22895
+   },
+   "rust_Os": {
+    "insn": 1362322,
+    "rep": 663,
+    "zero_budget": 9790,
+    "stack": -5048,
+    "indirect": 14157,
+    "cond": 225703,
+    "taken": 47590
+   },
+   "rust_O3_window": {
+    "insn": 568031,
+    "rep": 648,
+    "zero_budget": 6031,
+    "stack": -4984,
+    "indirect": 23695,
+    "cond": 119408,
+    "taken": 22894
+   },
+   "rust_O3_masked": {
+    "insn": 536387,
+    "rep": 648,
+    "zero_budget": 6031,
+    "stack": -4984,
+    "indirect": 23695,
+    "cond": 87765,
+    "taken": 22893
+   }
+  },
+  {
+   "name": "lib/frame_dec min",
+   "steps": 81,
+   "cells": 158,
+   "asm": {
+    "insn": 9975,
+    "rep": 1604,
+    "zero_budget": 6004,
+    "stack": -64,
+    "cond": 3422,
+    "taken": 513
+   },
+   "rust_O3": {
+    "insn": 26008,
+    "rep": 642,
+    "zero_budget": 19718,
+    "stack": -5016,
+    "indirect": 268,
+    "cond": 4289,
+    "taken": 1185
+   },
+   "rust_Os": {
+    "insn": 27324,
+    "rep": 657,
+    "zero_budget": 20283,
+    "stack": -5048,
+    "indirect": 235,
+    "cond": 4471,
+    "taken": 1393
+   },
+   "rust_O3_window": {
+    "insn": 14984,
+    "rep": 642,
+    "zero_budget": 12345,
+    "stack": -4984,
+    "indirect": 268,
+    "cond": 2606,
+    "taken": 1184
+   },
+   "rust_O3_masked": {
+    "insn": 14857,
+    "rep": 642,
+    "zero_budget": 12345,
+    "stack": -4984,
+    "indirect": 268,
+    "cond": 2481,
+    "taken": 1182
+   }
+  },
+  {
+   "name": "lib/frame_dec max",
+   "steps": 14177,
+   "cells": 158,
+   "asm": {
+    "insn": 766188,
+    "rep": 1604,
+    "zero_budget": 6004,
+    "stack": -64,
+    "cond": 268058,
+    "taken": 17379
+   },
+   "rust_O3": {
+    "insn": 1232055,
+    "rep": 642,
+    "zero_budget": 19718,
+    "stack": -5016,
+    "indirect": 23886,
+    "cond": 207264,
+    "taken": 23558
+   },
+   "rust_Os": {
+    "insn": 1379839,
+    "rep": 657,
+    "zero_budget": 20283,
+    "stack": -5048,
+    "indirect": 14331,
+    "cond": 228566,
+    "taken": 48409
+   },
+   "rust_O3_window": {
+    "insn": 576947,
+    "rep": 642,
+    "zero_budget": 12345,
+    "stack": -4984,
+    "indirect": 23886,
+    "cond": 121005,
+    "taken": 23557
+   },
+   "rust_O3_masked": {
+    "insn": 545143,
+    "rep": 642,
+    "zero_budget": 12345,
+    "stack": -4984,
+    "indirect": 23886,
+    "cond": 89208,
+    "taken": 23556
+   }
+  },
+  {
+   "name": "stream/tally min",
+   "steps": 852,
+   "cells": 240,
+   "asm": {
+    "insn": 57322,
+    "rep": 1604,
+    "zero_budget": 9363,
+    "stack": -64,
+    "cond": 20094,
+    "taken": 1770
+   },
+   "rust_O3": {
+    "insn": 102915,
+    "rep": 621,
+    "zero_budget": 29734,
+    "stack": -5016,
+    "indirect": 1423,
+    "cond": 17576,
+    "taken": 3195
+   },
+   "rust_Os": {
+    "insn": 116713,
+    "rep": 636,
+    "zero_budget": 30610,
+    "stack": -5048,
+    "indirect": 1071,
+    "cond": 18855,
+    "taken": 4835
+   },
+   "rust_O3_window": {
+    "insn": 53057,
+    "rep": 621,
+    "zero_budget": 18628,
+    "stack": -4984,
+    "indirect": 1423,
+    "cond": 10658,
+    "taken": 3194
+   },
+   "rust_O3_masked": {
+    "insn": 51383,
+    "rep": 621,
+    "zero_budget": 18628,
+    "stack": -4984,
+    "indirect": 1423,
+    "cond": 8984,
+    "taken": 3194
+   }
+  },
+  {
+   "name": "stream/tally max",
+   "steps": 24596,
+   "cells": 240,
+   "asm": {
+    "insn": 1280158,
+    "rep": 1604,
+    "zero_budget": 9363,
+    "stack": -64,
+    "cond": 442846,
+    "taken": 30978
+   },
+   "rust_O3": {
+    "insn": 2007610,
+    "rep": 621,
+    "zero_budget": 29734,
+    "stack": -5016,
+    "indirect": 32373,
+    "cond": 332145,
+    "taken": 39436
+   },
+   "rust_Os": {
+    "insn": 2247207,
+    "rep": 636,
+    "zero_budget": 30610,
+    "stack": -5048,
+    "indirect": 24815,
+    "cond": 362306,
+    "taken": 69645
+   },
+   "rust_O3_window": {
+    "insn": 882386,
+    "rep": 621,
+    "zero_budget": 18628,
+    "stack": -4984,
+    "indirect": 32373,
+    "cond": 182763,
+    "taken": 39435
+   },
+   "rust_O3_masked": {
+    "insn": 835808,
+    "rep": 621,
+    "zero_budget": 18628,
+    "stack": -4984,
+    "indirect": 32373,
+    "cond": 137305,
+    "taken": 39433
+   }
+  },
+  {
+   "name": "stream/tally_fast min",
+   "steps": 852,
+   "cells": 253,
+   "asm": {
+    "insn": 57878,
+    "rep": 1604,
+    "zero_budget": 9919,
+    "stack": -64,
+    "cond": 20282,
+    "taken": 1805
+   },
+   "rust_O3": {
+    "insn": 104617,
+    "rep": 621,
+    "zero_budget": 31436,
+    "stack": -5016,
+    "indirect": 1440,
+    "cond": 17859,
+    "taken": 3284
+   },
+   "rust_Os": {
+    "insn": 118459,
+    "rep": 636,
+    "zero_budget": 32356,
+    "stack": -5048,
+    "indirect": 1087,
+    "cond": 19143,
+    "taken": 4928
+   },
+   "rust_O3_window": {
+    "insn": 54100,
+    "rep": 621,
+    "zero_budget": 19671,
+    "stack": -4984,
+    "indirect": 1440,
+    "cond": 10836,
+    "taken": 3283
+   },
+   "rust_O3_masked": {
+    "insn": 52426,
+    "rep": 621,
+    "zero_budget": 19671,
+    "stack": -4984,
+    "indirect": 1440,
+    "cond": 9162,
+    "taken": 3283
+   }
+  },
+  {
+   "name": "stream/tally_fast max",
+   "steps": 15004,
+   "cells": 253,
+   "asm": {
+    "insn": 759900,
+    "rep": 1604,
+    "zero_budget": 9919,
+    "stack": -64,
+    "cond": 261488,
+    "taken": 19183
+   },
+   "rust_O3": {
+    "insn": 1262274,
+    "rep": 621,
+    "zero_budget": 31436,
+    "stack": -5016,
+    "indirect": 22127,
+    "cond": 209280,
+    "taken": 24503
+   },
+   "rust_Os": {
+    "insn": 1414806,
+    "rep": 636,
+    "zero_budget": 32356,
+    "stack": -5048,
+    "indirect": 15239,
+    "cond": 229979,
+    "taken": 47306
+   },
+   "rust_O3_window": {
+    "insn": 569025,
+    "rep": 621,
+    "zero_budget": 19671,
+    "stack": -4984,
+    "indirect": 22127,
+    "cond": 117345,
+    "taken": 24502
+   },
+   "rust_O3_masked": {
+    "insn": 538156,
+    "rep": 621,
+    "zero_budget": 19671,
+    "stack": -4984,
+    "indirect": 22127,
+    "cond": 86954,
+    "taken": 24498
+   }
+  }
+ ],
+ "static": {
+  "O3_frozen": {
+   "text_bytes": 4687,
+   "panic_call_sites": 19,
+   "indirect_jumps": 4,
+   "decode_is_a_function": true
+  },
+  "Os_frozen": {
+   "text_bytes": 4383,
+   "panic_call_sites": 15,
+   "indirect_jumps": 7,
+   "decode_is_a_function": true
+  },
+  "O3_window": {
+   "text_bytes": 4335,
+   "panic_call_sites": 16,
+   "indirect_jumps": 4,
+   "decode_is_a_function": false
+  },
+  "O3_masked": {
+   "text_bytes": 4111,
+   "panic_call_sites": 11,
+   "indirect_jumps": 4,
+   "decode_is_a_function": false
+  }
+ }
+}
