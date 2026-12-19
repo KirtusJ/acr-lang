@@ -34,12 +34,14 @@
     mov dword ptr [rbx+500], 144
     mov dword ptr [r12+Phase], 1
     call .probe
+    jne .flow_reject
     cmp dword ptr [rbx+1034], 0x01000090
     jne .flow_reject
     lea rbx, [r12+Second]
     mov dword ptr [rbx+500], 256
     mov dword ptr [r12+Phase], 2
     call .probe
+    jne .flow_reject
     cmp dword ptr [rbx+1034], 0x00200100
     jne .flow_reject
     jmp .flow_ready
@@ -59,11 +61,9 @@
     cmp dword ptr [rbx+8], 0
     jne .probe_bad
     cmp byte ptr [rbx+1029], 1
-    jne .probe_bad
-    ret
+    # Each failure leaves ZF clear. Return with the comparison intact.
 .probe_bad:
-    add rsp, 8
-    jmp .flow_reject
+    ret
 
 # Driver has copied exactly EAX bytes to A input at relative byte 34.
 # The only valid zero-length offer is EOF. Ready=0, complete=6.
@@ -76,6 +76,7 @@
     cmovb ecx, [r12+Bytes]
     cmp eax, ecx
     jne .flow_broken
+    mov eax, eax             # explicitly zero the upper half for addressing
     mov [r12+Pending], eax
     lea rbx, [r12+First]
     mov [rbx+544], al
@@ -88,6 +89,9 @@
     rep stosb
     mov dword ptr [r12+Phase], 3
     call .charge
+    jc .flow_broken
+    cmp dword ptr [rbx], 0
+    jne .flow_reject
     cmp dword ptr [rbx+12], 256
     jne .flow_reject
     movzx eax, byte ptr [rbx+64]
@@ -102,6 +106,9 @@
     rep movsq
     mov dword ptr [r12+Phase], 4
     call .charge
+    jc .flow_broken
+    cmp dword ptr [rbx], 0
+    jne .flow_reject
     cmp dword ptr [rbx+12], 32
     jne .flow_reject
     mov rax, [rbx+16]
@@ -167,12 +174,8 @@
     jb .charge_bad
     add [r12+Left], rax
     sub [r12+Spent], rax
-    cmp dword ptr [rbx], 0
-    jne .charge_reject
+    clc
     ret
-.charge_reject:
-    add rsp, 8
-    jmp .flow_reject
 .charge_bad:
-    add rsp, 8
-    jmp .flow_broken
+    stc
+    ret

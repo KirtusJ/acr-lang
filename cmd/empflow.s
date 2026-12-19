@@ -36,22 +36,26 @@ start:
     lea rbx, [rip+context]
     mov rsi, [r13+24]
     call .unsigned
+    jc .usage
     lea rcx, [rax-1]
     cmp rcx, 109
     ja .usage
     mov [rbx+Chunk], rax
     mov rsi, [r13+32]
     call .unsigned
+    jc .usage
     mov [rbx+Left], rax
     mov rcx, [r13]
     lea rdx, [rbx+First+1024]
     mov r8d, 8208
     call .read
+    jc .io
     mov [rbx+First+496], eax
     mov rcx, [r13+8]
     lea rdx, [rbx+Second+1024]
     mov r8d, 8208
     call .read
+    jc .io
     mov [rbx+Second+496], eax
     mov r12, rbx
     mov rcx, [r13+16]
@@ -214,10 +218,11 @@ start:
 .parsed:
     test ecx, ecx
     jz .badArg
+    clc
     ret
 .badArg:
-    add rsp, 8
-    jmp .usage
+    stc
+    ret
 
 .closeError:
     mov rcx, r13

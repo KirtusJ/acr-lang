@@ -62,12 +62,12 @@
     jz .readError
     mov eax, [rip+size]
     add rsp, 72
+    clc
     ret
 .closeRead:
     mov rcx, r12
     call CloseHandle
 .readError:
-    # Drop the local frame and the internal return address. The error
-    # reporter reuses start's aligned caller area and never returns.
-    add rsp, 80
-    jmp .io
+    add rsp, 72
+    stc
+    ret

@@ -247,7 +247,9 @@ def files(work):
             need(late["phase"]==3 and late["status"]==37 and not late["output"],"late input")
         for width in [1,79,110]:
             for tail in [-1,0,1]:
-                seq=(b"1234\n"*((width*512+tail)//5))+b"0\n"
+                size=width*512+tail
+                seq=b"0\n"*(size//2-size%2)+b"11\n"*(size%2)
+                need(len(seq)==size,"refill boundary")
                 ok=case(A,B,seq,1,width,MAX,False)
                 case(A,B,seq,1,width,int(ok["steps"]),False)
                 rejected=case(A,B,seq,1,width,int(ok["steps"])-1,False)
