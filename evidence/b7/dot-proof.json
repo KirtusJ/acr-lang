@@ -1,0 +1,19 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "Carry.lean": "76afe5de6dda91535997df764df5705c8f160388205fbbac7b9da8593bbdc90e",
+    "Exact.lean": "f327dddcf9b27318daccd22078048948ec1468400d17f301cbb21a665f05e7a5"
+  },
+  "statements": [
+    "DigitAccumulator.run_spec",
+    "DigitAccumulator.add_mod",
+    "DigitAccumulator.sub_mod",
+    "ExactDot.exact_result"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "controls": 4
+}

@@ -11,6 +11,7 @@
   <a href="#run-a-program">Quick start</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
+  <a href="science/README.md">Science</a> ·
   <a href="rust/README.md">Rust</a> ·
   <a href="proof/README.md">Lean</a> ·
   <a href="bench/README.md">Benchmarks</a> ·
@@ -57,6 +58,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Library | Provides checked binary routines and a stateful stream consumer | [Library](library/README.md) · [Streams](library/stream/README.md) |
 | Program construction | Builds and checks fixed templates | [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
 | Files | Runs two stages over a file with one budget and a final publication check | [File adapter](cmd/empflow.md) · [Worked example](examples/flow/README.md) |
+| Emperor Science | Accumulates finite binary32 products exactly with a 592-bit integer | [Numerical contract](science/README.md) · [Cancellation input](science/cancellation.bin) |
 | Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
 | Lean | Checks byte-level contracts for bit selection and adder construction | [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [Replay](proof/README.md) |

@@ -12,6 +12,7 @@ These files are data for repeatable comparisons. Do not install recorded firmwar
 | [b5](b5/) | Rust caller and byte-level proof checks | [Binding and proof receipts](../tests/receipt5.py) |
 | [b6](b6/) | Library, state carry and checked construction | [Library receipts](../tests/receipt6.py) |
 | [b7](b7/) | Files, language tools and standalone evaluator | [Flow](../tests/flow.py) · [Tools](../tests/develop.py) · [Fragments](../tests/source.py) · [Rust](../tests/reference.py) |
+| [Numerical tests](b7/dot32-full.json) | Exact dot product and [single-bit changes](b7/dot-mutations.json) | [Kernel](../science/README.md) · [Proof dependencies](b7/dot-proof.json) |
 | [variants](variants/) | Alternative dispatch and validation paths | [Experiments](../bench/variants.py) |
 
 Names such as `b3` identify a fixed set of bytes, independent of the language profile. Retaining original identifiers avoids silently attributing a measurement to different code. Machine-readable captures can include historical names and encodings.

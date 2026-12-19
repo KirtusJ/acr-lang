@@ -1,0 +1,16 @@
+{
+  "image": "d1d420810e8e22cf69b6a475c62ba7f9ae757930689006f83bf862bca4dcb63b",
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "trace": "1d7f403e6730b6b8fcb4a24195581b5b22a88cb18d1f70ebfb07b45ab8053d36",
+  "expanded": true,
+  "rows": 61,
+  "total": 100482,
+  "counts": {
+    "0": 97915,
+    "12": 2,
+    "32": 6,
+    "37": 2559
+  },
+  "min": 236,
+  "max": 17477
+}
