@@ -21,3 +21,7 @@ The third program checks a necessary restriction of [Core §6.1](https://github.
 The program fills all positions below the highest pass bit by three shifts and ORs. Intersecting with r must give exactly p. The independent oracle compares explicit sequences. With m optional gates there are 4+m valid prefixes and binomial(3,m) ways of choosing those gates. This gives 44 valid pairs out of 65,536. In particular the pair 35 11 (hex) wrongly skips gate 3 and must return zero.
 
 A repeated gate 1 and two passes occurring in reverse order can disappear in conversion to a mask. No evidence is attached to a bit. This projection cannot establish order in a real transcript, permission, review completion or the truth of a finding. No optional module is interpreted.
+
+## Emperor Arcade
+
+[Grid engine and Snake](arcade/README.md) combine three profile 1 images with a Linux x86-64 host and an offline browser interpreter. See the [focused review](arcade/Review.md) for test coverage and limitations.
