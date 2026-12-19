@@ -1,5 +1,7 @@
 # Benchmarks
 
+[Validation and dispatch after B5](../review/variants.md) covers private storage, memory validation and a direct dispatch tree. It includes the slower constant case and placement controls.
+
 ## Two validators on the same implementation
 
 B3 changes admission and structural accounting without changing program semantics. Read the [plan](plan.md), [results](../review/B3.md) and [paired measurements](../evidence/b3/ratios.json). Run `python -O bench/analyze.py` for the archived data. A host timing run requires the linked images and the Windows driver.

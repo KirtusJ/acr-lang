@@ -28,15 +28,16 @@ def new_cpu(blob, code=CODE, box=BOX, top=TOP):
     return cpu
 
 
-def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP)):
+def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP), *, candidate=None, more=()):
     CODE, BOX, TOP = layout
     END = CODE + 0x7000
     import control
     path = "out/compact.bin" if compact else ("out/extended.bin" if extra else "out/engine.bin")
-    blob = (ROOT / path).read_bytes()
+    blob = (ROOT / path).read_bytes() if candidate is None else candidate
     cpu = new_cpu(blob,CODE,BOX,TOP)
     touched = []
     violations = []
+    written = bytearray(6144)
 
     def watch(cpu, access, address, size, _value, _state):
         def inside(lo, hi):
@@ -45,7 +46,18 @@ def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP)):
             return inside(BOX + lo, BOX + hi)
         if inside(TOP - 128, TOP + (8 if access == uc.UC_MEM_READ else 0)):
             return
-        if local(0, 288) or local(10240, 16384):
+        if local(10240, 16384):
+            start = address - (BOX+10240)
+            if access == uc.UC_MEM_WRITE:
+                written[start:start+size] = b'\1'*size
+                return
+            if all(written[start:start+size]):
+                return
+            # Fail even when the value from a previous call happens to match.
+            violations.append(('uninitialized private read',start,size))
+            cpu.emu_stop()
+            return
+        if local(0, 288):
             return
         if access == uc.UC_MEM_READ:
             if inside(CODE, CODE+len(blob)) or local(496, 508):
@@ -63,12 +75,13 @@ def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP)):
     from itertools import chain
     from apps import guest_cases
     samples = chain(control.trials(), guest_cases()) if extra else cases()
-    for name, buf, data, budget, want in samples:
+    for name, buf, data, budget, want in chain(samples,more):
         if name == "actual full W":
             # The full run is checked natively and inside PCP-OS.
             continue
         if name == "budget sweep" and budget not in (0, 1, 512, 1023):
             continue
+        written[:] = bytes(6144)
         touched.clear()
         cpu.mem_write(BOX, b"\xd3" * 16384)
         cpu.mem_write(BOX+496, struct.pack("<III", len(buf), len(data), budget))
@@ -89,11 +102,12 @@ def exercise(extra=False, compact=False, layout=(CODE,BOX,TOP)):
             raise ValueError(name, "nonvolatile register")
         got = bytes(cpu.mem_read(BOX, 288))
         if got != want or bytes(cpu.mem_read(BOX+10240, 6144)) != bytes(6144):
-            raise ValueError(name, trials, got[:24].hex(), want[:24].hex())
+            raise ValueError(name, trials, got[:28].hex(), want[:28].hex())
         if (want[0] in range(1,16) or (not extra and want[0] == 36)) and touched:
             raise ValueError(name, "unexpected input access", touched)
         trials += 1
     print("bounded instruction emulations", trials)
+    return trials
 
 
 if __name__ == "__main__":
