@@ -12,6 +12,7 @@
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
   <a href="science/README.md">Science</a> ·
+  <a href="lm/README.md">RoBird</a> ·
   <a href="rust/README.md">Rust</a> ·
   <a href="proof/README.md">Lean</a> ·
   <a href="bench/README.md">Benchmarks</a> ·

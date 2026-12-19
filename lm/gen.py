@@ -32,6 +32,8 @@ Z, ONE = 0, 1
 
 
 def layout(slog, mtlog, hist):
+    if not 1 <= slog <= 27 or not 1 <= mtlog <= 29 or not 0 <= hist <= (128 << 20) + 1:
+        raise ValueError("table or history size outside RoBird bounds")
     at = 0
     lay = {}
 
@@ -1314,6 +1316,8 @@ def main():
         (out / name).write_bytes(data)
         print(name, (len(data) - 16) // 8, "cells")
     (out / "manifest.txt").write_text(manifest_text(man, lay))
+    # Separate from the original manifest so existing cold hosts can still read it.
+    (out / "profile.txt").write_text(f"RBP1 {slog} {mtlog} {lay['sm']} {lay['apm']}\n")
     print("words before history", lay["words"])
 
 

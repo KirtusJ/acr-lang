@@ -1,6 +1,6 @@
 # Landscape and pretraining
 
-Where this model sits among published systems, and what pretraining does for it. Investigated 2026-12-19.
+Where RoBird sits among published systems, and what pretraining does for it. Investigated 2026-12-19.
 Figures in the first two sections are from the cited pages and papers as returned by web search, not
 measured here. Some are self-reported by their authors.
 
@@ -18,7 +18,7 @@ measured here. Some are self-reported by their authors.
 | LLMZip, FineZip | pretrained 7B to 8B LLM + arithmetic coding | 0.71 bits/char on 1 MB of text8 (LLMZip) | | 9.5 days per 10 MB (LLMZip), 4 hours (FineZip) |
 | zpaq -m57, one block (measured on the `codex/robird` branch) | context mixing | 19,084,598 bytes | | |
 | zpaq -m5, default blocks (measured here) | context mixing | 19,625,015 bytes | | 243 s |
-| **this model, 1.28 billion words (measured here, twin)** | context mixing in Emperor | **19,359,208 bytes** | | twin 3 µs/byte, engine about 130 µs/byte |
+| **RoBird, 1.28 billion words (measured here, twin)** | context mixing in Emperor | **19,359,208 bytes** | | twin 3 µs/byte, engine about 130 µs/byte |
 
 Reading of the table:
 
@@ -27,7 +27,7 @@ Reading of the table:
    predictors (ts_zip, Nacrith, LLMZip) go lower on English text, but their weights are outside knowledge:
    the Large Text Compression Benchmark and the Hutter Prize count the decompressor, and a follow-up to
    "Language Modeling Is Compression" found that large models only win when their parameters are not counted.
-2. **This model is in the light context-mixing class**, next to lpaq and zpaq, not the cmix class. The gap to
+2. **RoBird is in the light context-mixing class**, next to lpaq and zpaq, not the cmix class. The gap to
    cmix is about 24%. cmix closes it with hundreds of specialised models, a dictionary transform for text, and
    an LSTM mixed in (my summary of its design, not from the sources below), at 0.5 to 5 KB/s against the
    twin's roughly 300 KB/s.
@@ -51,29 +51,32 @@ What these systems have that this model lacks, in the order I expect them to pay
 ## Pretraining
 
 For this model, pretraining means running it over a corpus and keeping the memory. The images do not change:
-a host would load the saved words before the first call. Measured with `twin p`, which learns the first
-`n` bytes of enwik8 and then codes each test text four ways:
+a host would load the saved words before the first call. RoBird already does this for a 46 KB slice of the
+memory (the prior). This experiment asks what the rest of the memory is worth. Measured with `twin p`, which learns the first
+`n` bytes of enwik8 and then codes each test text five ways:
 
 - **cold**: empty memory.
 - **warm**: pretrained memory, keeps learning.
 - **frozen**: pretrained memory, no parameter updates. The recent history and its match table still fill.
 - **small**: only the logit tables, mixing weights and refinement tables are kept; slot tables are cleared.
+- **prior slice**: only the 23,050 words of a RoBird prior ([FORMAT.md](FORMAT.md)) are kept: logit tables and
+  mixing weights, without the refinement tables. This is what `t` writes and `prior=` installs.
 
 Bits per byte, `slots=24 mt=24`. Wiki texts start at byte 95,000,000 of enwik8, after every pretraining
 corpus. The book is Pride and Prejudice (Project Gutenberg 1342) from byte 100,000. The licence is the GPL 3
 text. Code is 200 KB of Python standard library source.
 
-| test text | cold | warm, 1 MB | warm, 10 MB | warm, 90 MB | frozen, 90 MB | small, 90 MB |
-|---|---|---|---|---|---|---|
-| wiki 2 KB | 4.168 | 1.924 | 1.656 | 1.548 | 1.684 | 3.972 |
-| wiki 20 KB | 2.570 | 1.821 | 1.674 | 1.625 | 1.894 | 2.446 |
-| wiki 200 KB | 2.037 | 1.704 | 1.565 | 1.500 | 1.796 | 1.968 |
-| wiki 2 MB | 1.691 | 1.602 | 1.508 | 1.450 | 1.847 | 1.661 |
-| book 2 KB | 3.920 | 2.560 | 2.388 | 2.392 | 2.888 | 3.768 |
-| book 20 KB | 2.630 | 2.104 | 2.018 | 2.021 | 2.692 | 2.558 |
-| book 200 KB | 1.946 | 1.825 | 1.767 | 1.764 | 2.563 | 1.921 |
-| licence 35 KB | 2.064 | 1.718 | 1.650 | 1.605 | 2.137 | 2.011 |
-| code 200 KB | 1.257 | 1.209 | 1.208 | 1.214 | 2.788 | 1.248 |
+| test text | cold | warm, 1 MB | warm, 10 MB | warm, 90 MB | frozen, 90 MB | small, 90 MB | prior slice, 10 MB | prior slice, 90 MB |
+|---|---|---|---|---|---|---|---|---|
+| wiki 2 KB | 4.168 | 1.924 | 1.656 | 1.548 | 1.684 | 3.972 | 4.000 | 4.044 |
+| wiki 20 KB | 2.570 | 1.821 | 1.674 | 1.625 | 1.894 | 2.446 | 2.513 | 2.526 |
+| wiki 200 KB | 2.037 | 1.704 | 1.565 | 1.500 | 1.796 | 1.968 | 2.019 | 2.021 |
+| wiki 2 MB | 1.691 | 1.602 | 1.508 | 1.450 | 1.847 | 1.661 | 1.687 | 1.687 |
+| book 2 KB | 3.920 | 2.560 | 2.388 | 2.392 | 2.888 | 3.768 | 3.780 | 3.856 |
+| book 20 KB | 2.630 | 2.104 | 2.018 | 2.021 | 2.692 | 2.558 | 2.598 | 2.614 |
+| book 200 KB | 1.946 | 1.825 | 1.767 | 1.764 | 2.563 | 1.921 | 1.941 | 1.944 |
+| licence 35 KB | 2.064 | 1.718 | 1.650 | 1.605 | 2.137 | 2.011 | 2.040 | 2.051 |
+| code 200 KB | 1.257 | 1.209 | 1.208 | 1.214 | 2.788 | 1.248 | 1.246 | 1.256 |
 
 Findings:
 
@@ -90,6 +93,11 @@ Findings:
    words, mostly the second refinement table) recovers roughly a tenth to a fifth of the gain. The mixing weights re-learn in a
    few kilobytes; the context statistics do not.
 5. **Pretraining never hurt** in these tests, even for code, because the model keeps adapting.
+6. **The prior slice gives a few percent, and a larger donor does not improve it.** On the 2 KB wiki text it
+   reaches 3.924 from a 1 MB donor (a single spot run), 4.000 from 10 MB and 4.044 from 90 MB, against 4.168
+   cold. This agrees with the small gains in [TRANSFER.md](TRANSFER.md), which used a 64 KB donor. A possible
+   cause, not tested: the estimator counts saturate on a long donor, so the transferred logits adapt slowly to
+   the new text. Capping the counts when a prior is written would test that.
 
 What this suggests for the model:
 
@@ -98,9 +106,11 @@ What this suggests for the model:
   that curve is not measured yet.
 - Because unused slots are replaced by need, a pretrained table does not block learning a new domain. That is
   the property a frozen neural model lacks and that hybrid systems such as Nacrith add back with online parts.
-- Not measured: pretraining through the engine (the twin and engine are word-for-word equal, so the numbers
-  carry over, but the host has no load or save option yet), pretraining corpora other than Wikipedia, and
-  table sizes other than `slots=24`.
+- The 46 KB prior is cheap to ship and worth a few percent on short texts. The full memory is worth far more
+  and costs gigabytes. The untested middle is a prior that also carries a small slot table, for example
+  2^12 to 2^16 slots chosen by how often they were used.
+- Not measured: full-memory pretraining through the engine (the hosts load and save only the prior slice),
+  pretraining corpora other than Wikipedia, and table sizes other than `slots=24`.
 
 ## Sources
 
