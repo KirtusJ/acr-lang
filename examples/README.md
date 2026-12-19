@@ -1,6 +1,6 @@
 # Emperor programs
 
-[Stream processing](flow/README.md) · [Game of Life](life/README.md) · [Missing sequence numbers](sequence/README.md) · [Binary development tools](develop/README.md) · [C and Rust source experiment](source/README.md)
+[Stream processing](flow/README.md) · [Game of Life](life/README.md) · [Emperor in Emperor](meta/README.md) · [Missing sequence numbers](sequence/README.md) · [Binary development tools](develop/README.md) · [C and Rust source experiment](source/README.md)
 
 The `.emp` files are complete images. The [construction example](construct/README.md) shows how one program can produce another and a separate program can check the result. The [direct programs](direct/README.md) were supplied as bytes. [Tests](../tests/examples.py) regenerate the three small examples below numerically and check their content. Diagnostic offsets point into the file.
 
