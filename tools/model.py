@@ -48,6 +48,8 @@ class Body:
 
 
 def decode(image):
+    if type(image) is not bytes:
+        raise ValueError("bytes only")
     if not 16 <= len(image) <= 8208:
         return Result(1, 0)
     magic, version, profile, flags, count, length, out, pad = HDR.unpack_from(image)
@@ -81,6 +83,8 @@ def decode(image):
 def run(image, data=b"", budget=1048576):
     if type(budget) is not int or not 0 <= budget <= NONE:
         raise ValueError("not a u32 request")
+    if type(image) is not bytes or type(data) is not bytes:
+        raise ValueError("bytes only")
     body = decode(image)
     if isinstance(body, Result):
         return body

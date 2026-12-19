@@ -81,6 +81,8 @@ def parse(cells):
 
 
 def decode(buf):
+    if type(buf) is not bytes:
+        raise ValueError("bytes only")
     if len(buf) < 6 or buf[5] != 1:
         return model.decode(buf)
     if not 16 <= len(buf) <= 8208:
@@ -130,6 +132,8 @@ def walk(body, cells, r, b):
 def run(buf, data=b"", budget=CAP):
     if type(budget) is not int or not 0 <= budget <= NONE:
         raise ValueError("not a u32 request")
+    if type(buf) is not bytes or type(data) is not bytes:
+        raise ValueError("bytes only")
     if len(buf) < 6 or buf[5] != 1:
         return model.run(buf, data, budget)
     t = decode(buf)
