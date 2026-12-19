@@ -1,0 +1,51 @@
+{
+ "decode_routines": {
+  "wrapping": {
+   "cases": 1558,
+   "panics": 1084,
+   "returns": 474
+  },
+  "checked": {
+   "cases": 1558,
+   "panics": 1504,
+   "returns": 54
+  }
+ },
+ "evaluators": {
+  "builds": {
+   "historical O3": "b8fff51d7cbfd6e192fce086f8ef176884fe041b8dbea725609d5c5c1a461c7d",
+   "proposed O3": "324e3b116284dfe0247908a1f1914e6620169a2903d3425451610910a25a0b22",
+   "proposed Os": "72979a751a5dbbf52eb79cc732d31504a56dd6302a7601fa23b4c1fbc171af40",
+   "proposed O1 overflow checks": "c787dceda14c72bd3565133aa2b63f7d95c9f7c3357c9a482e9c207378e455bc"
+  },
+  "library_vectors": 896,
+  "edge_requests": 1282,
+  "statuses": {
+   "0": 915,
+   "1": 48,
+   "2": 7,
+   "3": 1,
+   "4": 1,
+   "5": 6,
+   "6": 68,
+   "7": 2,
+   "8": 1,
+   "9": 51,
+   "10": 13,
+   "11": 650,
+   "12": 28,
+   "13": 14,
+   "14": 8,
+   "15": 4,
+   "32": 126,
+   "35": 1,
+   "36": 57,
+   "37": 164,
+   "38": 13
+  },
+  "control": {
+   "requests": 1282,
+   "disagreements": 1080
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "z3": "5.5.0",
+ "results": {
+  "usize 16, wrapping, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 16, wrapping, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 16, checked, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 16, checked, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 32, wrapping, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 32, wrapping, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 32, checked, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 32, checked, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 64, wrapping, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 64, wrapping, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 64, checked, proposed": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  },
+  "usize 64, checked, range": {
+   "P1 same panic condition": true,
+   "P2 same fields": true,
+   "P3 reads inside slice": true,
+   "P4 no panic under contract": true
+  }
+ },
+ "controls": {
+  "usize 16": {
+   "seven-byte bound is caught": true,
+   "big-endian immediate is caught": true
+  },
+  "usize 32": {
+   "seven-byte bound is caught": true,
+   "big-endian immediate is caught": true
+  },
+  "usize 64": {
+   "seven-byte bound is caught": true,
+   "big-endian immediate is caught": true
+  }
+ },
+ "all_proved": true
+}
