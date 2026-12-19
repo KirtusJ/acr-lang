@@ -2,6 +2,8 @@
 
 For the mathematical contracts of Emperor Science see [digit arithmetic and exact sums](../science/README.md#verification) and [rounding, overflow and ties](../science/round32.md#verification-and-limits). Each operation has a separate Lean replay.
 
+For [saturating multiplication](Saturate.lean), run `python -O tests/saturate.py`. Its 14-instruction model has a separate [arithmetic argument and byte check](../library/README.md#register-arithmetic).
+
 All proofs use Lean 4.19.0. No proof assistant runs in the Emperor engine. A theorem about a mathematical object, a comparison with the file on disk and a recorded execution check different properties.
 
 ## Dispatch in two x86-64 engines

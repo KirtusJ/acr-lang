@@ -1,4 +1,4 @@
-"""Checks for the Emperor standard library pilot.
+"""Checks for the Emperor standard library.
 
 Reads the shipped .emp bytes and manifest.json as data. Never imports the
 generator. tools/blocks.py and tools/model.py are the machine oracles. The
@@ -9,10 +9,13 @@ offset, value, output and W, plus the step count where a formula is claimed.
     python library/check.py              default run (about one minute)
     python library/check.py --full       adds every two-byte varint prefix
     python library/check.py --mutate     also mutate every leaf byte (slow)
+    python library/check.py --require-z3  fail on any missing symbolic result
     python library/check.py --vectors    rewrite vectors.json from the oracle
 
-Exit status 0 only if every check holds. A pass says the bytes agree with
-these oracles under the Python model. It says nothing about a native engine.
+The default exit status covers required checks under the Python model.
+Symbolic proofs are reported separately. A counterexample always fails.
+Missing or inconclusive solver results fail in strict mode. The native
+engine needs a separate test.
 """
 import hashlib
 import itertools
@@ -716,7 +719,8 @@ def z3_proofs():
     try:
         import z3
     except ImportError:
-        print("z3 not available: proofs skipped")
+        print("z3 unavailable. Three symbolic checks skipped.")
+        note("z3 skipped",3)
         return
     bv = lambda v: z3.BitVecVal(v, 64)  # noqa: E731
     wide = lambda v: z3.ZeroExt(64, v)  # noqa: E731
@@ -771,8 +775,10 @@ def z3_proofs():
                                [verdict]))
         if verdict == "sat":
             fail("z3 counterexample for %s: %s" % (name, s.model()))
+        if verdict == "unknown":
+            print("z3",name,"inconclusive",s.reason_unknown())
         note("z3 " + {"unsat": "proofs", "sat": "refutations",
-                      "unknown": "timeouts"}[verdict])
+                      "unknown": "inconclusive"}[verdict])
 
 
 # ------------------------------------------------------------------ mutation
@@ -967,6 +973,10 @@ def main():
     static_checks()
     review_checks()
     z3_proofs()
+    proofs = COUNT.get("z3 proofs", 0)
+    if proofs != 3 and "--require-z3" in args:
+        fail("strict mode requires all three z3 proofs")
+        return 1
     leaf_tests("--full" in args)
     image_tests()
     made = vectors()
@@ -983,7 +993,12 @@ def main():
         mutation()
     for key in sorted(COUNT):
         print("%8d  %s" % (COUNT[key], key))
-    print("FAILED: %d" % len(FAIL) if FAIL else "all checks hold")
+    if FAIL:
+        print("%d failed checks" % len(FAIL))
+    elif proofs != 3:
+        print("Required tests passed. Symbolic coverage incomplete (%d of 3 proved)." % proofs)
+    else:
+        print("Required tests passed. All three symbolic checks proved.")
     return 1 if FAIL else 0
 
 

@@ -1,0 +1,20 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "source": "908e59745e4c516a5c928d0ea9d02fa458762066f50f146ce6f8f516faeaad60",
+  "image": "10f108211d9859a39ec4b5bd21bd0b29770fb168838625063ef2a9fb5cc4538b",
+  "fragment": "80078914ad747086445259881401e387996f81b9b310d604b94dde28e1fc27d9",
+  "at": 416,
+  "size": 112,
+  "checked": [
+    "'Emperor.Saturate.formula' depends on axioms: [propext]",
+    "'Emperor.Saturate.saturating_product' depends on axioms: [propext, Quot.sound]",
+    "14 cells match at 416"
+  ],
+  "adverse": {
+    "offset": 466,
+    "old": 6,
+    "new": 5,
+    "bytes": "rejected",
+    "proof": "rejected"
+  }
+}

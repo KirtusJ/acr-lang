@@ -2,11 +2,7 @@
 
 Two binary programs accept fragments of a variable-length integer stream. The [library](../README.md) supplies the leaf bytes. The [state tests](../../tests/tally.py) carry the previous state through each call.
 
-## Question
-
-Can a program use the library safely on an input stream that is longer than one 256-byte window and arrives in arbitrary fragments, with a caller that does no parsing and no offset arithmetic?
-
-**Answer for this case: yes.** One consumer, two encodings of it, 504 fragmented runs and 4 transport chains agree with a whole-stream answer written without any notion of calls. What it does not give is listed under Limits.
+The caller supplies arbitrary fragments up to 160 bytes. Each call returns the state for the next one. In 504 fragmented runs and four transport chains the final state agreed with a separate calculation over the complete stream.
 
 ## The consumer
 
@@ -56,7 +52,7 @@ The caller presents every stream byte **exactly once**. It never re-sends a tail
 
 Compare the library's `frame_dec`, where the caller keeps the buffer and must drop `consumed` bytes itself. That is still needed for whole frames. It is not needed here.
 
-## What was shown
+## Verification
 
 | Claim that could fail | Test | Result |
 |---|---|---|
@@ -64,11 +60,11 @@ Compare the library's `frame_dec`, where the caller keeps the buffer and must dr
 | Errors land on the same record whatever the cutting. | Non-minimal, too long, above 64 bits and cut-off records placed at byte 0, 157, 160, 163 and 400. | Same status, count, total and CRC in every cutting. |
 | Each single call is right. | 566 requests against a per-call oracle: status, value, all 80 output bytes, W, and the **exact step count** from a formula. Both images. | Agree. |
 | A failed call cannot double count. | Budgets 0, 1, 600 and one short: nothing published. Same request again: identical result. | Holds. A retry is safe because the state only advances when the caller adopts the output. |
-| Frames compose with the stream. | Wire bytes in random chunks → frozen `library/lib/frame_dec.emp` → payloads → `tally`. Records straddle frames, frames straddle chunks. | 4 chains, 328 calls, equal to the whole-stream answer. |
+| Frames compose with the stream. | Wire bytes in random chunks → `library/lib/frame_dec.emp` → payloads → `tally`. Records straddle frames, frames straddle chunks. | 4 chains, 328 calls, equal to the whole-stream answer. |
 | The leaf images match the library. | Each of the 16 pastes hashed against `library/manifest.json`. `build.py` reads them from the library images and does not regenerate them. | Identical. |
 | The tests can notice a wrong program. | ±1 on every glue byte of `tally.emp` (1,984 mutants). | See below. |
 
-**Mutation.** Of 1,984 changes, 1,133 failed validation, 820 gave a wrong answer or step count and 31 survived the first run. Five variants checked only the low byte of a field. Adding 256, 2³² and 2⁶³ for every checked field caught all five. The 26 remaining variants agree on the cases tried. The list is in `check.py`. The fast program shares the functional cases but was excluded from mutation.
+**Mutation test.** Of 1,984 changes to `tally.emp`, 1,133 failed validation and 825 changed an answer or step count. Five of those differences required inputs that test the high bytes of a field. The 26 other variants agreed on the tested cases. The list is in `check.py`. The same functional tests cover `tally_fast.emp`, but the mutation test covers only `tally.emp`.
 
 ## Limits
 
@@ -81,41 +77,26 @@ Compare the library's `frame_dec`, where the caller keeps the buffer and must dr
 
 ## Cost of a missing early exit
 
-Charged cells, whole stream fed in 160-byte fragments. "Plain" and "fast" are measured on the two images. "BREAK est." is **arithmetic, not a measurement and not an implementation**: the plain image's count minus the iterations that do nothing after the answer is known, plus one cell for each exit taken, assuming a one-cell structured BREAK and an unchanged W. It credits no other simplification, so a leaf redesigned around BREAK could do somewhat better. The step formula it is derived from matches the model exactly on every request.
+The table counts charged cells over complete streams fed in 160-byte fragments. The plain and fast columns use the two executable images. The final estimate subtracts iterations after the answer is known and adds one cell per early exit, leaving W unchanged. No BREAK instruction exists in either profile.
 
-| Stream | Bytes | Records | Plain | Fast path (today) | BREAK est. | Of which CRC |
+| Stream | Bytes | Records | Plain | Fast path | BREAK est. | Of which CRC |
 |---|---:|---:|---:|---:|---:|---:|
 | `spec/1.md` code points (99 % one-byte records) | 5,524 | 5,497 | 847,904 | 519,987 (−39 %) | 704,814 (−17 %) | 254,104 |
 | Random 32-bit values (mostly five bytes) | 4,001 | 812 | 376,672 | 384,198 (+2 %) | 358,177 (−5 %) | 184,046 |
 | Random 64-bit values (nine or ten bytes) | 4,002 | 422 | 348,995 | 353,011 (+1 %) | 340,887 (−2 %) | 184,092 |
 
-Per one-byte record: 148 charged cells plain, 88 fast. `varint_get` alone charges 70 for a one-byte record: 27 of those are its nine idle iterations, which is what BREAK would remove.
+The plain image charges 148 cells per one-byte record and the fast path charges 88. In the plain path `varint_get` uses 70 cells including 27 for nine idle iterations. The fast path costs 13 additional static cells. A caller with many long records may prefer the plain program.
 
-Reading of these numbers:
-
-1. **An early exit helps only where iterations are idle.** That is small records here: 17 %. For long records it is 2–5 %.
-2. **The profile already has two early exits, and both were used.** REPEAT takes its count from a register, so the record loop runs `fill` times instead of a fixed 169 (a record is at least one byte). And an IF around the general leaf is an exit for the common first case: 13 more cells, 39 % fewer charged cells on small records, 1–2 % more on long ones. On this workload that beats the BREAK estimate.
-3. **Neither changes W.** A caller that funds W gains nothing from either.
-4. The bit-by-bit CRC charges 46 cells per byte. A table in scratch would also cost initialization and memory. Comparing it with BREAK requires an implementation.
-5. Constant loads: 78 of the 240 cells of `tally.emp` are op 01 or 03. On the one-byte path I count by hand about 19 of the 97 parse cells per record. Immediates would touch more of this workload than BREAK does. That is a count, not a recommendation.
-6. Calls: the image pastes `load` three times and `emit` twice. A call mechanism could save at most 21 of 240 cells here.
-
-So on this evidence I do not ask for BREAK. A result that would change this: a library loop with a large limit and a cheap body whose exit point cannot be computed beforehand or peeled off with an IF, where idle iterations dominate the charge. The scheduler recoding may be such a case. This one is not.
-
-## Record of failures
-
-1. The mutation test gap above (five survivors, tests extended, program unchanged).
-2. A program and its oracle can share an error. Mutation tests probe the ability to detect faulty alternatives.
-3. Not attempted: mutation of `tally_fast.emp`, a table-driven CRC, elapsed-time measurements on the engine.
+Constant loads occupy 78 of the 240 cells of `tally.emp`. CRC computation costs 46 charged cells per byte in both programs. These counts give no bound on elapsed time. The early-exit estimate applies only to these loops.
 
 ## Reproduce
 
-From the workspace root. The library tree must be present and unchanged.
+From the repository root, retain the library paths used by the checks.
 
 ```text
-python library/stream/build.py --check     3 generated files identical
-python library/stream/check.py             about two minutes, prints the cost table
-python library/stream/check.py --mutate    about four more minutes
+python library/stream/build.py --check
+python library/stream/check.py
+python library/stream/check.py --mutate
 ```
 
 Results are the same with `-O`. `vectors.json` holds 64 requests per image in the library's format (field names of the native runner, no input above 256 bytes, the last seven are budget and length edges).

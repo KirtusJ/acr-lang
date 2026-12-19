@@ -2,7 +2,7 @@
 
 The library supplies reusable instruction sequences and complete programs. See the [stream consumer](stream/README.md) for state across calls and [test instructions](../tests/README.md) for Windows x64 and PCP-OS.
 
-## What is here
+## Contents
 
 | Path | Content |
 |---|---|
@@ -15,7 +15,7 @@ The library supplies reusable instruction sequences and complete programs. See t
 
 Program logic is in `.emp` bytes only. `build.py` is not a language: it holds each leaf as a literal list of `(op, x, y, z, k)` numbers and joins lists. It allocates no registers, resolves no names and rewrites no cell.
 
-## Composition that works today
+## Composition
 
 **1. Splicing.** No Emperor instruction names a target, so a block-balanced run of cells without RETURN needs no address fix-up when it moves. A *leaf* is such a run with a fixed register contract. Using a leaf is copying its bytes. `manifest.json` records 37 pastes, and `check.py` confirms each is byte-identical to the leaf.
 
@@ -95,7 +95,7 @@ Statuses 2 to 4 give no resynchronisation point. EF1 has none. The caller must r
 
 Pasting overhead, measured: in `frame_dec` 16 of 158 cells only move arguments into r0–r2 or results out. In `frame_enc` 12 of 75. Each such cell is charged once per call, against 56 charged cells per payload byte.
 
-## What cannot be done yet
+## Limits on composition
 
 | Limit | Consequence |
 |---|---|
@@ -110,60 +110,41 @@ Pasting overhead, measured: in `frame_dec` 16 of 158 cells only move arguments i
 
 Programs that span more than 256 bytes of input must carry state across calls. A bounded loop can suppress work after finding an answer, but still incurs control and test costs.
 
-## Claims, tests, and what would change the choice
+## Verification
 
-| Claim that could fail | Test | Result | A different result would mean |
-|---|---|---|---|
-| A leaf behaves identically wherever pasted. | Static check of reads and writes on all paths. Harness presets every other register and Boolean to junk and publishes r8–r15, b4–b7 afterwards. | Holds for 8 leaves, 10,983 harness requests. | Fixed registers are unsafe without a checker in the build. |
-| Leaf cost adds. | W recomputed by `blocks.py` for all 12 images and for each leaf alone. | Equal to the manifest. | Costs must be quoted per image, not per leaf. |
-| Results match meaning, not just the generator. | Oracles use zlib, unbounded integers and a plain LEB128 loop. They predict status, offset, value, output and W, and steps where a formula is given. CRC check value 0xCBF43926 for "123456789" is written as a literal. | 8,073 image requests agree. | See the record of failures below for the one formula that was wrong. |
-| Register-only leaves are right for every input. | z3 over all inputs and all initial states. | `span_ok` and `sat_add` proved. **`sat_mul`: no verdict** in 30 s (nor 120 s). | `sat_mul` rests on 1,441 harness and 600 profile 0 requests and the argument a·b ≤ M ⇔ a ≤ ⌊M/b⌋ for b > 0. |
-| The numeric leaves are valid profile 0 cells. | Same bytes wrapped in profile 0 images, run by `model.py`. | 1,500 requests agree. | – |
-| Do single-bit changes preserve the intended packet boundary? | All 456 individual bit changes of two selected frames. | 445 gave status 4, nine status 0 and two status 3. | A distinct third example below lost the boundary after one bit changed. |
-| The tests can notice a wrong program. | One-byte mutations of every leaf byte and every glue byte of the library images. | See below. | – |
-| Scratch-only leaves are cheap enough. | Steps per payload byte: 56 in `frame_dec`, of which 10 are the two moves. | 18 % | If moves dominated a real workload, add region variants as separate leaves. |
+Eight leaf routines occur at 37 sites. The static check verifies register bindings on every path. The harness initializes unrelated registers and flags to nonzero patterns and returns r8–r15 and b4–b7 for comparison. The manifest lists the structural charge for each fragment and all 12 complete images. The [executable specification](../tools/blocks.py) computes those bounds independently.
 
-**Mutation result.** Each byte of each leaf cell, and of each glue cell in the four library images, was changed by +1 and by −1 (4,128 mutants), then run against the full case lists.
+The expanded run exercised 71,477 leaf harness requests, 8,073 application requests and 1,500 profile 0 requests. The oracles use integer arithmetic, a separate LEB128 loop and zlib. They predict status, offset, scalar, output and structural bound. Where a step formula is specified, they also predict the charge. The CRC-32 check against `123456789` uses `0xCBF43926`. Of 456 single-bit changes to two example frames, 445 returned application status 4, nine returned 0 and two returned 3. A changed length can make a different prefix valid. An accepted frame alone cannot authenticate an intended boundary.
 
-| Target | Mutants | Rejected by the validator | Refused by the L0 check | Wrong answer | Survived |
+### Register arithmetic
+
+The symbolic checker models the register instructions of `span_ok`, `sat_add` and `sat_mul`. Z3 proved the first two under that model. For multiplication the 30-second run returned no verdict. The default test reports missing or inconclusive results separately. `--require-z3` requires all three proofs. Any counterexample fails either mode.
+
+The [Lean proof](../proof/Saturate.lean) treats multiplication separately. Let M be the largest unsigned 64-bit value. For a positive multiplier b, the product fits exactly when $a\le\lfloor M/b\rfloor$. The fragment substitutes a divisor of 1 for b = 0 and uses the original b in the product. On overflow it multiplies by zero safely before selecting M. Its returned value agrees with [unsigned saturating multiplication](https://doc.rust-lang.org/std/primitive.u64.html#method.saturating_mul). It additionally reports overflow in r1 and b0.
+
+The theorem covers all unsigned 64-bit inputs and arbitrary initial contents of the remaining registers under a partial instruction semantics. It establishes that the fragment completes with those three results. The [test](../tests/saturate.py) compares 112 serialized bytes starting at offset 416 of the [test image](leaf/sat_mul.emp). Changing the zero-divisor replacement from 1 to 0 fails this comparison. Changing the corresponding modeled instruction as well fails the proof. The [record](../evidence/b8/saturate.json) lists the exact files and dependencies. The theorem assumes validated instructions and adequate credit. It does not cover the surrounding harness, native engine or execution time.
+
+### Sensitivity to byte changes
+
+Adding and subtracting one from each byte of the leaf and surrounding application instructions produced 4,128 variants. The results use the full case lists.
+
+| Target | Variants | Rejected by the validator | Refused by the L0 check | Wrong answer | Survived |
 |---|---:|---:|---:|---:|---:|
 | 8 leaves | 2,208 | 1,269 | 232 | 668 | 39 |
 | Glue of 4 images | 1,920 | 1,107 | – | 745 | 68 |
 
 Plausible explanations for agreement among the 107 survivors include redundant operations such as OR and XOR on disjoint bits and loads of an already zero register. The experiment establishes agreement on these cases only. The `REVIEWED` list in `check.py` pins the survivors for ±1 changes to individual bytes. The driver reports a change in either direction.
 
-## Record of failed and rejected designs
-
-1. **Leaves generic over regions.** Rejected. Each region is a different opcode, so each variant is a different byte string, and the encoder could not checksum bytes it had staged. Replaced by scratch-only leaves.
-2. The format includes the length prefix in the checksum. It can still recognize an unintended shorter prefix when the length changes.
-3. **Decoder result header in the output** (two words then payload). Did not fit: 16 + 248 > 256. Packed into the value.
-4. **`varint_get` with an integer state and one IF per condition.** Depth 6. Rewritten with a persistent Boolean and `end := 0` to stop: depth 4.
-5. **Wrong cost claim.** I stated `varint_put` charges 23 + 15·len. The first run measured 23 + 14·len. The program was right and my count was wrong. Claim corrected, bytes unchanged.
-6. **Redundant cell.** Mutation showed all 13 changes to one `varint_get` cell were harmless: it stopped a loop that was already on its last pass. Removed (55 → 54 cells).
-7. **Weak mutation battery.** With the first 60 cases per leaf, 91 mutants survived. The full case list killed 42 of them. The short battery was dropped.
-8. **Proof of `sat_mul`.** Not obtained. Kept as a stated gap.
-9. **Leaves as standalone fragment files.** Rejected: a fragment has no header, and `.emp` means a complete image. Leaves ship inside valid images and are located by the manifest.
-10. A test-construction slip (a case longer than the window) stopped the first run. Fixed in the test.
-
-## Corrections after review
-
-The images, the manifest and `vectors.json` are unchanged (frozen for native replay). These statements and files were corrected:
-
-1. **Nesting.** I wrote that a depth-d leaf "needs 16 − d free levels". Wrong. It needs d free levels, so at most 16 − d blocks may be open around it. Checked for all eight leaves at 16 − d (accepted) and 17 − d (status 14).
-2. **`varint_get` trap condition.** "Traps 36 only if `end` lets it reach offset 2048" hid the direct case: off ≥ 2048 with end > off traps immediately. The precondition is now stated. The behaviour was already in the tests. The sentence was wrong, not the bytes.
-3. **"Means the same thing at every position".** Too broad. Replaced by the table of what a paste site must provide and what differs per site (register bindings, nesting, scratch ownership, L and O, fault position, fuel).
-4. **`assert` in `build.py`.** One structural check used `assert`, which `python -O` removes. Replaced by an explicit raise. `check.py` had none. Both files now give identical results with and without `-O`.
-5. An earlier `vectors.json` held two requests with 257 input bytes. They were removed before the final file. The reviewer replayed them separately.
-
 ## Reproduce
 
-From the workspace root, Python 3.11 or later. z3 is optional (the proofs are skipped without it).
+From the repository root use Python 3.11 or later. Z3 is optional unless the strict solver switch is set. The separate proof uses Lean 4.19.0.
 
 ```text
 python library/build.py --check     regenerate in memory, compare all 13 generated files
-python library/check.py             about one minute, half of it the z3 timeout (same result with -O)
-python library/check.py --full      adds all 65,536 two-byte varint inputs, about three minutes
-python library/check.py --mutate    adds the mutation run, about ten more minutes
+python library/check.py
+python library/check.py --full      adds all 65,536 two-byte varint prefixes
+python library/check.py --mutate    also tries every single-byte variant described above
+python -O tests/saturate.py
 ```
 
 `build.py` writes the files. `check.py --vectors` rewrites `vectors.json` and refuses if any check fails.
