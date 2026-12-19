@@ -1,0 +1,142 @@
+EMPEROR OS   /   ROOK 02    x86-64   PIT + IRQ0   /   3 TASKS
+c SCIENTIFIC CALCULATOR    p pause/resume    f fault    r recover    h halt
+Hex jobs      00 source   01 sink   02 beacon   03 idle   04 halt
+IR JB ER FL MS TX RX HB QM PS
+01 00 00 01 01 01 00 00 00 00
+   ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Choose a two-digit group, then one tool digit
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   01  Exact integers                     09  Matrices 2 x 2
+   02  Decimal & percent                  10  Vectors 3D
+   03  Powers & logs                      11  Statistics
+   04  Trigonometry                       12  Counting & probability
+   05  Hyperbolic & angles                13  Polynomial calculus
+   06  Complex arithmetic                 14  Conversions
+   07  Complex functions                  15  Numbers & bases
+   08  Equations                          16  Ordered formulas
+
+   17  Build a custom sequence     Choose all steps before any values
+
+   A  0  I 0  M 0
+   D angle mode   S save A   L load M   Z clear M   Esc task trace
+   > 0   ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Decimal & percent
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   0   Add  x + y
+   1   Subtract  x - y
+   2   Multiply  x * y
+   3   Divide  x / y
+   4   Reciprocal  1/x
+   5   Absolute value
+   6   Percent of  x*p/100
+   7   Percent change
+   8   Increase by percent
+   9   Ratio  a:b = c:x
+
+   Select one digit. The input order appears before entry.
+   A  0  I 0  M 0
+   >    ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Add  x + y
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   Input order    x y
+   Enter one number at a time. B goes back. No spaces or operators.
+
+   1/2   x   > 40
+   2/2   y   > 2
+   Result = 42
+
+   R repeat    H home    S save first value    Esc tools
+   >    ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Choose a two-digit group, then one tool digit
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   01  Exact integers                     09  Matrices 2 x 2
+   02  Decimal & percent                  10  Vectors 3D
+   03  Powers & logs                      11  Statistics
+   04  Trigonometry                       12  Counting & probability
+   05  Hyperbolic & angles                13  Polynomial calculus
+   06  Complex arithmetic                 14  Conversions
+   07  Complex functions                  15  Numbers & bases
+   08  Equations                          16  Ordered formulas
+
+   17  Build a custom sequence     Choose all steps before any values
+
+   A  42  I 0  M 0
+   D angle mode   S save A   L load M   Z clear M   Esc task trace
+   > 0   ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Exact integers
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   0   Add  x + y
+   1   Subtract  x - y
+   2   Multiply  x * y
+   3   Floor division  x / y
+   4   Remainder  x mod y
+   5   GCD
+   6   LCM
+   7   Bitwise AND
+   8   Bitwise OR
+   9   Bitwise XOR
+
+   Select one digit. The input order appears before entry.
+   A  42  I 0  M 0
+   >    ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Multiply  x * y
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   Input order    x y
+   Whole numbers from 0 to 18446744073709551615
+   Enter one number at a time. B goes back. No spaces or operators.
+
+   1/2   x   > 6
+   2/2   y   > 7
+   ! Bad digit reply    Answer unchanged
+
+   R repeat    H home    S save first value    Esc tools
+   >    ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Choose a two-digit group, then one tool digit
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   01  Exact integers                     09  Matrices 2 x 2
+   02  Decimal & percent                  10  Vectors 3D
+   03  Powers & logs                      11  Statistics
+   04  Trigonometry                       12  Counting & probability
+   05  Hyperbolic & angles                13  Polynomial calculus
+   06  Complex arithmetic                 14  Conversions
+   07  Complex functions                  15  Numbers & bases
+   08  Equations                          16  Ordered formulas
+
+   17  Build a custom sequence     Choose all steps before any values
+
+   A  42  I 0  M 0
+   D angle mode   S save A   L load M   Z clear M   Esc task trace
+   > 0   ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Decimal & percent
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   0   Add  x + y
+   1   Subtract  x - y
+   2   Multiply  x * y
+   3   Divide  x / y
+   4   Reciprocal  1/x
+   5   Absolute value
+   6   Percent of  x*p/100
+   7   Percent change
+   8   Increase by percent
+   9   Ratio  a:b = c:x
+
+   Select one digit. The input order appears before entry.
+   A  42  I 0  M 0
+   >    ROOK   /   CALC 02            EMPEROR OS                        DEG
+   Add  x + y
+   A answer   I second   M memory   P pi   E Euler     Esc back
+   ---------------------------------------------------------------------
+   Input order    x y
+   Enter one number at a time. B goes back. No spaces or operators.
+
+   1/2   x   > a
+   2/2   y   > 1
+   Result = 43
