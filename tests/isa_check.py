@@ -57,7 +57,10 @@ def exercise(extra=False):
 
     cpu.hook_add(uc.UC_HOOK_MEM_READ | uc.UC_HOOK_MEM_WRITE, watch)
     trials = 0
-    for name, buf, data, budget, want in (control.trials() if extra else cases()):
+    from itertools import chain
+    from apps import guest_cases
+    samples = chain(control.trials(), guest_cases()) if extra else cases()
+    for name, buf, data, budget, want in samples:
         if name == "actual full W":
             # The full run is checked natively and inside PCP-OS.
             continue

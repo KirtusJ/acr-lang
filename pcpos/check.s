@@ -66,6 +66,9 @@ _start:
     jmp .fixture
 
 .sweep:
+.ifdef EXTENDED
+    .include "pcpos/sweeps.inc"
+.endif
     # Sweep all successor inputs. Count zeroes and require the sole one at 255.
     lea rsi, [rip + successor]
     mov ecx, 72
@@ -187,6 +190,12 @@ successor:
     .incbin "examples/successor.acr"
 prefix:
     .incbin "examples/prefix.acr"
+.ifdef EXTENDED
+gcd64:
+    .incbin "examples/gcd64.acr"
+sort16:
+    .incbin "examples/sort16.acr"
+.endif
 suite:
 .ifdef EXTENDED
     .incbin "out/suite1.bin"
@@ -196,7 +205,7 @@ suite:
 .data
 report:
 .ifdef EXTENDED
-    .ascii "AL1 PAIRS"
+    .ascii "AL1 GCD8 SORTBITS PAIRS"
 .else
     .ascii "AL0 PAIRS"
 .endif

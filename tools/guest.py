@@ -36,7 +36,9 @@ def fixtures(extended=False, extra=()):
     from struct import pack
     if extended:
         import control
-        rows = list(control.trials()) + list(extra)
+        import apps
+        apps.check()
+        rows = list(control.trials()) + list(apps.guest_cases()) + list(extra)
     else:
         rows = list(cases.cases())
     block = bytearray()
@@ -186,7 +188,7 @@ def main():
     n = fixtures(args.extended)
     if args.extended:
         elf = link("profile1", "pcpos/extended.s", flat)
-        label, suite = "AL1 PAIRS", "suite1.bin"
+        label, suite = "AL1 GCD8 SORTBITS PAIRS", "suite1.bin"
     else:
         elf = link("profile0", "pcpos/check.s", flat)
         label, suite = "AL0 PAIRS", "suite.bin"

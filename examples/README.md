@@ -8,6 +8,8 @@ The .acr files in this directory are complete images. No text compilation is req
 | successor.acr | One byte x | 7 steps | 1 if x + 1 fits in one byte, else 0 |
 | prefix.acr | Required mask r, passed mask p | 22 steps | 1 if the represented set is a prefix under the stated ordering, else 0 |
 
+See [profile 1 programs](profile1.md) for arithmetic, sorting, ordered records and whole-pair tests.
+
 ## Two limited applications of ACR Core
 
 For the universal claim that every unsigned byte has a representable byte successor, replay the second program on all 256 inputs. It returns zero only at 255. That is a counterexample. Substitution of 254 fails the witness test. Both invocations execute successfully. Only the values differ.
