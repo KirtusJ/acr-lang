@@ -1,0 +1,14 @@
+pr cells 117 literal loads 39
+tuples 393216 job/cost 74 fetched 67 127 total 36736704 example 00000100000172
+sample 64 7c9e06da403a4727c8148a9830de4cee285b18e909731cf38726e1e1dd3ad98a live
+sample 23 db40399d1b6a4299d8f127ee4064d97314ea2a558d7343dd7a1c2804a99617ab live
+pool cells 93 literal loads 11
+tuples 393216 job/cost 45 fetched 50 105 total 28875840 example 00000100000172
+sample 58 814d160c1f54b501b7e9b75eb371e6c149e2d6e19407bdc388a6329a49ae836c live
+select cells 82 literal loads 11
+tuples 393216 job/cost 22 fetched 54 100 total 29594976 example 00000100000100
+sample 34 ea336d18de8635729356fd98467d14632243a4cc3d587309bef487afde7c682c live
+shift cells 75 literal loads 11
+tuples 393216 job/cost 12 fetched 48 93 total 27137760 example 00000000000100
+sample 24 f8b0eae726cd9551d504a59c188cd15d73f3cd073858231f8d6235acd647c925 live
+task calls 393216
