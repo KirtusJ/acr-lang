@@ -42,4 +42,4 @@ The independent statement uses the model's encoders and evaluator. An error in t
 
 - [Bounds](Bounds.lean) checks address inequalities. [Control](Control.lean) bounds charges in an abstract control tree.
 - [Euclid](Euclid.lean) proves the 92-reduction result in the mathematical loop model.
-- [Predicates](Predicates.lean) checks bit-vector relations for the validator. [Direct](Direct.lean) treats reserve and credit with reduced input semantics. Some earlier proofs rely on native Boolean reduction. Run `lean -s 32000 proof/Direct.lean` from the root to see the exact report.
+- [Predicates](Predicates.lean) checks bit-vector relations for the validator. [Direct](Direct.lean) treats reserve and credit with reduced input semantics. Both files use `bv_decide`. Inspect their dependencies by running `lean -s 32000 proof/Direct.lean` and `lean -s 32000 proof/Predicates.lean` from the root. Any `Lean.ofReduceBool` dependency requires trust in native Boolean reduction.

@@ -1,6 +1,6 @@
 # Scheduler variants
 
-These three Profile 1 programs take the same seven bytes as the [Rook 02 proposal](https://github.com/KirtusJ/emperor-lang/blob/04ec04e3a717533f8a9fe9d44199b0f8c6592f48/experiments/rook-02/programs.py). The application contract below fixes the output of a sufficiently funded invocation. Changes in structural cost, diagnostics and traps at a particular budget remain observable.
+These three profile 1 programs accept a seven-byte scheduler state. The application contract below fixes the output of a sufficiently funded invocation. Changes in structural cost, diagnostics and traps at a particular budget remain observable.
 
 | Input offset | Meaning | Range |
 |---|---|---|
@@ -24,4 +24,8 @@ The constant registers for 0–4 are r8, r7, r13, r10 and r15. The last four are
 
 The third program uses `(1 << failure) >> 1`, producing 0, 1, 2 or 4. The previous range check is essential. For the cooldown, r11 starts at zero and receives one only for a positive count. Subtraction therefore cannot underflow. The code later reuses r11 for eligibility. Moving either use past a conflicting assignment can silently change the policy.
 
-Run [the comparison](../../tests/rook.py) from the repository root. See the [review](https://github.com/KirtusJ/emperor-lang/tree/8274521037bcf48364865471e07573e11fab0ecf/review/rook.md) for the pinned input, traces, failure cases and limits.
+Build the engine with `python -O tools/build.py` from the repository root. Run `python -O tests/rook.py` for six command bytes at each admissible state, or append `--all` for all 256 command bytes. The [comparison](../../tests/rook.py) checks the results against a direct policy calculation. It also compares selected complete replies with the [execution records](../../evidence/rook/).
+
+The complete admissible space has 393,216 inputs per program. Each of the three images matched the policy for all these inputs. Under a uniform traversal, `shift.emp` used 27,137,760 cells in total, `pool.emp` used 28,875,840 and `select.emp` used 29,594,976. The smaller bound of `select.emp` compared with `pool.emp` did not imply a lower total. These are charged steps, with ample credit for each invocation.
+
+An optional comparison uses the [Rook fixture](https://github.com/KirtusJ/emperor-lang/tree/04ec04e3a717533f8a9fe9d44199b0f8c6592f48/experiments/rook-02). Add `--rook DIRECTORY` with the four files `policy.emp`, `source.emp`, `sink.emp` and `beacon.emp` from that directory. The test checks each digest before interpreting the bytes. See [test setup](../../tests/README.md) for dependencies and guest requirements.

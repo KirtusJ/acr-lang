@@ -1,3 +1,3 @@
-# The B1 build includes both profiles. run.s alone remains the B0 build.
+# Direct validator for both profiles. Building run.s alone selects profile 0.
 .set PROFILE1, 1
 .include "engine/run.s"

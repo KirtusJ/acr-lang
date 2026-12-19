@@ -1,4 +1,4 @@
-"""Isolated assembly experiments against B5. Windows x64 driver and optional PCP-OS replay."""
+"""Assembly comparisons against the compact engine. Windows x64 driver and optional PCP-OS replay."""
 import argparse
 import ctypes as ct
 import json
@@ -87,7 +87,7 @@ def generate(name):
 
 
 def compile_all():
-    need(os.name=="nt" and digest(OUT/"compact.bin")==PIN, "need B5 on Windows")
+    need(os.name=="nt" and digest(OUT/"compact.bin")==PIN, "run python -O tools/build.py on Windows with the specified LLVM toolchain")
     blobs = {}
     for name in NAMES+TESTS:
         stem = OUT/("var_"+name)

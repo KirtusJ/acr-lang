@@ -1,4 +1,4 @@
-"""Check retained B3 observations and recompute per-run summaries (standard library)."""
+"""Check recorded validator measurements and recompute per-run summaries (standard library)."""
 from pathlib import Path
 from statistics import median
 from collections import defaultdict

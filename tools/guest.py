@@ -123,7 +123,8 @@ def monitor(proc):
 def boot(work, elf, limit=120, label="AL0 PAIRS", trace=None, expected_exit=0, capture=None):
     vm = work / "vm"
     fw = vm / "firmware"
-    qemu = Path(os.environ.get("ACR_QEMU", work/"tools/qemu/qemu-system-x86_64.exe"))
+    default_qemu = work/"tools/qemu/qemu-system-x86_64.exe"
+    qemu = Path(os.environ.get("EMP_QEMU", os.environ.get("ACR_QEMU", default_qemu)))
     firmware = fw / "edk2-x86_64-code.fd"
     serial = OUT / (elf.stem + ".serial")
     err = OUT / (elf.stem + ".stderr")

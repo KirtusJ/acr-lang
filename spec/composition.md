@@ -12,4 +12,4 @@ At a stage boundary identify the input snapshot, exact length, invocation, succe
 
 ## Current limits
 
-The present instruction count, fixed scratch area, bounded control, x86-64 entry interface and fixed mailbox each constrain different workloads. Larger applications also need inspectable interfaces, data provenance, backpressure, resource admission, reproducible tests, versioning and a way to diagnose the failing stage. Splitting a large computation into calls can merely move these obligations to the caller. Keep the option of an extended profile open while preserving the small profile for uses that benefit from it.
+The present instruction count, fixed scratch area, bounded control, x86-64 entry interface and fixed mailbox each constrain different workloads. Larger applications also need inspectable interfaces, data provenance, backpressure, resource admission, reproducible tests, versioning and a way to diagnose the failing stage. Splitting a large computation into calls can merely move these obligations to the caller.

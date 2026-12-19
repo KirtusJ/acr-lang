@@ -70,7 +70,7 @@ def run(seed, isolate):
             return elapsed
 
         rows = []
-        # B = B1, C = candidate. Digit swap changes code slots. Both BC
+        # B = direct validator, C = compact validator. Digit swap changes code slots. Both BC
         # orientations execute the same methods via different addresses.
         for _ in range(11):
             plan = [(kind, off, pad) for kind in labels_to_run

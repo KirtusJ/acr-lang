@@ -1,4 +1,4 @@
-"""Independent PR 4 scheduler check. Only the four pinned .emp data files run here."""
+"""Test the three scheduler images and optionally compare a pinned external fixture."""
 from collections import Counter
 from hashlib import sha256
 from itertools import product
@@ -22,11 +22,15 @@ PINS=["57b1016e70697ddccebe8bfa69a8099448de4d1d301a5ff27e5c0524edb649a8",
       "41deb78c258401fcc52addf89f07a1f19aa48311426102599af739c8d365de2d"]
 NAMES=("policy","source","sink","beacon")
 LIMITS=(3,2,4,2,8,4)
-def images():
+def images(folder=None):
     out=[]
     for name,h in zip(NAMES,PINS):
-        data=subprocess.check_output(["git","-c","safe.directory="+ROOT.as_posix(),"cat-file",
-              "blob",REV+":experiments/rook-02/"+name+".emp"],cwd=ROOT)
+        if folder is None:
+            # Optional benchmark records select these exact Git objects.
+            data=subprocess.check_output(["git","-c","safe.directory="+ROOT.as_posix(),"cat-file",
+                "blob",REV+":experiments/rook-02/"+name+".emp"],cwd=ROOT)
+        else:
+            data=(folder/(name+".emp")).read_bytes()
         need(sha256(data).hexdigest()==h,"program pin")
         out.append(data)
     return out
@@ -115,13 +119,15 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--all",action="store_true")
     parser.add_argument("--work",type=Path)
+    parser.add_argument("--rook",type=Path,help="optional directory of pinned comparison programs")
     args=parser.parse_args()
-    programs=images()
-    p=programs[0]
+    programs=images(args.rook) if args.rook is not None else []
     e=Engine(compact=True)
-    for variant,w in [("pr",139),("pool",115),("select",100),("shift",93)]:
-        if variant!="pr":
-            p=(ROOT/"examples"/"schedule"/(variant+".emp")).read_bytes()
+    schedules=[("pool",115),("select",100),("shift",93)]
+    if programs:
+        schedules.insert(0,("pr",139))
+    for variant,w in schedules:
+        p=programs[0] if variant=="pr" else (ROOT/"examples"/"schedule"/(variant+".emp")).read_bytes()
         print(variant,"cells",(len(p)-16)//8,"literal loads",p[16::8].count(1),flush=True)
         times,sel=host(e,p,args.all,w)
         print("tuples",sum(times.values()),"job/cost",len(sel),"fetched",min(times),max(times),
@@ -134,5 +140,5 @@ if __name__=="__main__":
                 need(wire[0]==37 and not any(wire[32:]) and
                      wire==blocks.run(p,data,139).encode(),"invalid field")
         sample(e,p,sel,args.work,variant,w)
-    if args.all:
+    if args.all and programs:
         tasks(e,programs)

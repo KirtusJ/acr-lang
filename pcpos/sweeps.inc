@@ -51,7 +51,7 @@
     lea rdi, [rbx + 1024]
     rep movsb
     mov dword ptr [rbx + 496], 248
-    # Preserve the original B1 probe bytes for historical replay.
+    # The compact and direct validator fixtures have different input lengths.
 .ifdef COMPACT
     mov dword ptr [rbx + 500], 16
 .endif

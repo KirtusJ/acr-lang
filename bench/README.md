@@ -27,6 +27,12 @@ The [test code](variants.py), [paired observations](../evidence/variants/variant
 
 A separate experiment compares a compact validator with a direct one at a shared buffer address. Across five runs, median ratios ranged from 0.735 to 0.740 on a mixed 1,024-cell program, 0.955 to 0.961 on sorting and 0.992 to 1.003 for early operand rejection. [Measurements](../evidence/b3/ratios.json) · [Analysis](analyze.py).
 
+## Reproducing the measurements
+
+From the repository root, `python -O bench/report2.py` recomputes the dispatch summaries from the stored observations. Run `python -O bench/analyze.py` for the validator ratios. Neither command starts a fresh timing experiment.
+
+For a new Windows x64 run, follow the [test setup](../tests/README.md) and build with `python -O tools/build.py`. Then run `python -O bench/variants.py --seed 60491 --rounds 7` for the bundled programs. Its output goes under `out/`. The complete archived workload also used `--proposals`. That option expects the [scheduler](https://github.com/KirtusJ/emperor-lang/tree/04ec04e3a717533f8a9fe9d44199b0f8c6592f48) and [grid](https://github.com/KirtusJ/emperor-lang/tree/3068a5df7682c61cc92c9cadc00d221e21f23227) Git objects to be available locally. The optional tests read the pinned program bytes without running code from those trees. Omit the option for a source archive.
+
 ## Interpreting a comparison
 
 Keep input and output semantics, algorithm, host, workload, error behavior, call boundaries and correctness checks fixed. Vary inputs and include failing cases. Report any reused admission result and account for the cost of maintaining its validity. Record program size, engine size, scratch space, caller storage and the time or instruction counts separately. No current benchmark supplies a worst-case deadline or a general speed ranking against another language.

@@ -1,4 +1,4 @@
-# Experimental validation path. Keep both profiles and the B1 execution path.
+# Compact validator for both profiles with shared execution.
 .set PROFILE1, 1
 .set PREDICATES, 1
 .include "engine/run.s"

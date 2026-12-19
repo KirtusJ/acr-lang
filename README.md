@@ -70,4 +70,4 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 
 Emperor is named for the emperor penguin. [Adversarial Claim Review](https://github.com/KirtusJ/acr-protocol) is an independent review protocol. The [scope guide](spec/scope.md) distinguishes its rules and modules from software that implements them, from Emperor Core and from Emperor Science.
 
-By **Kirtus Justus** · [MIT License](LICENSE) · [AI acknowledgements](ACKNOWLEDGEMENTS.md)
+By **Kirtus Justus** · [MIT License](LICENSE) · [Acknowledgements](ACKNOWLEDGEMENTS.md)
