@@ -1,0 +1,12 @@
+{
+  "sha256": "b57d851516f54dca28c198fbc5abc6e7c4556e5d90dfeab654aa95171ed4d726",
+  "bytes": 264,
+  "successful_steps": 123,
+  "evaluators": [
+    "native",
+    "profile",
+    "rust"
+  ],
+  "cases": 5536,
+  "random_partitions": 500
+}
