@@ -1,0 +1,90 @@
+"""Bounded instruction emulation of the reviewed flat engine, before native checks."""
+from pathlib import Path
+import struct
+import unicorn as uc
+from unicorn import x86_const as x
+from cases import cases, image, cell
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE, BOX, TOP = 0x200000, 0x500000, 0x901f88
+END = CODE + 0x7000
+SAVE = [x.UC_X86_REG_RBX, x.UC_X86_REG_RBP, x.UC_X86_REG_RDI,
+        x.UC_X86_REG_RSI, x.UC_X86_REG_R12, x.UC_X86_REG_R13,
+        x.UC_X86_REG_R14, x.UC_X86_REG_R15]
+
+
+def scope(p, n, lo, hi):
+    return lo <= p <= hi - n
+
+
+def new_cpu(blob):
+    cpu = uc.Uc(uc.UC_ARCH_X86, uc.UC_MODE_64)
+    cpu.mem_map(CODE, 0x8000)
+    cpu.mem_write(CODE, blob)
+    cpu.mem_protect(CODE, 0x8000, uc.UC_PROT_READ | uc.UC_PROT_EXEC)
+    rw = uc.UC_PROT_READ | uc.UC_PROT_WRITE
+    cpu.mem_map(BOX, 16384, rw)
+    cpu.mem_map(TOP & ~8191, 8192, rw)
+    return cpu
+
+
+def exercise():
+    blob = (ROOT / "out/engine.bin").read_bytes()
+    cpu = new_cpu(blob)
+    touched = []
+    violations = []
+
+    def watch(cpu, access, address, size, _value, _state):
+        def inside(lo, hi):
+            return scope(address, size, lo, hi)
+        def local(lo, hi):
+            return inside(BOX + lo, BOX + hi)
+        if inside(TOP - 128, TOP + (8 if access == uc.UC_MEM_READ else 0)):
+            return
+        if local(0, 288) or local(10240, 16384):
+            return
+        if access == uc.UC_MEM_READ:
+            if inside(CODE, CODE+len(blob)) or local(496, 508):
+                return
+            if local(1024, 1024+min(8208, len(buf))):
+                return
+            if local(512, 512+min(256, len(data))):
+                touched.append((address-BOX-512, size))
+                return
+        violations.append((cpu.reg_read(x.UC_X86_REG_RIP)-CODE, access, address, size))
+        cpu.emu_stop()
+
+    cpu.hook_add(uc.UC_HOOK_MEM_READ | uc.UC_HOOK_MEM_WRITE, watch)
+    trials = 0
+    for name, buf, data, budget, want in cases():
+        if name == "budget sweep" and budget not in (0, 1, 512, 1023):
+            continue
+        touched.clear()
+        cpu.mem_write(BOX, b"\xd3" * 16384)
+        cpu.mem_write(BOX+496, struct.pack("<III", len(buf), len(data), budget))
+        cpu.mem_write(BOX+512, data[:256])
+        cpu.mem_write(BOX+1024, buf[:8208])
+        cpu.mem_write(TOP, struct.pack("<Q", END))
+        cpu.reg_write(x.UC_X86_REG_RSP, TOP)
+        cpu.reg_write(x.UC_X86_REG_RCX, BOX)
+        cpu.reg_write(x.UC_X86_REG_EFLAGS, 2)
+        for i, reg in enumerate(SAVE):
+            cpu.reg_write(reg, 0x123456789abcdef0+i)
+        cpu.emu_start(CODE, END, count=200000)
+        if violations or cpu.reg_read(x.UC_X86_REG_RIP) != END:
+            raise ValueError(name, "access or control", violations)
+        if cpu.reg_read(x.UC_X86_REG_RSP) != TOP+8 or cpu.reg_read(x.UC_X86_REG_EFLAGS) & 1024:
+            raise ValueError(name, "postcondition")
+        if any(cpu.reg_read(reg) != 0x123456789abcdef0+i for i, reg in enumerate(SAVE)):
+            raise ValueError(name, "nonvolatile register")
+        got = bytes(cpu.mem_read(BOX, 288))
+        if got != want or bytes(cpu.mem_read(BOX+10240, 6144)) != bytes(6144):
+            raise ValueError(name, trials, got[:24].hex(), want[:24].hex())
+        if want[0] in (*range(1, 16), 36) and touched:
+            raise ValueError(name, "unexpected input access", touched)
+        trials += 1
+    print("bounded instruction emulations", trials)
+
+
+if __name__ == "__main__":
+    exercise()

@@ -1,0 +1,335 @@
+# ACR Lang 1.0. Entry and write-set in spec/abi.md.
+# Assembly is the full executor. No imports, callbacks or embedded addresses.
+.intel_syntax noprefix
+.text
+.globl acr_run
+acr_run:
+    push rbx
+    push rbp
+    push rsi
+    push rdi
+    push r12
+    push r13
+    push r14
+    push r15
+    mov rbx, rcx
+    xor r15d, r15d                 # steps
+    mov r12d, [rbx + 496]         # image bytes
+    mov r13d, [rbx + 500]         # input bytes
+    mov r14d, [rbx + 504]         # budget
+    lea rbp, [rbx + 1024]         # image start
+    xor eax, eax
+    mov rdi, rbx
+    mov ecx, 36
+    rep stosq                      # result
+    lea rdi, [rbx + 10240]
+    mov ecx, 17
+    rep stosq                      # 16 words and eight predicates
+
+    # Before reading any header, reject a length outside the physical field.
+    xor edx, edx
+    mov eax, 1
+    cmp r12d, 16
+    jb .finish
+    cmp r12d, 8208
+    ja .finish
+    mov eax, 2
+    cmp dword ptr [rbp], 0x1a5243a7
+    jne .finish
+    mov eax, 3
+    mov edx, 4
+    cmp byte ptr [rbp + 4], 1
+    jne .finish
+    mov eax, 4
+    mov edx, 5
+    cmp byte ptr [rbp + 5], 0
+    jne .finish
+    mov eax, 5
+    mov edx, 6
+    cmp word ptr [rbp + 6], 0
+    jne .finish
+    mov edx, 14
+    cmp word ptr [rbp + 14], 0
+    jne .finish
+    mov eax, 6
+    mov edx, 8
+    movzx ecx, word ptr [rbp + 8]
+    test ecx, ecx
+    jz .finish
+    lea ecx, [rcx*8 + 16]         # ≤ 524296, no 32-bit wrap
+    cmp ecx, r12d                 # equality implies N ≤ 1024
+    jne .finish
+    mov eax, 7
+    mov edx, 10
+    cmp word ptr [rbp + 10], 256
+    ja .finish
+    mov eax, 8
+    mov edx, 12
+    cmp word ptr [rbp + 12], 0
+    jne .finish
+
+    # Preflight. No execution until even the last cell passes.
+    mov esi, 16
+    lea rdi, [rip + .shape]
+.validate:
+    movzx ecx, byte ptr [rbp + rsi]
+    mov edx, esi
+    mov eax, 9
+    cmp ecx, 0x23
+    ja .finish
+    lea r8, [rdi + rcx*4]
+    cmp byte ptr [r8], 0
+    je .finish
+    mov eax, 10
+    lea r9d, [rsi + 8]
+    cmp r9d, r12d
+    sete r10b
+    test ecx, ecx
+    sete r11b
+    cmp r10b, r11b
+    jne .finish
+    mov eax, 11
+    inc edx
+    mov cl, [rbp + rsi + 1]
+    cmp cl, [r8]
+    jae .finish
+    inc edx
+    mov cl, [rbp + rsi + 2]
+    cmp cl, [r8 + 1]
+    jae .finish
+    inc edx
+    mov cl, [rbp + rsi + 3]
+    cmp cl, [r8 + 2]
+    jae .finish
+    cmp byte ptr [r8 + 3], 0
+    jne .valid
+    inc edx
+    cmp dword ptr [rbp + rsi + 4], 0
+    jne .finish
+.valid:
+    mov esi, r9d
+    cmp esi, r12d
+    jb .validate
+    mov eax, 12
+    mov edx, 10
+    movzx ecx, word ptr [rbp + 10]
+    cmp r13d, ecx
+    jne .finish
+    mov eax, 13
+    mov edx, -1
+    cmp r14d, 1048576
+    ja .finish
+
+    # Execution. rdi = register bank. Register operands are snapshotted
+    # before a write. Fields are masked again for address formation.
+    lea rdi, [rbx + 10240]
+    mov esi, 16
+.fetch:
+    cmp esi, r12d
+    jae .inconsistent
+    cmp r15d, r14d
+    jae .empty
+    inc r15d
+    movzx r11d, byte ptr [rbp + rsi]
+    movzx r8d, byte ptr [rbp + rsi + 1]
+    movzx r9d, byte ptr [rbp + rsi + 2]
+    movzx r10d, byte ptr [rbp + rsi + 3]
+    and r8d, 15
+    and r9d, 15
+    and r10d, 15
+    mov rax, [rdi + r9*8]
+    mov rcx, [rdi + r10*8]
+    test r11d, r11d
+    jz .return
+    cmp r11d, 1
+    je .const
+    cmp r11d, 2
+    je .put
+    cmp r11d, 3
+    je .high
+    cmp r11d, 4
+    je .get8
+    cmp r11d, 5
+    je .get64
+    cmp r11d, 0x10
+    je .plus
+    cmp r11d, 0x11
+    je .minus
+    cmp r11d, 0x12
+    je .product
+    cmp r11d, 0x13
+    je .divide
+    cmp r11d, 0x14
+    je .remainder
+    cmp r11d, 0x15
+    je .and
+    cmp r11d, 0x16
+    je .or
+    cmp r11d, 0x17
+    je .xor
+    cmp r11d, 0x18
+    je .left
+    cmp r11d, 0x19
+    je .right
+    cmp r11d, 0x20
+    je .eq
+    cmp r11d, 0x21
+    je .lt
+    cmp r11d, 0x22
+    je .select
+    cmp r11d, 0x23
+    je .require
+    jmp .inconsistent
+.const:
+    mov eax, [rbp + rsi + 4]
+    jmp .put
+.high:
+    mov edx, [rbp + rsi + 4]
+    shl rdx, 32
+    mov eax, eax
+    or rax, rdx
+    jmp .put
+.get8:
+    cmp rax, r13
+    jae .bounds
+    movzx eax, byte ptr [rbx + rax + 512]
+    jmp .put
+.get64:
+    cmp r13d, 8
+    jb .bounds
+    lea edx, [r13 - 8]
+    cmp rax, rdx
+    ja .bounds
+    mov rax, [rbx + rax + 512]
+    jmp .put
+.plus:
+    add rax, rcx
+    jc .overflow
+    jmp .put
+.minus:
+    sub rax, rcx
+    jc .overflow
+    jmp .put
+.product:
+    mul rcx
+    jc .overflow
+    jmp .put
+.divide:
+    test rcx, rcx
+    jz .zero
+    xor edx, edx
+    div rcx
+    jmp .put
+.remainder:
+    test rcx, rcx
+    jz .zero
+    xor edx, edx
+    div rcx
+    mov rax, rdx
+    jmp .put
+.and:
+    and rax, rcx
+    jmp .put
+.or:
+    or rax, rcx
+    jmp .put
+.xor:
+    xor rax, rcx
+    jmp .put
+.left:
+    cmp rcx, 64
+    jae .shift
+    mov rdx, rax
+    shl rax, cl
+    mov r9, rax
+    shr r9, cl
+    cmp r9, rdx
+    jne .overflow
+    jmp .put
+.right:
+    cmp rcx, 64
+    jae .shift
+    shr rax, cl
+    jmp .put
+.eq:
+    and r8d, 7
+    cmp rax, rcx
+    sete byte ptr [rdi + r8 + 128]
+    jmp .next
+.lt:
+    and r8d, 7
+    cmp rax, rcx
+    setb byte ptr [rdi + r8 + 128]
+    jmp .next
+.select:
+    and r10d, 7
+    cmp byte ptr [rdi + r10 + 128], 0
+    je .next
+    jmp .put
+.require:
+    and r8d, 7
+    cmp byte ptr [rdi + r8 + 128], 0
+    je .failed
+    jmp .next
+.put:
+    mov [rdi + r8*8], rax
+.next:
+    add esi, 8
+    jmp .fetch
+.return:
+    mov rax, [rdi + r8*8]
+    mov [rbx + 16], rax
+    xor eax, eax
+    mov edx, -1
+    jmp .finish
+.inconsistent:
+    # Unreachable under the ABI. Do not silently return success.
+    mov eax, 255
+    jmp .trap
+.empty:
+    mov eax, 32
+    jmp .trap
+.overflow:
+    mov eax, 33
+    jmp .trap
+.zero:
+    mov eax, 34
+    jmp .trap
+.shift:
+    mov eax, 35
+    jmp .trap
+.bounds:
+    mov eax, 36
+    jmp .trap
+.failed:
+    mov eax, 37
+.trap:
+    mov edx, esi
+.finish:
+    mov [rbx], eax
+    mov [rbx + 4], edx
+    mov [rbx + 8], r15d
+    lea rdi, [rbx + 10240]
+    xor eax, eax
+    mov ecx, 768
+    rep stosq
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    pop rdi
+    pop rsi
+    pop rbp
+    pop rbx
+    ret
+
+# For each op, exclusive x, y, z limits and whether k may be nonzero.
+.shape:
+    .byte 16,1,1,0, 16,1,1,1, 16,16,1,0, 16,16,1,1
+    .byte 16,16,1,0, 16,16,1,0
+    .zero 40
+    .rept 10
+    .byte 16,16,16,0
+    .endr
+    .zero 24
+    .byte 8,16,16,0, 8,16,16,0, 16,16,8,0, 8,1,1,0
