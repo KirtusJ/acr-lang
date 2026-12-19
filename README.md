@@ -58,6 +58,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Library | Provides checked binary routines and a stateful stream consumer | [Library](library/README.md) · [Streams](library/stream/README.md) |
 | Program construction | Builds and checks fixed templates | [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
 | Files | Runs two stages over a file with one budget and a final publication check | [File adapter](cmd/empflow.md) · [Worked example](examples/flow/README.md) |
+| Fixed-width records | Folds a file into checked state and a final scalar | [File driver](cmd/empfold.md) · [Sequence gaps](examples/sequence/README.md) · [Numerical input](science/pairs.bin) |
 | Emperor Science | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](science/README.md) · [Rounding](science/round32.md) · [Cancellation input](science/cancellation.bin) |
 | Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |

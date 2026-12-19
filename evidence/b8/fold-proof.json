@@ -1,0 +1,28 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "source": "0b9fded18837a508d04904e5f1ae03f522413762f1c0a43c46219dfa8b8cd94a",
+  "dependencies": {
+    "capacity": "propext, Classical.choice, Quot.sound",
+    "balance": "propext, Classical.choice, Quot.sound",
+    "completion": "propext, Classical.choice, Quot.sound",
+    "veto": "propext, Classical.choice, Quot.sound",
+    "sizing": "propext, Quot.sound",
+    "one_less": "propext, Quot.sound",
+    "bound": "propext, Quot.sound",
+    "block": "propext, Quot.sound"
+  },
+  "controls": [
+    [
+      "credit - offer + (offer - cost)",
+      "credit - offer + (offer - cost) + 1"
+    ],
+    [
+      "if a.spent ≤ offer ∧ a.accepted = true then",
+      "if a.spent ≤ offer then"
+    ],
+    [
+      "let total := count + take/r",
+      "let total := count + take/r + 1"
+    ]
+  ]
+}

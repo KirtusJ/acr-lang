@@ -2,7 +2,7 @@
 # object per job, both images and lengths installed. R12 points to the
 # 128-byte context after the two mailboxes. RSP 16-byte aligned at calls.
 # Clobbers volatile integer registers, RBX, RSI and RDI. Preserves R12-15.
-# File length (0..2^32-1), chunk size (1..110), credit (u64) set by driver.
+# File length (0..2^32-1), chunk or record size and u64 credit set by driver.
 .set First,-32768
 .set Second,-16384
 .set Bytes,0
@@ -17,6 +17,9 @@
 .set Where,64
 .set Pending,68
 
+.ifdef EMP_FOLD
+.include "cmd/fold.inc"
+.else
 .flow_init:
     sub rsp, 40
     mov rax, [r12+Bytes]
@@ -46,6 +49,7 @@
     jne .flow_reject
     jmp .flow_ready
 
+.endif
 .probe:
     sub rsp, 40
     # Zero budget. No cell can run, even with a malformed interface.
@@ -65,6 +69,7 @@
 .probe_bad:
     ret
 
+.ifndef EMP_FOLD
 # Driver has copied exactly EAX bytes to A input at relative byte 34.
 # The only valid zero-length offer is EOF. Ready=0, complete=6.
 .flow_push:
@@ -128,6 +133,7 @@
     jz .flow_done
     add [r12+Committed], rax
     sub [r12+Bytes], rax
+.endif
 .flow_ready:
     xor eax, eax
     mov [r12+Phase], eax

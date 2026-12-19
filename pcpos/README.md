@@ -8,6 +8,7 @@ These assembly drivers run as guest programs in the x86-64 Research environment.
 | [Stateful library](tally.s) | Every fragment inherits the previous state in the guest |
 | [Two-stage stream](flow.s) | Aggregate, step credit and attempt counts, with final publication checks |
 | [Construction](construct.s) | Generate, validate and use a program inside the guest |
+| [Fixed-width records](fold.s) | Aggregate and credit across arbitrary batch boundaries, including a 1,048,600-byte test |
 | [Rust](rust.s) | Exercise an assembly caller or an independent safe Rust implementation |
 | [Scheduler](cycle.s) | Compare a process trace with a [firmware handoff](../kernel/README.md) |
 
@@ -26,6 +27,7 @@ The boot helper requires these SHA-256 identities. Renaming a different disk or 
 python -O tools/build.py
 .\cmd\build.cmd
 python -O tests/flow.py --work C:\pcp-lab
+python -O tests/fold.py --work C:\pcp-lab
 ```
 
-The flow test also needs the [Rust evaluator prerequisites](../reference/README.md). Run guest jobs serially from a trusted checkout. Several use the same temporary paths under `out`. If a rebuilt binary matches an archived digest, this confirms a byte comparison only. A fresh capture also needs a successful guest exit and all expected records. The host controls the disk, emulator, clock and observed output. It cannot authenticate its own execution independently.
+Each stream test also needs the [Rust evaluator prerequisites](../reference/README.md). Run guest jobs serially from a trusted checkout. Several use the same temporary paths under `out`. If a rebuilt binary matches an archived digest, this confirms a byte comparison only. A fresh capture also needs a successful guest exit and all expected records. The host controls the disk, emulator, clock and observed output. It cannot authenticate its own execution independently.

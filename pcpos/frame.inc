@@ -2,7 +2,11 @@
 # The caller supplies .next, line, payload and endline.
     lea rdi, [rip+payload]
     mov rsi, rbx
+    .ifdef EMP_FOLD
+    mov ecx, .Lreport_bytes
+    .else
     mov ecx, 288
+    .endif
 .format:
     movzx eax, byte ptr [rsi]
     mov edx, eax

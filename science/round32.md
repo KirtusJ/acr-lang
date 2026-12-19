@@ -47,6 +47,10 @@ Clamp codes at or above `0x7f800000` to infinity. With the same scale as $x$, th
 
 The program constructs the magnitude in 19 little-endian digits of 32 bits, with 16 significant bits available in the last digit. It records a running bitwise OR **before** each digit. For $i=\lfloor s/32\rfloor$, digits $i$ and $i+1$ contain the guard bit and all retained bits. The OR at $i$ and the bits below the guard in this window determine whether any lower bit was set. The loop uses overlapping eight-byte scratch writes at four-byte intervals. Each subsequent write supplies the next digit. Reading a prefix uses only its low 32 bits.
 
+## Files of pairs
+
+The [record driver](../cmd/empfold.md) sends batches of up to 21 pairs to [dot32.emp](dot32.emp), checks the count after each batch and calls [round32.emp](round32.emp) once. The [example file](pairs.bin) has two pairs. It illustrates why rounding a partial sum before finalization can change the result.
+
 ## Verification and limits
 
 Run from the root after [test setup](../tests/README.md) with the [independent Rust evaluator](../reference/README.md) and Lean 4.19.0.

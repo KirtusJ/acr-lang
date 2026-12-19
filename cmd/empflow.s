@@ -38,7 +38,11 @@ start:
     call .unsigned
     jc .usage
     lea rcx, [rax-1]
+    .ifdef EMP_FOLD
+    cmp rcx, 243
+    .else
     cmp rcx, 109
+    .endif
     ja .usage
     mov [rbx+Chunk], rax
     mov rsi, [r13+32]
@@ -88,7 +92,11 @@ start:
     test eax, eax
     jz .endCheck
     mov ecx, [r12+Chunk]
+    .ifdef EMP_FOLD
+    shl ecx, 8             # 256 chunks, at most 62464 bytes
+    .else
     shl ecx, 9             # 512 chunks, at most 56320 bytes
+    .endif
     cmp eax, ecx
     cmova eax, ecx
     lea r14, [rip+buffer]
@@ -119,7 +127,12 @@ start:
     cmova eax, [r12+Chunk]
     mov ecx, eax
     mov rsi, r14
+    .ifdef EMP_FOLD
+    mov edi, [r12+StateSize]
+    lea rdi, [r12+rdi+First+520]
+    .else
     lea rdi, [r12+First+546]
+    .endif
     rep movsb
     mov r14, rsi
     call .flow_push
@@ -167,6 +180,14 @@ start:
     literal .leftKey
     mov rax, [rbx+Left]
     call .Ldecimal
+    .ifdef EMP_FOLD
+    literal .foldValue
+    cmp dword ptr [rbx+Phase], 6
+    jne .noScalar
+    mov rax, [rbx+Second+16]
+    call .Ldecimal
+.noScalar:
+    .endif
     literal .dataKey
     mov r15d, 1
     cmp dword ptr [rbx+Phase], 6
@@ -174,7 +195,11 @@ start:
     xor r15d, r15d
     lea rsi, [rbx+Second+512]
     lea r8, [rip+.Lhex]
+    .ifdef EMP_FOLD
+    mov ecx, [rbx+StateSize]
+    .else
     mov ecx, 32
+    .endif
 .hex:
     movzx edx, byte ptr [rsi]
     mov eax, edx
@@ -269,6 +294,17 @@ start:
 .set .Llen_.leftKey, .-.leftKey
 .dataKey: .ascii "\",\"output\":\""
 .set .Llen_.dataKey, .-.dataKey
+.ifdef EMP_FOLD
+.foldValue: .ascii "\",\"value\":\""
+.set .Llen_.foldValue, .-.foldValue
+.message: .ascii "empfold: failed to read or close a bounded disk file\n"
+.set .messageSize, .-.message
+.guide:
+    .ascii "Emperor record adapter   Windows x64\n"
+    .ascii "empfold UPDATE.emp FINISH.emp FILE RECORD_BYTES TOTAL_STEPS\n"
+    .ascii "Use fixed records (1..244 bytes) and a shared unsigned 64-bit step limit.\n"
+    .ascii "See cmd/empfold.md for the state contract. Only exit 0 publishes a result.\n"
+.else
 .message: .ascii "empflow: failed to read or close a bounded disk file\n"
 .set .messageSize, .-.message
 .guide:
@@ -276,6 +312,7 @@ start:
     .ascii "empflow A.emp B.emp FILE CHUNK TOTAL_STEPS\n"
     .ascii "Use decimal chunk size 1..110 and a shared unsigned 64-bit step limit.\n"
     .ascii "See cmd/empflow.md for the two-stage contract. Only exit 0 publishes output.\n"
+.endif
 .set .guideSize, .-.guide
 .balign 16
 engine:
@@ -284,8 +321,13 @@ engine:
 .balign 16
 boxes: .zero 32768
 context: .zero 128
+.ifdef EMP_FOLD
+buffer: .zero 62464
+record: .zero 1024
+.else
 buffer: .zero 56320
 record: .zero 768
+.endif
 size: .zero 8
 argc: .zero 4
 transferred: .zero 4

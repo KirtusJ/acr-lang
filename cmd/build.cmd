@@ -19,4 +19,7 @@ out\empdev.exe --help || exit /b 1
 "%CLANG%" -target x86_64-pc-windows-msvc -c cmd/empflow.s -o out/empflow.obj || exit /b 1
 "%LLD%" -flavor link /machine:x64 /nodefaultlib /subsystem:console /entry:start /timestamp:0 /out:out/empflow.exe out/empflow.obj out/kernel32.lib out/shell32.lib || exit /b 1
 out\empflow.exe --help || exit /b 1
+"%CLANG%" -target x86_64-pc-windows-msvc -c cmd/empfold.s -o out/empfold.obj || exit /b 1
+"%LLD%" -flavor link /machine:x64 /nodefaultlib /subsystem:console /entry:start /timestamp:0 /out:out/empfold.exe out/empfold.obj out/kernel32.lib out/shell32.lib || exit /b 1
+out\empfold.exe --help || exit /b 1
 exit /b 0

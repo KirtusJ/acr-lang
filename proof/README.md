@@ -38,6 +38,10 @@ The object checked by Lean is a literal 72-byte list. The supported decoder chec
 
 The independent statement uses the model's encoders and evaluator. An error in their meaning could survive both checks. Lean replays safe total declarations using the **same kernel** and standard imports. The loader, elaborator, import path, toolchain, filesystem, reviewer interpretation and link between abstract execution and native execution still matter. Never feed an untrusted Lean object to this procedure. See [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) and [the replay implementation](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/Replay.lean).
 
+## Fixed-width input
+
+[Fold](Fold.lean) treats a single owner processing a sequence of batches. It proves arithmetic facts about batch size and number of calls, balance of unused and spent credit, count conservation on completion and veto of a rejected transition. The model starts after the two interface probes and takes acceptance as an input. The [proof driver](../tests/fold_proof.py) also requires three erroneous changes to fail. See the [driver contract](../cmd/empfold.md) for obligations left to the implementation.
+
 ## Other proof scopes
 
 - [Bounds](Bounds.lean) checks address inequalities. [Control](Control.lean) bounds charges in an abstract control tree.

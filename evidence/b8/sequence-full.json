@@ -1,0 +1,10 @@
+{
+  "full": true,
+  "images": [
+    "089dcd089c769dcc89be5cfb989848313d9c50df82d3fdc71678271059c29b69",
+    "5fc6e8a51db4bfafd258a03886c328a80be48c2ca08b503513804560f78b78ee"
+  ],
+  "requests": 68703,
+  "rejections": 15454,
+  "digest": "845efa71fb01ea0793479bb9ea53fa7424e97a52d15d4ac3f2cea44f289ccabf"
+}

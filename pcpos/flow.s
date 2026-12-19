@@ -1,6 +1,11 @@
-# PCP-OS test driver. The same adapter runs in empflow.exe.
+# PCP-OS test driver shared by the streaming and fixed-record adapters.
 # Trusted fixtures encode a byte string and repeat count, plus two images.
 .intel_syntax noprefix
+.ifdef EMP_FOLD
+.set .Lreport_bytes, 328
+.else
+.set .Lreport_bytes, 288
+.endif
 .text
 .globl _start
 _start:
@@ -16,7 +21,7 @@ _start:
     cmp rax, 32
     jb .error
     lea rdi, [rip+boxes]
-    mov ecx, (32768+288)/8
+    mov ecx, (32768+.Lreport_bytes)/8
     xor eax, eax
     rep stosq
     mov eax, [r15]
@@ -29,7 +34,11 @@ _start:
     mov [r12+Left], rax
     mov eax, [r15+16]
     dec eax
+    .ifdef EMP_FOLD
+    cmp eax, 243
+    .else
     cmp eax, 109
+    .endif
     ja .error
     inc eax
     mov [r12+Chunk], eax
@@ -63,7 +72,12 @@ _start:
     cmp [r12+Bytes], rax
     cmovb eax, [r12+Bytes]
     mov ecx, eax
+    .ifdef EMP_FOLD
+    mov edi, [r12+StateSize]
+    lea rdi, [r12+rdi+First+520]
+    .else
     lea rdi, [r12+First+546]
+    .endif
     test ecx, ecx
     jz .send
 .copy:
@@ -80,6 +94,24 @@ _start:
     test eax, eax
     jz .chunk
 .report:
+    .ifdef EMP_FOLD
+    mov ecx, [r12+StateSize]
+    # Exclude adapter scratch before publishing diagnostic fields.
+    lea rdi, [r12+Pending]
+    mov edx, eax
+    xor eax, eax
+    mov [rdi], rax
+    mov [rdi+8], rax
+    mov [rdi+16], rax
+    mov [rdi+24], rax
+    cmp edx, 6
+    jne .print
+    mov rax, [r12+Second+16]
+    mov [r12+72], rax
+    lea rdi, [r12+80]
+    lea rsi, [r12+Second+512]
+    rep movsb
+    .else
     mov dword ptr [r12+Pending], 0
     cmp eax, 6
     jne .print
@@ -87,6 +119,7 @@ _start:
     lea rsi, [r12+Second+512]
     mov ecx, 4
     rep movsq
+    .endif
 .print:
     mov rbx, r12
     lea r14, [rip+digits]
@@ -98,13 +131,21 @@ engine:
 digits:
     .ascii "0123456789abcdef"
 rows:
+    .ifdef EMP_FOLD
+    .incbin "out/fold.rows"
+    .else
     .incbin "out/flow.rows"
+    .endif
 endrows:
 .data
+    .ifdef EMP_FOLD
+line: .ascii "EMP FOLD "
+    .else
 line: .ascii "EMP FLOW "
-payload: .zero 576
+    .endif
+payload: .zero 2*.Lreport_bytes
 .byte 10
 endline:
 .balign 16
 boxes: .zero 32768
-context: .zero 288
+context: .zero .Lreport_bytes

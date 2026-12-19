@@ -10,6 +10,10 @@ This gives a bound on fetched Emperor cells and invocations. Even a stream of ma
 
 At a stage boundary identify the input snapshot, exact length, invocation, successor state and owner of effects. A retry is safe only with an appropriate idempotence or deduplication contract. A cancellation request alone cannot establish that a previous write has released its buffer. If output is staged until a final check, include its storage and failure policy. If output is visible incrementally, specify the committed prefix.
 
+## Fixed-width record example
+
+The [file driver](../cmd/empfold.md) reserves two probes, one call per nonempty batch and one final call. A single owner controls the buffers, compares the record count in the state with the scalar reply and checks the file boundary. Only a complete job yields a result. [Two sequences](../examples/sequence/README.md) can have the same state. A consumer that needs provenance must obtain it separately.
+
 ## Current limits
 
 The present instruction count, fixed scratch area, bounded control, x86-64 entry interface and fixed mailbox each constrain different workloads. Larger applications also need inspectable interfaces, data provenance, backpressure, resource admission, reproducible tests, versioning and a way to diagnose the failing stage. Splitting a large computation into calls can merely move these obligations to the caller.
