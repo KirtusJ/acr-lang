@@ -1,6 +1,6 @@
 # Review and reproduction
 
-[Parent ACR](parent.md) defines seven questions. Approval for a safety-critical deployment remains open. Each baseline records the scope tested, relevant failures and the parts still trusted.
+[Parent ACR](parent.md) defines seven questions. The [scaling review](scale.md) describes obligations beyond a single call. Approval for a safety-critical deployment remains open. Each baseline records the scope tested, relevant failures and the parts still trusted.
 
 | Baseline | Question | Evidence |
 |---|---|---|

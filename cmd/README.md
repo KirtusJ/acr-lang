@@ -2,6 +2,8 @@
 
 The command is a native launcher for one local program at a time. It opens the named disk file for reading, supplies the bytes and optional input to the linked engine, and writes the result. There is no Python, runtime DLL from this project, source compiler or downloaded code on this path.
 
+For programs that build other images or interpret source data, see the [development adapter](empdev.md).
+
 ## Build
 
 Run `.\cmd\build.cmd` from a trusted checkout. It uses Clang's assembler and LLD, tested with LLVM 15.0.1. Set the environment variables CLANG and LLD to full executable paths if they are absent from PATH. The two definition files name operating-system imports. They require no SDK libraries. A failed build invalidates any old output still present. Build in a fresh directory for verification.

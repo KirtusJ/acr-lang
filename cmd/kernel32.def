@@ -9,4 +9,5 @@ EXPORTS
   ReadFile
   CloseHandle
   WriteFile
+  FlushFileBuffers
   ExitProcess
