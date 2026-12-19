@@ -3,8 +3,10 @@
 Can an initial state learned from one document reduce the encoded size of a
 different one after discarding the donor's text, match index and hash slots?
 RoBird transfers only the [estimator and mixer words](FORMAT.md). It keeps
-learning after the transfer. This design separates use of the explicit match
-buffer from learned initialization. The learned words can retain local patterns.
+learning after the transfer. This design excludes the donor's explicit match buffer from
+learned initialization. The learned words can retain local patterns.
+
+[Filtered samples](measurements/filtered.json) · [Contiguous samples](measurements/contiguous.json) · [Shuffled controls](measurements/controls.json) · [Bit replay](measurements/bits.json) · [Guest record](measurements/pcpos.json)
 
 ## Controlled prefixes
 
@@ -40,6 +42,54 @@ across joins. This removes some boilerplate and creates artificial seams. Common
 shorter strings remain. The noise result shows a cost of initialization on one
 mismatched input. Nothing here establishes semantic generalization.
 
+## Contiguous blocks
+
+A second experiment avoids stitching. The donors are the first 65,536 bytes of
+enwik8 and the first 65,536 bytes of the [ZPAQ 7.15](https://mattmahoney.net/dc/zpaq.html)
+source file `libzpaq.cpp`. The latter is read as bytes only. Each source contributes
+ten non-overlapping, contiguous 16 KiB targets. Wikipedia offsets are 5,000,000
+plus 10,000,000 times the zero-based index. C++ offsets span 65,536 through
+256,481 at uniform spacing rounded down. The first C++ target immediately follows
+its donor. Natural repeated substrings remain in these inputs.
+
+| Target | Cold | Wikipedia prior | C++ prior | Shuffled Wikipedia | Shuffled C++ |
+|---|---:|---:|---:|---:|---:|
+| Wikipedia | 54,102 | 52,798 | 53,765 | 54,307 | 54,620 |
+| C++ | 38,079 | 37,469 | 37,385 | 38,938 | 38,583 |
+
+Numbers are summed frame lengths in bytes. The hosts agreed on both priors and the
+60 cold and ordered cases, including every encoded and decoded file. Shuffled
+columns use the Rust twin only.
+The matching prior beat cold encoding on all 20 blocks. The median saving was
+132 bytes for Wikipedia and 67 for C++. The matching prior also beat the other
+prior in all ten Wikipedia cases, with a median advantage of 99.5 bytes.
+For C++ it won seven, tied one and lost two, with a median advantage of **two
+bytes**. That weak second result does not justify treating a domain label as a
+reliable rule for choosing a prior.
+
+Using the Wikipedia prior throughout costs 90,267 framed bytes versus 92,181
+cold. Matching both domains costs 90,183. The second prior buys 84 bytes of
+frame savings and costs another 46,108 bytes to distribute. Even the single
+prior does not pay for itself here. Each domain has only one donor and one source.
+These are descriptive paired differences. Overlap of vocabulary, recurring file
+structure and repeated code can all contribute. The experiment does not establish
+a population success rate or a general theory of specialization.
+
+## Interpretation of continuation
+
+The [separate twin experiment](https://github.com/KirtusJ/emperor-lang/blob/b5b6d190af777856c6d2f79bde62b0012f65f67f/lm/twin.rs)
+uses a different boundary. Its warm arm keeps the donor's history and current
+context. Frozen still advances match memory. Small clears slots and match
+entries, but keeps rolling context, position, previously resolved addresses
+and both refinement tables. It measures a different object from an RBP1 restart.
+
+A control at 11/10 with an empty donor tested the bytes
+`flight flight flight. a bird in the hand. ` repeated 16 times, including the
+space after the final period. Clearing slots after resolving them, as in small,
+and starting a fresh model with only the same estimator, mixer and refinement
+words both produced 37-byte payloads. The payloads first differed at zero-based
+offset eight. Comparing lengths alone would miss that difference.
+
 ## Reproduction
 
 Run from the repository root after the [build](README.md#run-it).
@@ -48,11 +98,28 @@ The JSON includes hashes of the derived samples and priors.
 
 ```sh
 python -O lm/transfer.py /data/enwik8 out/twin --host out/host --images out/images
+python -O lm/transfer.py /data/enwik8 out/twin --cpp /data/libzpaq.cpp --host out/host --images out/images
+python -O lm/transfer.py /data/enwik8 out/twin --cpp /data/libzpaq.cpp --shuffled
 ```
 
 Use the Windows executable names on Windows. Set `EMPEROR_SO` to the absolute library path
 if the engine is installed outside `out/`. Omitting both engine arguments runs only
 the Rust twin. See [the measurement record](RESULTS.md) for the cold full-file benchmark.
+
+## Bit-level replay
+
+[The checker](check_bits.py) uses the unmodified bit image. For the inclusive
+pre-step range [L,H], write D = H − L and q = floor(D / 4096). The predictor
+chooses an integer p between 1 and 4095. It splits at L + qp. If k bytes were
+emitted, divide the observed post-step **width** by 256^k to undo normalization.
+The result must be qp + 1 for a one bit or D − qp for a zero bit.
+
+When q is positive, the observed width and input bit determine p uniquely. When
+q is zero, every p selects the same cut. The checker also replays both range
+endpoints and every emitted byte from the twin trace, and rejects a purposely
+changed first probability. The two runs used the same 4,096 input bytes.
+All 65,536 transitions matched. One cold transition could not identify p.
+The other 65,535 inferred values matched. This only exercises those traces.
 
 ## PCP-OS fixture
 

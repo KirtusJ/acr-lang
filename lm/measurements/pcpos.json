@@ -1,0 +1,19 @@
+{
+  "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "serial_sha256": "415b40b13487b52692193ae718af37a698f2f8c7ace325a85bf2f269743763a2",
+  "responses": [
+    "ROBIRD 8edcbeca98d631b956fe5ebbf6ef93a17c67a3128be030180da02eb4f0d369be2e564e13afdca224"
+  ],
+  "application_exit": 0,
+  "emulator_exit": 0,
+  "network": false,
+  "elf": "a31379343228b493824f8fd278b627c9ebcc5777b39e778dc849ef1b0ad6af09",
+  "payload_bytes": 40,
+  "calls": 9222,
+  "matched_prior_words": 23050,
+  "trained_bytes": 256,
+  "decoded_bytes": 256
+}

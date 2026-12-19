@@ -127,6 +127,9 @@ when used alone.
 
 ## Independent reproduction and interpretation
 
+Windows measurements used a local Windows SDK and Rust/LLD startup adapter.
+Timings are machine-specific and no full neural training run was repeated.
+
 On Windows x64, a separate build of the original Rust twin reproduced **19,359,208**
 bytes for all 100,000,000 [enwik8](https://www.mattmahoney.net/dc/textdata.html) bytes
 at `slots=26 mt=24`. All ten intermediate counts, the word count and the final fingerprint
@@ -156,7 +159,9 @@ and two fresh archives. Both commands used a single thread. See the
 The local default result differs by two bytes from the earlier 19,625,015.
 The twin stream is smaller than either default result and **274,610 bytes larger**
 than the single-block archive. Both methods use level 5. The block exponent changes
-from 6 to 7. Archive metadata and RoBird framing differ. These file sizes establish
+from 6 to 7. Extracting the single-block archive recovered the original bytes
+(SHA-256 `2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8`).
+Archive metadata and RoBird framing differ. These file sizes establish
 neither a ranking across methods nor a speed comparison.
 
 ### Neural reference

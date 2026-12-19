@@ -55,6 +55,7 @@ impl Prior {
     }
 
     fn header(&self, logs: (u32,u32)) -> Vec<u8> {
+        layout(logs.0, logs.1);
         let mut h = MAGIC.to_vec();
         h.extend_from_slice(&[logs.0 as u8, logs.1 as u8, 0, 0]);
         h.extend_from_slice(&self.id.to_le_bytes());
@@ -64,6 +65,7 @@ impl Prior {
 
 /// Raw frames stay byte-identical. A conditioned frame requires the same prior and target layout.
 pub fn frame(plain: &[u8], payload: &[u8], prior: Option<&Prior>, logs: (u32,u32)) -> Vec<u8> {
+    assert!(plain.len() <= LIMIT, "input exceeds limit");
     let mut h = Vec::new();
     if let Some(p) = prior {
         h = p.header(logs);
@@ -86,7 +88,7 @@ pub fn unframe<'a>(data: &'a [u8], prior: Option<&Prior>, logs: (u32,u32), limit
         (data, None)
     };
     let n = word(raw) as usize;
-    assert!(n <= limit, "decoded length exceeds limit");
+    assert!(n <= limit && n <= LIMIT, "decoded length exceeds limit");
     (n, &raw[4..], check)
 }
 

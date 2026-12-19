@@ -46,6 +46,7 @@ cold operation. Generated samples can contain arbitrary bytes.
 ../out/twin c FORMAT.md ../out/twin.rbc slots=15 mt=14 prior=../out/bird.rbp
 python host.py d ../out/twin.rbc ../out/check slots=15 mt=14 prior=../out/bird.rbp
 python -O check.py --bin ../out --full
+python -O check_bits.py ../out/twin
 ```
 
 [The Rust twin](twin.rs) implements the predictor directly. [The Python reference host](host.py)
@@ -53,6 +54,8 @@ drives the same Emperor images as [the native host](host.rs) and independently h
 Always specify table exponents when comparing them. The default twin uses 22/22 and the Python host
 uses 16/16. [Tests](check.py) compare exact outputs, final word fingerprints on the two Rust paths,
 bad-input rejection and sampling. The fingerprints do not prove equality of all intermediate states.
+[Bit replay](check_bits.py) checks the range transition after every bit, including
+steps where integer rounding hides the predictor probability.
 
 ## Model
 

@@ -1,0 +1,233 @@
+{
+  "logs": [
+    15,
+    14
+  ],
+  "engine": false,
+  "sha256": {
+    "wiki": "05fc5f44993ef0557959db76bf47e45badb2dd9c69d93ce08911935b5e52bf40",
+    "code": "09fcb32a059047a66e901749ee5de1b0dd23140448f05f7d8f73e798012a860e",
+    "wiki_shuffled": "56adb36032120c35e5ab575d12de3f8d960fd933e126c410dad2645e74bf2e6f",
+    "code_shuffled": "fc94dfeb507d15d2cce9dd027402d377ea0f047b936d006ea50344363b519d85",
+    "wiki-0": "ec2ec3916e67d6598120c3dbd3c404896f4e7f3768aab8b72649a5e90bbb2d23",
+    "code-0": "92eee445139089f7c65d62c7e34b25ef6cf4d6097df52a19d6629557d744b38f",
+    "wiki-1": "3465ff8440116f1f297ad896d48cda9d430d5b512f1043f2165d7dbfe5025271",
+    "code-1": "af8e6b611b290082ad232284b15a331a120946d75b64fba64487e5c4f69f7943",
+    "wiki-2": "a062b5ad64a9825cfc1153b9d490e0c3bdca76e4971afe565cb9ac9860252c77",
+    "code-2": "7d86c10ee7bfecc7c7127d70907f468ebe9f2bb71e6d36a5a8b01d18e7effef9",
+    "wiki-3": "3e5ca472f8b148eb7536030c8474f2c44d3a224f27bd48893f87eef1dcbe83af",
+    "code-3": "b14d36860d0a672f94b9325484675325f67cd1a00170f0bb01b1b3a88c14ecfb",
+    "wiki-4": "c9ef803e16fc754d3feeea13d25191277230ec20f0b81deccdce1bbf346edcab",
+    "code-4": "cec0d609f9ddc1abd35135176bdce07be66bf211b881ac3c1361484495a4cbaa",
+    "wiki-5": "75f1795696982268fcda74289b4f856bb993384820ef9682b50338d89d00308b",
+    "code-5": "d3e7b3c95999d05093e6057bf5be0edb6bad5e44f6eee97ef82bc60ecae80706",
+    "wiki-6": "ffbc0f9336ab5dd383d788df93a6a309f5c3f83c7f86f91641d76ecab243e57c",
+    "code-6": "1d5832ee6447ee15d7ab799330cedc70de9e07d15dcd04c2e5b92894615a1c84",
+    "wiki-7": "be7a424418e0596e83d1dbaab93c4c27ce22db59c8f8c5916e51eeea2e91fffa",
+    "code-7": "e421560120e4087c4c7e358db03ba2a7174a2c5bae8c48fcaded7b93385a70c7",
+    "wiki-8": "9cd0fe0ca1814fbbf47338098ca2d89a9d3bdb919873a3af3ac689b8aeb543ee",
+    "code-8": "9693ea3cd08b72fae70086e7efab2464bf8d2d1cbb21a0623b1a5ea4528f1f45",
+    "wiki-9": "2075f51028e7e8d002d0177ed9050587118a968406490163ef8ad4fdaad23ae0",
+    "code-9": "3846402941aeaa0be430ddf8ddde5be483277e9da90d4310b3c7aa25bb8107b4"
+  },
+  "priors": {
+    "wiki": {
+      "bytes": 46108,
+      "sha256": "74db6221b4baa465fef6866fbf244276fa86d52312675de6774408ee919fecb6"
+    },
+    "code": {
+      "bytes": 46108,
+      "sha256": "48d4029c89185cd725da3b8ecfc65ecb893e5064086414935b56c4848230a950"
+    },
+    "wiki_shuffled": {
+      "bytes": 46108,
+      "sha256": "43c66b570b06bfa866cfa029d326a8633572e16444a67124c9f2f755ea226411"
+    },
+    "code_shuffled": {
+      "bytes": 46108,
+      "sha256": "aa0fd5ae7048c294512a2378136d4ad7a1529a150984e2eff9946d30c1bc637c"
+    }
+  },
+  "cases": [
+    {
+      "target": "wiki-0",
+      "n": 16384,
+      "cold": 3522,
+      "wiki": 3408,
+      "code": 3456,
+      "wiki_shuffled": 3538,
+      "code_shuffled": 3555
+    },
+    {
+      "target": "code-0",
+      "n": 16384,
+      "cold": 3697,
+      "wiki": 3633,
+      "code": 3639,
+      "wiki_shuffled": 3757,
+      "code_shuffled": 3736
+    },
+    {
+      "target": "wiki-1",
+      "n": 16384,
+      "cold": 5855,
+      "wiki": 5726,
+      "code": 5830,
+      "wiki_shuffled": 5865,
+      "code_shuffled": 5902
+    },
+    {
+      "target": "code-1",
+      "n": 16384,
+      "cold": 4258,
+      "wiki": 4197,
+      "code": 4170,
+      "wiki_shuffled": 4373,
+      "code_shuffled": 4338
+    },
+    {
+      "target": "wiki-2",
+      "n": 16384,
+      "cold": 5680,
+      "wiki": 5558,
+      "code": 5671,
+      "wiki_shuffled": 5699,
+      "code_shuffled": 5742
+    },
+    {
+      "target": "code-2",
+      "n": 16384,
+      "cold": 4582,
+      "wiki": 4504,
+      "code": 4493,
+      "wiki_shuffled": 4673,
+      "code_shuffled": 4628
+    },
+    {
+      "target": "wiki-3",
+      "n": 16384,
+      "cold": 5603,
+      "wiki": 5453,
+      "code": 5552,
+      "wiki_shuffled": 5614,
+      "code_shuffled": 5654
+    },
+    {
+      "target": "code-3",
+      "n": 16384,
+      "cold": 3436,
+      "wiki": 3364,
+      "code": 3344,
+      "wiki_shuffled": 3505,
+      "code_shuffled": 3459
+    },
+    {
+      "target": "wiki-4",
+      "n": 16384,
+      "cold": 6145,
+      "wiki": 6010,
+      "code": 6123,
+      "wiki_shuffled": 6147,
+      "code_shuffled": 6192
+    },
+    {
+      "target": "code-4",
+      "n": 16384,
+      "cold": 3418,
+      "wiki": 3360,
+      "code": 3359,
+      "wiki_shuffled": 3482,
+      "code_shuffled": 3451
+    },
+    {
+      "target": "wiki-5",
+      "n": 16384,
+      "cold": 5403,
+      "wiki": 5291,
+      "code": 5387,
+      "wiki_shuffled": 5439,
+      "code_shuffled": 5467
+    },
+    {
+      "target": "code-5",
+      "n": 16384,
+      "cold": 4064,
+      "wiki": 4007,
+      "code": 3965,
+      "wiki_shuffled": 4171,
+      "code_shuffled": 4120
+    },
+    {
+      "target": "wiki-6",
+      "n": 16384,
+      "cold": 5641,
+      "wiki": 5491,
+      "code": 5582,
+      "wiki_shuffled": 5647,
+      "code_shuffled": 5667
+    },
+    {
+      "target": "code-6",
+      "n": 16384,
+      "cold": 3075,
+      "wiki": 3033,
+      "code": 3032,
+      "wiki_shuffled": 3170,
+      "code_shuffled": 3135
+    },
+    {
+      "target": "wiki-7",
+      "n": 16384,
+      "cold": 5331,
+      "wiki": 5219,
+      "code": 5309,
+      "wiki_shuffled": 5376,
+      "code_shuffled": 5403
+    },
+    {
+      "target": "code-7",
+      "n": 16384,
+      "cold": 3215,
+      "wiki": 3168,
+      "code": 3183,
+      "wiki_shuffled": 3287,
+      "code_shuffled": 3260
+    },
+    {
+      "target": "wiki-8",
+      "n": 16384,
+      "cold": 5605,
+      "wiki": 5467,
+      "code": 5567,
+      "wiki_shuffled": 5636,
+      "code_shuffled": 5666
+    },
+    {
+      "target": "code-8",
+      "n": 16384,
+      "cold": 4092,
+      "wiki": 4027,
+      "code": 4027,
+      "wiki_shuffled": 4186,
+      "code_shuffled": 4158
+    },
+    {
+      "target": "wiki-9",
+      "n": 16384,
+      "cold": 5317,
+      "wiki": 5175,
+      "code": 5288,
+      "wiki_shuffled": 5346,
+      "code_shuffled": 5372
+    },
+    {
+      "target": "code-9",
+      "n": 16384,
+      "cold": 4242,
+      "wiki": 4176,
+      "code": 4173,
+      "wiki_shuffled": 4334,
+      "code_shuffled": 4298
+    }
+  ]
+}

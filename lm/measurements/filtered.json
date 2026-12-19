@@ -1,0 +1,89 @@
+{
+  "logs": [
+    15,
+    14
+  ],
+  "engine": true,
+  "sha256": {
+    "ordered": "05fc5f44993ef0557959db76bf47e45badb2dd9c69d93ce08911935b5e52bf40",
+    "shuffled": "56adb36032120c35e5ab575d12de3f8d960fd933e126c410dad2645e74bf2e6f",
+    "wiki": "5c26ace77d8092478e602ee33ccef2f4f15be45d346fb9dc49b77609d1d71cec",
+    "python": "b5e6013559a5c5e636ec796ca289cc46785037df2e04d665e62f2328909c53cd",
+    "noise": "b6f207e88a636afbb046bc32b7f50379ae9b1f14c38a223005d4b71caec1a386"
+  },
+  "priors": {
+    "ordered": {
+      "bytes": 46108,
+      "sha256": "74db6221b4baa465fef6866fbf244276fa86d52312675de6774408ee919fecb6"
+    },
+    "shuffled": {
+      "bytes": 46108,
+      "sha256": "43c66b570b06bfa866cfa029d326a8633572e16444a67124c9f2f755ea226411"
+    }
+  },
+  "cases": [
+    {
+      "target": "wiki",
+      "n": 1024,
+      "cold": 537,
+      "ordered": 512,
+      "shuffled": 531
+    },
+    {
+      "target": "wiki",
+      "n": 4096,
+      "cold": 1715,
+      "ordered": 1635,
+      "shuffled": 1706
+    },
+    {
+      "target": "wiki",
+      "n": 16384,
+      "cold": 5898,
+      "ordered": 5750,
+      "shuffled": 5909
+    },
+    {
+      "target": "python",
+      "n": 1024,
+      "cold": 615,
+      "ordered": 593,
+      "shuffled": 613
+    },
+    {
+      "target": "python",
+      "n": 4096,
+      "cold": 1524,
+      "ordered": 1481,
+      "shuffled": 1546
+    },
+    {
+      "target": "python",
+      "n": 16384,
+      "cold": 3973,
+      "ordered": 3901,
+      "shuffled": 4054
+    },
+    {
+      "target": "noise",
+      "n": 1024,
+      "cold": 1042,
+      "ordered": 1078,
+      "shuffled": 1076
+    },
+    {
+      "target": "noise",
+      "n": 4096,
+      "cold": 4130,
+      "ordered": 4180,
+      "shuffled": 4186
+    },
+    {
+      "target": "noise",
+      "n": 16384,
+      "cold": 16456,
+      "ordered": 16518,
+      "shuffled": 16531
+    }
+  ]
+}

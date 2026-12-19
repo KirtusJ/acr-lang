@@ -1,0 +1,18 @@
+[
+  {
+    "prior": false,
+    "bits": 32768,
+    "determined": 32767,
+    "blind": 1,
+    "twin_log_loss": 17197.65505323651,
+    "payload_bytes": 2154
+  },
+  {
+    "prior": true,
+    "bits": 32768,
+    "determined": 32768,
+    "blind": 0,
+    "twin_log_loss": 17067.845359054616,
+    "payload_bytes": 2137
+  }
+]

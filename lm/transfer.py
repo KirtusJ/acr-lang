@@ -56,12 +56,19 @@ def main():
     ap.add_argument("--host", type=Path)
     ap.add_argument("--images", type=Path, help="gen.py 15 14 DIR")
     ap.add_argument("--cpp", type=Path, help="contiguous matrix using ZPAQ 7.15 libzpaq.cpp")
+    ap.add_argument("--shuffled", action="store_true", help="add two permuted donors to the matrix")
     args = ap.parse_args()
+    require(not args.shuffled or args.cpp, "--shuffled requires --cpp")
     require(bool(args.host) == bool(args.images), "supply host and images together")
     with args.corpus.open("rb") as f:
         require(hashlib.file_digest(f, "sha1").hexdigest() == "57b8363b814821dc9d47aa4d41f58733519076b2", "enwik8")
     if args.cpp:
         donors, targets = matrix(args.corpus, args.cpp)
+        if args.shuffled:
+            for label, data in list(donors.items()):
+                scrambled = bytearray(data)
+                random.Random(781).shuffle(scrambled)
+                donors[label + "_shuffled"] = bytes(scrambled)
     else:
         with args.corpus.open("rb") as f:
             f.seek(0)
