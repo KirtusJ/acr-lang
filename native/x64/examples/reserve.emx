@@ -1,0 +1,9 @@
+# Clear the lowest set bit of rcx. A zero mask stays zero.
+movabs r10, 0x1
+mov rax, rcx
+cmp rax, r10
+cmovb r10, rax
+sub rax, r10
+jc overflow
+and rax, rcx
+commit

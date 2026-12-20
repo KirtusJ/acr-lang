@@ -62,7 +62,9 @@ efi_entry:
     hlt
     jmp .Lstopped
 
+.ifndef EXTERNAL_CYCLE
 .include "kernel/cycle.inc"
+.endif
 .data
 .balign 8
 map_size: .quad 0

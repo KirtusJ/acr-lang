@@ -1,0 +1,29 @@
+{
+  "code": {
+    "credit": "8ccceece6fe61131c3851d306a2470c38e6b5458b475860704ffc63f2d161170",
+    "reserve": "6ff55cbfd2f5960d3c43f5efc052f3ed4bc120a7a90dfd59d829eea6a765f6c5",
+    "sum": "72566130d1afca227446b5f3ba5ba79e761fb7002debfc54b0f140d2a64ba188"
+  },
+  "elf": "3a6a2a0da7d09cf7b07130957bad0251701a309a77d7061112c3377fc21410a8",
+  "efi": "3f0612d19d9e0136c9f2610e8bf1306aea1905a4ba399141e0f98cab018dc16a",
+  "wrong_expected_answer": true,
+  "pcpos": {
+    "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "serial_sha256": "c423c595492d183cb7f78edbea453645343fe7736483dcd0d74cf848d82c4e83",
+    "trace": "EMX ef.......",
+    "application_exit": 1,
+    "emulator_exit": 0,
+    "network": false
+  },
+  "uefi": {
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "template": "ed96de34e0c58336a1f6b4b737f47e8b04edf3efd545e4e6d0558d0a88997968",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "emulator_exit": 35,
+    "network": false,
+    "trace": "XEMX ef.......\n"
+  }
+}

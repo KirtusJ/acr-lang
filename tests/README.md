@@ -1,5 +1,7 @@
 # Verification guide
 
+The [native x86-64 checks](../native/x64/verification.md) cover emitted instructions and the link boundary. The engine checks below apply to the existing binary profiles.
+
 Run the examples from the repository root in a fresh checkout. Use trusted build tools. A local build can exercise the engine and compare recorded replies without a network or an installed guest.
 
 For numerical work, use the comparison, fault injection and Lean checks for [exact accumulation](../mathematics/README.md#verification) and [single rounding](../mathematics/round32.md#verification-and-limits).

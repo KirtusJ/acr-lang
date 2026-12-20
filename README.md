@@ -5,12 +5,14 @@
   </picture>
 </h1>
 
-<p align="center">A machine-first binary programming language for bounded computation and AI integration.</p>
+<p align="center">Checked x86-64 assembly for bounded integer functions.</p>
 
 <p align="center">
-  <a href="docs/quickstart.md">Quick start</a> ·
+  <a href="native/x64/README.md">Native quick start</a> ·
+  <a href="native/x64/contract.md">Instruction contract</a> ·
+  <a href="docs/quickstart.md">Core quick start</a> ·
   <a href="docs/README.md">Documentation</a> ·
-  <a href="scripting/README.md">Scripting</a> ·
+  <a href="scripting/README.md">Host interfaces</a> ·
   <a href="apps/folio/README.md">Folio PDF</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
@@ -24,11 +26,22 @@
   <a href="tests/README.md">Verification</a>
 </p>
 
-**Emperor** is designed for software and AI systems that generate, inspect and execute compact binary programs. The [AI interface](ai/README.md) takes instruction bytes from a model. The caller sets the task, permissions and limits, checks the produced image and verifies the result. [Two working examples](ai/submissions/) run offline. No model service is needed to execute Emperor.
+**[Emperor x86-64](native/x64/README.md)** is an experimental assembly language. The assembler produces raw machine instructions or a linkable Windows object. A separate checker enforces a small instruction set, register initialization, checked arithmetic and fixed exits. Existing languages handle scripting and applications can call the resulting functions directly.
+
+```powershell
+.\native\x64\build.cmd
+.\out\emx.exe object credit native\x64\examples\credit.emx out\credit.obj
+```
+
+Use Windows x64 with Clang and LLD on PATH and a fresh output name. The [first three functions](native/x64/examples/) cover unsigned register arithmetic. See the [calling example](native/x64/README.md#call-it-from-an-existing-language) and [verification scope](native/x64/verification.md). The native assembler does not accept general x86 code or convert existing Emperor programs.
+
+## Existing binary programs
+
+The portable instruction profiles and applications below still use the Emperor engine. The [AI interface](ai/README.md) takes instruction bytes from a model. The caller sets the task, permissions and limits, checks the produced image and verifies the result. [Two working examples](ai/submissions/) run offline.
 
 **Emperor Core** defines two binary instruction profiles. An Emperor program is a sequence of bytes in an `.emp` file. The engine validates the whole image before running it. Each invocation has a step budget. Checked arithmetic, bounded memory and staged output make failures observable. A program can still be valid and compute the wrong answer.
 
-**Emperor scripting** binds the same binary images to files, events and devices. [Compare two Puffin checkpoints](ai/puffin/README.md) using the file runner, or [edit and print PDFs in Folio](apps/folio/README.md) with the Windows desktop host. Both use Core directly. The [scripting guide](scripting/README.md) follows one unchanged program across the boundary.
+**Host bindings** connect these binary images to files, events and devices. [Compare two Puffin checkpoints](ai/puffin/README.md) using the file runner, or [edit and print PDFs in Folio](apps/folio/README.md) with the Windows desktop host. Both use Core directly. The [binding guide](scripting/README.md) follows one unchanged program across the boundary.
 
 **Experimental.** Engine size varies by implementation and build. The x86-64 interface uses a 16 KiB caller-owned mailbox. The engine has run on Windows x64, under PCP-OS and after UEFI handoff in QEMU. No version is qualified for safety-critical deployment.
 

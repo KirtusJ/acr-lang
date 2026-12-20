@@ -76,7 +76,7 @@ def build_pair(broken, compact=False):
     return elf, efi
 
 
-def efi_boot(work, efi, broken):
+def efi_boot(work, efi, broken, *, expected=None):
     from pyfatfs.PyFat import PyFat
     from pyfatfs.PyFatFS import PyFatFS
     qemu = Path(os.getenv("ACR_QEMU", work/"tools/qemu/qemu-system-x86_64.exe"))
@@ -120,7 +120,9 @@ def efi_boot(work, efi, broken):
                     shutil.copyfile(p, OUT/(efi.stem+".fw"+x))
         trace = (wd/"trace.log").read_bytes()
         need(result.returncode == (35 if broken else 33), "unexpected QEMU exit")
-        need(trace == ("X"+(VETO if broken else GOOD)+"\n").encode(), "firmware handoff or trace")
+        if expected is None:
+            expected = VETO if broken else GOOD
+        need(trace == ("X"+expected+"\n").encode(), "firmware handoff or trace")
         return dict(firmware=digest(firmware), template=digest(template), qemu=digest(qemu),
                     emulator_exit=result.returncode, network=False, trace=trace.decode("ascii"))
 

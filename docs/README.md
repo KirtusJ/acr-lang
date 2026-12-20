@@ -1,6 +1,8 @@
 # Emperor documentation
 
-An Emperor program is a binary file. To run one, a caller supplies the program bytes, an input of exactly the declared length and a step budget. The engine checks the complete image, executes it and returns a record. A caller can use the record to distinguish invalid instructions, a computation that stopped early and a completed calculation.
+For native x86-64 functions start with the [assembler](../native/x64/README.md), [instruction contract](../native/x64/contract.md) and [verification](../native/x64/verification.md). Use an existing language for scripting and link the object or call a library.
+
+The following guides cover Emperor Core. To run an `.emp` file, a caller supplies the program bytes, an input of exactly the declared length and a step budget. The engine checks the complete image, executes it and returns a record. A caller can use the record to distinguish invalid instructions, a computation that stopped early and a completed calculation.
 
 ## Learn by running a program
 

@@ -1,4 +1,6 @@
-# Emperor scripting
+# Emperor Core host bindings
+
+This guide covers existing adapters for `.emp` and `.emps`. For new native routines, use the [x86-64 calling convention](../native/x64/README.md#call-it-from-an-existing-language) from the language that handles your scripting.
 
 **An Emperor script runs the same `.emp` bytes that Core accepts directly.** A script unit is an Emperor program bound to a role, such as updating a batch of records or handling a desktop event. The host supplies the input and step budget and calls Core with the original image. Scripting requires no translation, second interpreter or additional instruction set.
 

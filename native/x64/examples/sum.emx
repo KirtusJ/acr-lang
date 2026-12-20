@@ -1,0 +1,7 @@
+# Return the sum of three unsigned integers, or status 33.
+mov rax, rcx
+add rax, rdx
+jc overflow
+add rax, r8
+jc overflow
+commit

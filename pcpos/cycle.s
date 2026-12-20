@@ -29,4 +29,6 @@ _start:
     mov eax, 60
     syscall
     ud2
+.ifndef EXTERNAL_CYCLE
 .include "kernel/cycle.inc"
+.endif

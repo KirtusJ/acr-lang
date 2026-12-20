@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.emp binary
+*.emx text eol=lf
 *.emps binary
 *.req binary
 *.stream binary

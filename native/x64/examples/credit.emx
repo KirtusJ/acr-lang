@@ -1,0 +1,12 @@
+# rcx = balance, rdx = increment, r8 = cap
+# Reject an invalid starting balance before computing the room.
+cmp rcx, r8
+ja reject
+mov rax, r8
+sub rax, rcx
+jc overflow
+cmp rax, rdx
+cmova rax, rdx
+add rax, rcx
+jc overflow
+commit
