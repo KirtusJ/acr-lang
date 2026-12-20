@@ -17,6 +17,18 @@ With a built `emx.exe` in `out`, these commands require only the executable, the
 
 `pack` produces a ready-to-load DLL. `wrap` produces an object for an application that already has a link step. The [library format](library.md) specifies the accepted subset. A valid file may still compute the wrong value. Compare each artifact to an approved build before use.
 
+## Concurrency
+
+Use a separate result slot per concurrent invocation by default. For one jointly updated word, select the [shared profile](concurrency.md) explicitly. The caller supplies stable aligned storage, handles a lost comparison and controls the retry budget.
+
+```powershell
+.\out\emx.exe --shared check native\x64\examples\claim.bin
+.\out\emx.exe --shared pack out\shared.dll claim native\x64\examples\claim.bin
+.\out\emx.exe --shared verify out\shared.dll
+```
+
+[Run the Windows comparison](../../desktop/concurrency/README.md) or examine the [measured cost per update](../../bench/x64/concurrency.md).
+
 ## A first function
 
 [credit.emx](examples/credit.emx) accepts a balance in RCX, an increment in RDX and a ceiling in R8. An initial balance above the ceiling is invalid. Otherwise the result is the smaller of the mathematical sum and the ceiling.
@@ -89,20 +101,20 @@ if status != 0:
 print(value.value)  # 14
 ```
 
-Check input types and ranges before conversion. A foreign-function binding can truncate or wrap arguments. A nonzero status leaves the previous word **unchanged**. Never treat it as a fresh result.
+Check input types and ranges before conversion. A foreign-function binding can truncate or wrap arguments. In this private example, a nonzero status leaves the previous word **unchanged**. Never treat it as a fresh result.
 
 ## Relationship to Emperor Core
 
 | Question | Native x86-64 | Existing [Core](../../spec/README.md) |
 |---|---|---|
 | What runs? | A linked x86-64 function | An `.emp` image evaluated by an engine |
-| How is work bounded? | At most 110 bytes of forward-only body plus fixed exits | Per-invocation step budget and profile-specific checks |
-| What crosses the boundary? | Three u64 values, one output pointer and a status | A mailbox containing inputs, program and result |
+| How is work bounded? | At most 110 private or 95 shared body bytes plus fixed framing | Per-invocation step budget and profile-specific checks |
+| What crosses the boundary? | Three u64 values, one word pointer and a status | A mailbox containing inputs, program and result |
 | Who handles failure? | Caller checks status before using the output | Caller checks a result record with a diagnostic offset |
 | What is portable? | Same machine instructions on compatible x86-64 callers | Same image on conforming engines |
 
 Existing `.emp` and `.emps` programs retain their formats. The native assembler neither translates them nor accepts them as native executable files. Existing applications such as Folio still use Core. A future port to another processor would need its own encodings, ABI and independent checks.
 
-This first subset covers register arithmetic and a single result. General memory access, loops, calls, interrupts and full applications are outside it. The [warm call measurements](../../bench/x64/README.md) vary by function. Neither deployment qualification nor a general speed advantage follows.
+The native subset covers register arithmetic and one private result or conditional shared update. General memory access, loops, calls, interrupts and full applications are outside it. The [warm call measurements](../../bench/x64/README.md) vary by function. Neither deployment qualification nor a general speed advantage follows.
 
 [Instruction contract](contract.md) · [Verification and limitations](verification.md) · [Emperor](../../README.md)

@@ -10,6 +10,7 @@
 <p align="center">
   <a href="native/x64/README.md">Native quick start</a> ·
   <a href="native/x64/contract.md">Instruction contract</a> ·
+  <a href="desktop/concurrency/README.md">Concurrency on Windows</a> ·
   <a href="docs/quickstart.md">Core quick start</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="scripting/README.md">Host interfaces</a> ·
@@ -34,7 +35,9 @@
 .\out\emx.exe verify out\accounts.dll
 ```
 
-Building `emx.exe` from source takes Clang and LLD. Once built, the tool writes a [Windows DLL](native/x64/library.md) on its own. Choose a new output name. The DLL needs no Emperor runtime. See the [calling example](native/x64/README.md#call-it-from-an-existing-language), [checks](native/x64/verification.md) and [comparison with optimized C](bench/x64/README.md). The current native subset covers register arithmetic with one result.
+Building `emx.exe` from source takes Clang and LLD. Once built, the tool writes a [Windows DLL](native/x64/library.md) on its own. Choose a new output name. The DLL needs no Emperor runtime. See the [calling example](native/x64/README.md#call-it-from-an-existing-language), [checks](native/x64/verification.md) and [comparison with optimized C](bench/x64/README.md). The default contract writes one private result. The [shared contract](native/x64/concurrency.md) can conditionally replace one aligned word.
+
+The [Windows application](desktop/concurrency/README.md) compares private totals, shared updates, batching and a managed reference. The same 46-byte shared function also runs in two [offline guest fixtures](native/x64/verification.md#shared-updates). [Measurements](bench/x64/concurrency.md) separate contention from the cost of crossing the managed boundary.
 
 ## Existing binary programs
 

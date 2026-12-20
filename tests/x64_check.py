@@ -94,15 +94,15 @@ def images():
                 yield body + EXITS[:i] + bytes([v]) + EXITS[i+1:], v == expected
 
 
-def exercise(check, start, end):
+def exercise(check, start, end, candidates, minimum):
     # Invalid lengths must be rejected before accessing even the first byte.
-    for n in (*range(18), 129, 130, 0x80000000, 0xffffffff):
+    for n in (*range(minimum), 129, 130, 0x80000000, 0xffffffff):
         if check(end, n) != 1:
             raise AssertionError(("length", n))
     for n in range(129):
         if check(None, n) != 1:
             raise AssertionError(("null", n))
-    for count, (image, valid) in enumerate(images(), 1):
+    for count, (image, valid) in enumerate(candidates(), 1):
         for pointer in (start, end - len(image)):
             C.memmove(pointer, image, len(image))
             got = check(pointer, len(image))
@@ -111,7 +111,7 @@ def exercise(check, start, end):
     print("x64 verifier passed", count, "cases at both page edges plus length and null checks")
 
 
-def guarded(check):
+def guarded(check, candidates, minimum):
     # Reserve three pages. Commit only the center page as non-executable data.
     kernel = C.WinDLL("kernel32", use_last_error=True)
     alloc = kernel.VirtualAlloc
@@ -127,26 +127,26 @@ def guarded(check):
         start = base + page
         if alloc(start, page, 0x1000, 4) != start:  # MEM_COMMIT, PAGE_READWRITE
             raise C.WinError(C.get_last_error())
-        exercise(check, start, start + page)
+        exercise(check, start, start + page, candidates, minimum)
     finally:
         if not free(base, 0, 0x8000):  # MEM_RELEASE
             raise C.WinError(C.get_last_error())
 
 
-def main():
+def main(symbol="emx_check", candidates=images, minimum=len(EXITS)):
     from _ctypes import FreeLibrary
     with tempfile.TemporaryDirectory(prefix="emx") as folder:
         path = Path(folder).resolve() / "check.dll"
         subprocess.run([os.environ.get("LLD", "lld.exe"), "-flavor", "link",
                         "/dll", "/noentry", "/nodefaultlib", "/machine:x64",
-                        "/export:emx_check", f"/out:{path}", "out/emx-check.obj"],
+                        f"/export:{symbol}", f"/out:{path}", "out/emx-check.obj"],
                        cwd=ROOT, check=True)
         dll = C.WinDLL(str(path))
         try:
-            check = dll.emx_check
+            check = getattr(dll, symbol)
             check.argtypes = C.c_void_p, C.c_uint32
             check.restype = C.c_uint32
-            guarded(check)
+            guarded(check, candidates, minimum)
         finally:
             FreeLibrary(dll._handle)
 

@@ -1,6 +1,6 @@
 # Private assembler for the Windows CLI. Never jumps to input.
-# RSI scans the source, RDI writes at most 110 body bytes plus 18 terminal
-# bytes. R14 indexes pending forward branches. R15 marks the final commit.
+# RSI scans source. RDI writes at most 128 bytes including prefix and exits.
+# R14 indexes pending forward branches. R15 marks the final directive.
 # Input has a trailing zero in allocated storage. Interior NULs are invalid.
 .section .rdata,"dr"
 .macro keyword name, value
@@ -34,6 +34,7 @@
     keyword jbe,    0x76
     keyword ja,     0x77
     keyword jc,     0xfe
+    keyword publish,0xfd
     keyword commit, 0xff
     .quad 0,0
 .Lregs:
@@ -61,6 +62,12 @@
     xor r15d, r15d
     lea rbx, [rip+body]
     mov rdi, rbx
+    cmp byte ptr [rip+sharedMode], 0
+    je .Lscan
+    mov word ptr [rdi], 0x8b4d       # mov r11,[r9]
+    mov byte ptr [rdi+2], 0x19
+    add rdi, 3
+.Lscan:
     # Only printable ASCII, tabs, LF and CRLF, even in comments.
     xor edx, edx
 .Lascii:
@@ -106,6 +113,8 @@
     mov ebp, eax
     cmp eax, 0xff
     je .Lcommit
+    cmp eax, 0xfd
+    je .Lpublish
     cmp eax, 0xfe
     je .LcarryBranch
     cmp eax, 0x72
@@ -137,6 +146,13 @@
     stosb
     jmp .Lafter
 .Lcommit:
+    cmp byte ptr [rip+sharedMode], 0
+    jne .LbadSource
+    jmp .Lmark
+.Lpublish:
+    cmp byte ptr [rip+sharedMode], 0
+    je .LbadSource
+.Lmark:
     inc r15d
     jmp .Lafter
 
@@ -263,6 +279,11 @@
     lea rsi, [rip+fixups]
     mov rdx, rdi
     sub rdx, rbx
+    cmp byte ptr [rip+sharedMode], 0
+    je .Lfix
+    cmp edx, 98                      # snapshot prefix + 95 body bytes
+    ja .LbadSource
+    add edx, 12                      # shared exits are 12 bytes farther
 .Lfix:
     test r14d, r14d
     jz .Lfinish
@@ -276,6 +297,11 @@
 .Lfinish:
     lea rsi, [rip+.Lterminal]
     mov ecx, 18
+    cmp byte ptr [rip+sharedMode], 0
+    je .LcopyTail
+    lea rsi, [rip+.LsharedTail]
+    mov ecx, 30
+.LcopyTail:
     rep movsb
     sub rdi, rbx
     mov eax, edi
@@ -357,6 +383,20 @@
 .Lterminal:
     mov [r9], rax
     xor eax, eax
+    ret
+    mov eax, 33
+    ret
+    mov eax, 37
+    ret
+
+.LsharedTail:
+    xchg rax, r11
+    lock cmpxchg qword ptr [r9], r11
+    jne .Lconflict
+    xor eax, eax
+    ret
+.Lconflict:
+    mov eax, 39
     ret
     mov eax, 33
     ret

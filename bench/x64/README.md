@@ -1,5 +1,7 @@
 # Native call benchmark on Windows x64
 
+For shared updates, contention and managed calls, see the [concurrency measurements](concurrency.md).
+
 How much time does one call take in a warm loop over mixed inputs? This benchmark compares the three [Emperor examples](../../native/x64/examples) with [freestanding C](rig.c) compiled by Clang at `-O3` for generic x86-64. Both expose the [same Win64 interface](../../native/x64/contract.md) and return the same status codes. Failure must preserve the previous output word.
 
 ## Run

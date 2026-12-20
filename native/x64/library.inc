@@ -107,6 +107,10 @@ wideName: .zero 18
     rep movsb
     mov [rip+output+META+20], eax
     mov [rip+output+META+24], eax
+    cmp byte ptr [rip+sharedMode], 0
+    je .extent
+    mov dword ptr [rip+output+META+384], 0x31534143   # CAS1
+.extent:
     shl eax, 7
     add eax, 511
     and eax, -512
@@ -196,7 +200,7 @@ wideName: .zero 18
     rep movsb
     mov rcx, rbx
     mov edx, eax
-    call emx_check
+    call .checkByMode
     test eax, eax
     jnz .invalidImage
     inc dword ptr [rip+slotIndex]

@@ -10,6 +10,12 @@
 .include "cmd/stream_io.inc"
 .include "native/x64/assemble.inc"
 
+# A caller explicitly selects the contract before any input bytes are read.
+.checkByMode:
+    cmp byte ptr [rip+sharedMode], 0
+    jne emx_check_shared
+    jmp emx_check
+
 .globl start
 .seh_proc start
 start:
@@ -37,6 +43,17 @@ start:
     test eax, eax
     jnz \target
 .endm
+    mov rsi, [r13]
+    lea rcx, [rip+.LsharedName]
+    call .Lmatch
+    test eax, eax
+    jz .dispatch
+    dec dword ptr [rip+argc]
+    cmp dword ptr [rip+argc], 2
+    jb .usage
+    add r13, 8
+    mov byte ptr [rip+sharedMode], 1
+.dispatch:
     command .LhelpName, .help
     command .LcheckName, .checkOnly
     command .LpackName, .pack
@@ -129,7 +146,7 @@ start:
     jnz .io
     lea rcx, [rip+body]
     mov edx, ebp
-    call emx_check
+    call .checkByMode
     test eax, eax
     jnz .reject
     lea rdi, [rip+output]
@@ -176,7 +193,7 @@ start:
     jnz .io
     mov edx, eax
     lea rcx, [rip+input]
-    call emx_check
+    call .checkByMode
     test eax, eax
     jnz .reject
 .success:
@@ -259,8 +276,10 @@ start:
 .LlibraryName: .asciz "library"
 .LpackName: .asciz "pack"
 .LverifyName: .asciz "verify"
+.LsharedName: .asciz "--shared"
 .Lguide:
     .ascii "Emperor x86-64    Windows x64 leaf functions\n"
+    .ascii "Place --shared immediately after emx to select the atomic word contract.\n"
     .ascii "  emx --raw  SOURCE.emx NEW.bin\n"
     .ascii "  emx object SYMBOL SOURCE.emx NEW.obj\n"
     .ascii "  emx wrap   SYMBOL CODE.bin NEW.obj\n"
@@ -287,6 +306,7 @@ size: .zero 8
 argc: .zero 4
 transferred: .zero 4
 last: .zero 1
+sharedMode: .zero 1
 symbol: .zero 8
 outputSize: .zero 4
 output: .zero 3072

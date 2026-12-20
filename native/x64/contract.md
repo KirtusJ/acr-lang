@@ -4,6 +4,8 @@ The unit of review is one contiguous x86-64 instruction stream. A producer may s
 
 ## Call boundary
 
+This section specifies the default private profile. The optional [shared profile](concurrency.md) changes word ownership, R11, the byte limit and the exits. Never infer storage ownership from a function name.
+
 Use the [Microsoft x64 integer calling convention](https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention?view=msvc-170), including caller home space, stack alignment and a valid return address. Other environments can supply a matching wrapper. The instruction definitions follow Intel 64, [software developer's manual, volume 2](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html).
 
 | Register | Entry | Exit |
@@ -17,6 +19,8 @@ Use the [Microsoft x64 integer calling convention](https://learn.microsoft.com/e
 The word addressed by R9 must be disjoint from code, stack and any concurrent access. The caller supplies stable executable memory, normal instruction boundaries and a functioning environment. Enter only at the first byte. Success writes RAX to the word and returns 0. A checked unsigned carry or borrow returns 33. A true rejection condition returns 37. Failure performs no output store. A stale word can still be present. A hardware fault or interruption is outside this return contract.
 
 ## Source
+
+The private grammar follows. The shared profile reuses its body instructions with the restrictions in [Shared word contract](concurrency.md).
 
 One function per file, at most 16,384 bytes. Use printable ASCII, tabs, LF or CRLF. An optional final newline, blank lines, spaces around commas and comments beginning with `#` are allowed. Each instruction occupies its own line. Identifiers and hex digits are lowercase. The command-line symbol name belongs to the object container. There are no user-defined labels, preprocessor, includes or expressions in the source language.
 

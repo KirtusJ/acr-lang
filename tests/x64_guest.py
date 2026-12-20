@@ -1,7 +1,7 @@
 """Build the fixed x86-64 examples and optionally run offline QEMU guests.
 
 After native/x64/build.cmd, run python tests/x64_guest.py [--work PCP_LAB_ROOT].
-Only the three reviewed byte strings below can enter these fixtures. Use a
+Add --shared to run the one-word claim instead. Only pinned byte strings below can enter these fixtures. Use a
 private checkout. Concurrent builds must not share this output directory.
 """
 import argparse
@@ -22,24 +22,31 @@ PINS = {
 }
 
 
-def examples():
+SHARED = {"claim": "d06c8565deafc8db5c15acf6e7b617834656b30820a7f772fc678ef80a6926a4"}
+
+
+def examples(pins, shared):
     data = OUT / "emx-guest"
     data.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
-        for name, sha in PINS.items():
+        for name, sha in pins.items():
             target = Path(tmp)/(name+".bin")
-            call(OUT/"emx.exe", "--raw", ROOT/"native/x64/examples"/(name+".emx"), target)
+            call(OUT/"emx.exe", *(["--shared"] if shared else []), "--raw", ROOT/"native/x64/examples"/(name+".emx"), target)
             need(digest(target) == sha, name+" changed")
             (data/target.name).write_bytes(target.read_bytes())
     payload = data/"examples.bin"
-    payload.write_bytes(b"".join((data/(key+".bin")).read_bytes() for key in PINS))
+    payload.write_bytes(b"".join((data/(key+".bin")).read_bytes() for key in pins))
     return payload
 
 
-def pair(negative, payload):
+def pair(negative, payload, shared):
     tag = "emx_wrong" if negative else "emx_calls"
+    if shared:
+        tag += "_shared"
     for part, entry in [("process", "pcpos/cycle.s"), ("handoff", "kernel/firmware.s")]:
         prefix = ".set EXTERNAL_CYCLE, 1\n"
+        if shared:
+            prefix += ".set SHARED_TRIALS, 1\n"
         if negative:
             prefix += ".set WRONG_EXPECTATION, 1\n"
         src = OUT/(tag+"_"+part+".s")
@@ -61,13 +68,17 @@ def pair(negative, payload):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--work", type=Path)
+    p.add_argument("--shared", action="store_true")
     args = p.parse_args()
-    payload = examples()
+    pins = SHARED if args.shared else PINS
+    payload = examples(pins, args.shared)
     for broken in (False, True):
-        elf, efi = pair(broken, payload)
-        report = dict(code=PINS, elf=digest(elf), efi=digest(efi), wrong_expected_answer=broken)
+        elf, efi = pair(broken, payload, args.shared)
+        report = dict(code=pins, elf=digest(elf), efi=digest(efi), wrong_expected_answer=broken)
         if args.work:
             want = "EMX ef......." if broken else "EMX efeR0ecOO"
+            if args.shared:
+                want = "EMX 15......." if broken else "EMX 15RfOO0Rf"
             report["pcpos"] = boot(args.work.resolve(), elf, label="EMX ", trace=want,
                                    expected_exit=int(broken))
             report["uefi"] = efi_boot(args.work.resolve(), efi, broken, expected=want)

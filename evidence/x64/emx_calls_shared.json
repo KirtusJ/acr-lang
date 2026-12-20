@@ -1,0 +1,27 @@
+{
+  "code": {
+    "claim": "d06c8565deafc8db5c15acf6e7b617834656b30820a7f772fc678ef80a6926a4"
+  },
+  "elf": "e61e35ec57128045a2e46e0dc682fa8971745a7b10d580cd3645e6292a911229",
+  "efi": "1de6bad2e68f898aa6c1d49be085a5c237390b7d28ed52e194ab83114a79041e",
+  "wrong_expected_answer": false,
+  "pcpos": {
+    "iso_disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "serial_sha256": "d4289212e213f0a248191e008bdbd127bdf67d5389d846980cd78e32cddf064a",
+    "trace": "EMX 15RfOO0Rf",
+    "application_exit": 0,
+    "emulator_exit": 0,
+    "network": false
+  },
+  "uefi": {
+    "firmware": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "template": "ed96de34e0c58336a1f6b4b737f47e8b04edf3efd545e4e6d0558d0a88997968",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "emulator_exit": 33,
+    "network": false,
+    "trace": "XEMX 15RfOO0Rf\n"
+  }
+}

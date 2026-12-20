@@ -1,0 +1,8 @@
+# Try to add RCX units to one shared word, up to an inclusive RDX cap.
+# R11 is the initial snapshot. R8 is unused. No retries in the function.
+mov rax, r11
+add rax, rcx
+jc overflow
+cmp rax, rdx
+ja reject
+publish

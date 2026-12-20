@@ -23,7 +23,7 @@ The optional symbolic check uses the Python packages `capstone` and `z3-solver`.
 python -B -O tests/x64_guest.py --work PATH_TO_LAB
 ```
 
-## Execution and encoding
+## Private execution and encoding
 
 [The execution tests](../../tests/x64.py) ran on an Intel Core i5-10210U under Windows x64. Each example was assembled as a raw body and a COFF object. The tests checked the entire object layout including zero relocations, compared the bytes at the linked DLL export with the raw body and compared the raw body with Clang 15.0.1 using an explicit expansion of the three exits. Another 36 source cases covered register pairs and condition encodings without executing them.
 
@@ -39,7 +39,7 @@ Each call checked the status, result word and two surrounding words. The first t
 
 ## Mathematical check
 
-[The bit-vector test](../../tests/x64_proof.py) decodes the three raw files with Capstone. It models the selected instructions, explicit failure paths and the fixed final stores in Z3. The specification uses 66-bit arithmetic for sums so that a wrapped implementation cannot pass by construction. For each example the solver found no input or prior output word that violated the modeled contract. This result assumes the decoder, flag model, calling assumptions and solver. It is not a formal refinement of the assembler, hardware or Windows loader.
+[The bit-vector test](../../tests/x64_proof.py) decodes the three private examples and the shared example with Capstone. It models the selected instructions, explicit failure paths and the fixed final stores in Z3. The specification uses 66-bit arithmetic for sums so that a wrapped implementation cannot pass by construction. For each example the solver found no input or prior output word that violated the modeled contract. This result assumes the decoder, flag model, calling assumptions and solver. It is not a formal refinement of the assembler, hardware or Windows loader.
 
 A single changed condition in credit, `cmovb` in place of `cmova`, is structurally legal. The checker accepted that variant and the mathematical check found a counterexample. The variant was never called. With balance 10, increment 4 and ceiling 18, the incorrect comparison would return 18 instead of 14.
 
@@ -56,6 +56,23 @@ The [Core build](../../tools/build.py) assembles ELF by default. For Windows COF
 [Object and frame tests](../../tests/x64_frames.py) inspect all three ELF notes and the exact Windows function boundaries and unwind records. Windows [RtlVirtualUnwind](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlvirtualunwind) reconstructed the synthetic return address, caller stack pointer and eight saved register values at 18 instruction positions per DLL. The [standard runner](../../cmd/windows.s) links the described engine object. The command tests cover functional behavior. The synthetic unwind checks apply only to the three engine exports. Flat bytes embedded in other tools carry no Windows frame table by themselves.
 
 The [three-way comparison](../../tests/reference.py) matched 9,847 host cases across Core, Rust and Python, including six invalid image lengths. This evidence concerns the portable profiles. It supplies no proof for the native library format.
+
+## Shared updates
+
+With the tools above, also install `unicorn` and `iced-x86` for the test driver. The recorded runs used 2.1.4 and 1.21.0 respectively. The [Lean file](../../proof/NativeClaim.lean) needs only Lean 4.19 and its standard library.
+
+```powershell
+python -B -O tests/x64_shared.py
+python -B -O tests/x64_shared_check.py
+python -B -O tests/x64_mutations.py
+python -B -O tests/x64_guest.py --shared --work PATH_TO_LAB
+lean proof/NativeClaim.lean
+```
+
+* [Instruction and container checks](../../tests/x64_shared.py) compared the 46-byte `claim` with an explicit LLVM assembly, rebuilt the COFF object and 1- and 16-export libraries, rejected cross-profile use and exercised 343 native input triples. In Unicorn the driver paused each of three callers after its load. All 90 orders respecting those three load-before-decision constraints passed for four data sets. A separate control showed that restoring the original value permits a successful comparison. These are simulated schedules of two relevant events per attempt.
+* [Checker checks](../../tests/x64_shared_check.py) passed 533,279 cases at both guard-page edges, plus length, null and private-entry checks. The [mutation test](../../tests/x64_mutations.py) substituted all other values at every byte of the four examples and two additional shared streams. Of 90,780 substitutions, 4,563 were admitted and 86,217 rejected. An iced-x86 body decoder with separate data-flow checks agreed on the decisions. It shares the fixed templates with the tests. Capstone and iced-x86 agreed on instruction boundaries for accepted cases. None of the mutations were executed.
+* [The symbolic test](../../tests/x64_proof.py) models the snapshot separately from the word at the decision. It found no status or word mismatch under the assumed atomic compare and exchange. An admitted change from strict to inclusive rejection failed at equality. Lean proves conservation and the cap bound for the abstract comparison rule, and checks a lost update with a blind store. Neither step proves a refinement from arbitrary bytes or the correctness of the host.
+* The [PCP-OS and firmware fixtures](guest.inc) used the same pinned code as Windows. They returned `EMX 15RfOO0Rf` and `XEMX 15RfOO0Rf` for nine sequential cases. The [normal run](../../evidence/x64/emx_calls_shared.json) and [incorrect expectation](../../evidence/x64/emx_wrong_shared.json) differed as intended on case three. Each guest had **one** virtual CPU. Contention was measured separately on [Windows](../../bench/x64/concurrency.md).
 
 ## Guest observations
 
