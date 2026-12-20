@@ -1,0 +1,136 @@
+{
+ "accepted": [
+  {
+   "bit": 1,
+   "byte": 137,
+   "delta": 137,
+   "symbol": "acr_entry"
+  },
+  {
+   "bit": 1,
+   "byte": 261,
+   "delta": 0,
+   "symbol": "vfast"
+  },
+  {
+   "bit": 7,
+   "byte": 507,
+   "delta": 216,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 6,
+   "byte": 483,
+   "delta": 192,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 0,
+   "byte": 499,
+   "delta": 208,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 540,
+   "delta": 249,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 1,
+   "byte": 1039,
+   "delta": 13,
+   "symbol": "fault0"
+  },
+  {
+   "bit": 6,
+   "byte": 512,
+   "delta": 221,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 519,
+   "delta": 228,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 6,
+   "byte": 517,
+   "delta": 226,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 491,
+   "delta": 200,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 1022,
+   "delta": 0,
+   "symbol": "h_bad"
+  },
+  {
+   "bit": 3,
+   "byte": 531,
+   "delta": 240,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 5,
+   "byte": 492,
+   "delta": 201,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 1053,
+   "delta": 2,
+   "symbol": "t35"
+  },
+  {
+   "bit": 6,
+   "byte": 516,
+   "delta": 225,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 5,
+   "byte": 496,
+   "delta": 205,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 1,
+   "byte": 275,
+   "delta": 14,
+   "symbol": "vfast"
+  },
+  {
+   "bit": 4,
+   "byte": 352,
+   "delta": 61,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 2,
+   "byte": 540,
+   "delta": 249,
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 7,
+   "byte": 508,
+   "delta": 217,
+   "symbol": "vdiag"
+  }
+ ],
+ "mutants": 80,
+ "tally": {
+  "accepted": 21,
+  "refuted": 17,
+  "tool_failure_only": 42
+ }
+}

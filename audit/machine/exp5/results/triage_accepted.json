@@ -1,0 +1,221 @@
+{
+ "rows": [
+  {
+   "bit": 1,
+   "byte": 137,
+   "class": "accepted by all, identical disassembly",
+   "delta": 137,
+   "exp4": "accepted",
+   "mutant": "inc r11d; cmp word ptr [rbp - 0xa], 0",
+   "original": "inc r11d; cmp word ptr [rbp - 0xa], 0",
+   "symbol": "acr_entry"
+  },
+  {
+   "bit": 1,
+   "byte": 261,
+   "class": "accepted by all, identical disassembly",
+   "delta": 0,
+   "exp4": "accepted",
+   "mutant": "mov rax, qword ptr [rbp]; movzx ecx, al",
+   "original": "mov rax, qword ptr [rbp]; movzx ecx, al",
+   "symbol": "vfast"
+  },
+  {
+   "bit": 7,
+   "byte": 507,
+   "class": "refuted",
+   "delta": 216,
+   "exp4": "refuted",
+   "mutant": "mov qword ptr [r10 + 0x800090], rbx; xor eax, eax",
+   "original": "mov qword ptr [r10 + 0x90], rbx; xor eax, eax",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 6,
+   "byte": 483,
+   "class": "refuted",
+   "delta": 192,
+   "exp4": "refuted",
+   "mutant": "mov eax, 0x140; cmp ebx, eax",
+   "original": "mov eax, 0x100; cmp ebx, eax",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 0,
+   "byte": 499,
+   "class": "tool_failure_only",
+   "delta": 208,
+   "exp4": "tool_failure_only",
+   "mutant": "",
+   "original": "cmova esi, eax; mov qword ptr [r10 + 0x90], rbx",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 540,
+   "class": "tool_failure_only",
+   "delta": 249,
+   "exp4": "tool_failure_only",
+   "mutant": "test qword ptr [r8 + rsi*8], r11; lea rdi, [rip + 2]",
+   "original": "lea r11, [r8 + rsi*8]; lea rdi, [rip + 2]",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 1,
+   "byte": 1039,
+   "class": "tool_failure_only",
+   "delta": 13,
+   "exp4": "tool_failure_only",
+   "mutant": "mov r10d, 9; jmp 0x463",
+   "original": "mov r10d, 9; jmp 0x463",
+   "symbol": "fault0"
+  },
+  {
+   "bit": 6,
+   "byte": 512,
+   "class": "tool_failure_only",
+   "delta": 221,
+   "exp4": "tool_failure_only",
+   "mutant": "sub dword ptr [rbx - 0x27bdf0f9], 0x49; mov dword ptr [rdx + 0x98], ebx",
+   "original": "sub ebx, 7; cmovb ebx, eax",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 519,
+   "class": "refuted",
+   "delta": 228,
+   "exp4": "refuted",
+   "mutant": "mov qword ptr [r10 + 0x98], rdx; mov r8, rbp",
+   "original": "mov qword ptr [r10 + 0x98], rbx; mov r8, rbp",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 6,
+   "byte": 517,
+   "class": "tool_failure_only",
+   "delta": 226,
+   "exp4": "tool_failure_only",
+   "mutant": "or dword ptr [rcx + 0x989a], ecx; add byte ptr [rcx - 0x77], cl",
+   "original": "mov qword ptr [r10 + 0x98], rbx; mov r8, rbp",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 491,
+   "class": "refuted",
+   "delta": 200,
+   "exp4": "refuted",
+   "mutant": "cmova edx, eax; mov eax, 0x400",
+   "original": "cmova ebx, eax; mov eax, 0x400",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 1022,
+   "class": "accepted by all",
+   "delta": 0,
+   "exp4": "accepted",
+   "mutant": "sub r8d, 8; mov r11d, r8d",
+   "original": "sub r8, 8; mov r11d, r8d",
+   "symbol": "h_bad"
+  },
+  {
+   "bit": 3,
+   "byte": 531,
+   "class": "tool_failure_only",
+   "delta": 240,
+   "exp4": "tool_failure_only",
+   "mutant": "mov ecx, dword ptr [r9 + 0x9f8]; cmp esi, ecx",
+   "original": "mov ecx, dword ptr [r9 + 0x1f8]; cmp esi, ecx",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 5,
+   "byte": 492,
+   "class": "tool_failure_only",
+   "delta": 201,
+   "exp4": "tool_failure_only",
+   "mutant": "cwde ; add byte ptr [rax + rax], al",
+   "original": "mov eax, 0x400; cmp esi, eax",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 3,
+   "byte": 1053,
+   "class": "tool_failure_only",
+   "delta": 2,
+   "exp4": "tool_failure_only",
+   "mutant": "jrcxz 0x421; mov cl, 0x24",
+   "original": "jmp 0x421; mov cl, 0x24",
+   "symbol": "t35"
+  },
+  {
+   "bit": 6,
+   "byte": 516,
+   "class": "tool_failure_only",
+   "delta": 225,
+   "exp4": "tool_failure_only",
+   "mutant": "cmovb ebx, dword ptr [rax - 0x676576b7]; add byte ptr [rax], al",
+   "original": "cmovb ebx, eax; mov qword ptr [r10 + 0x98], rbx",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 5,
+   "byte": 496,
+   "class": "refuted",
+   "delta": 205,
+   "exp4": "refuted",
+   "mutant": "mov eax, 0x20000400; cmp esi, eax",
+   "original": "mov eax, 0x400; cmp esi, eax",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 1,
+   "byte": 275,
+   "class": "tool_failure_only",
+   "delta": 14,
+   "exp4": "tool_failure_only",
+   "mutant": "ja 0x121; test qword ptr [rdi + rcx*8], rax",
+   "original": "ja 0x123; test qword ptr [rdi + rcx*8], rax",
+   "symbol": "vfast"
+  },
+  {
+   "bit": 4,
+   "byte": 352,
+   "class": "tool_failure_only",
+   "delta": 61,
+   "exp4": "tool_failure_only",
+   "mutant": "sete dl; test ecx, ecx",
+   "original": "sete dl; test ecx, ecx",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 2,
+   "byte": 540,
+   "class": "refuted",
+   "delta": 249,
+   "exp4": "refuted",
+   "mutant": "mov qword ptr [r8 + rsi*8], r11; lea rdi, [rip + 2]",
+   "original": "lea r11, [r8 + rsi*8]; lea rdi, [rip + 2]",
+   "symbol": "vdiag"
+  },
+  {
+   "bit": 7,
+   "byte": 508,
+   "class": "refuted",
+   "delta": 217,
+   "exp4": "refuted",
+   "mutant": "mov qword ptr [r10 - 0x7fffff70], rbx; xor eax, eax",
+   "original": "mov qword ptr [r10 + 0x90], rbx; xor eax, eax",
+   "symbol": "vdiag"
+  }
+ ],
+ "tally": {
+  "accepted by all": 1,
+  "accepted by all, identical disassembly": 2,
+  "refuted": 7,
+  "tool_failure_only": 11
+ },
+ "total": 21
+}

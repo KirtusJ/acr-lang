@@ -1,0 +1,2035 @@
+{
+ "confinement": {
+  "00": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "xspent"
+   ]
+  },
+  "01": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "02": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "03": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "04": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "05": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "06": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "07": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "08": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "09": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "0f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "10": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "11": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "12": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "13": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "14": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "15": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "16": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "17": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "18": {
+   "obligations": 13,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next",
+    "trapc"
+   ]
+  },
+  "19": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "1a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "1b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "1c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "1d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "1e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "1f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "20": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "21": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "22": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "next"
+   ]
+  },
+  "23": {
+   "obligations": 8,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "24": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "25": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "26": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "27": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "28": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "29": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "2f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "30": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "31": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "32": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "33": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "34": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "35": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "36": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "37": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "38": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "39": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "3f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "40": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "xspent"
+   ]
+  },
+  "41": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "42": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "43": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "44": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "45": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "46": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "47": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "48": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "49": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "4f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "50": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "51": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "52": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "53": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "54": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "55": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "56": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "57": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "58": {
+   "obligations": 13,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next",
+    "trapc"
+   ]
+  },
+  "59": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "5a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "5b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "5c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "5d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "5e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "5f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "60": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "61": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "62": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "next"
+   ]
+  },
+  "63": {
+   "obligations": 8,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "64": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "65": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "66": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "67": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "68": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "69": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "6f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "70": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "71": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "72": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "73": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "74": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "75": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "76": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "77": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "78": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "79": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "7f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "80": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "xspent"
+   ]
+  },
+  "81": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "82": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "83": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "84": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "85": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "86": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "87": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "88": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "89": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "8f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "90": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "91": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "92": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "93": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "94": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "95": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "96": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "97": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "98": {
+   "obligations": 13,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next",
+    "trapc"
+   ]
+  },
+  "99": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "9a": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "9b": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "9c": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "9d": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "9e": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "9f": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a0": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "a1": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "a2": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "next"
+   ]
+  },
+  "a3": {
+   "obligations": 8,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "a4": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a5": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a6": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a7": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a8": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "a9": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "aa": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ab": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ac": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ad": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ae": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "af": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b0": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b1": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b2": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b3": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b4": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b5": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b6": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b7": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b8": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "b9": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ba": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "bb": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "bc": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "bd": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "be": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "bf": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "c0": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "xspent"
+   ]
+  },
+  "c1": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "c2": {
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "c3": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "c4": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "c5": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "c6": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "c7": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "c8": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "c9": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ca": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "cb": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "cc": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "cd": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ce": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "cf": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "d0": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "d1": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "d2": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "d3": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "d4": {
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "d5": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "d6": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "d7": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "d8": {
+   "obligations": 13,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next",
+    "trapc"
+   ]
+  },
+  "d9": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "da": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "db": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "dc": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "dd": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "de": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "df": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e0": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "e1": {
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "e2": {
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "next"
+   ]
+  },
+  "e3": {
+   "obligations": 8,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "e4": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e5": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e6": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e7": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e8": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "e9": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ea": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "eb": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ec": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ed": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ee": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ef": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f0": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f1": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f2": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f3": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f4": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f5": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f6": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f7": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f8": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "f9": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "fa": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "fb": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "fc": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "fd": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "fe": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  },
+  "ff": {
+   "obligations": 2,
+   "ok": true,
+   "paths": [
+    "fault0"
+   ]
+  }
+ },
+ "function": {
+  "00": {
+   "not_proved": [],
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "xspent"
+   ]
+  },
+  "01": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "02": {
+   "not_proved": [],
+   "obligations": 4,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "03": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "04": {
+   "not_proved": [],
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "05": {
+   "not_proved": [],
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "10": {
+   "not_proved": [],
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "11": {
+   "not_proved": [],
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  },
+  "12": {
+   "not_proved": [],
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "13": {
+   "not_proved": [],
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "14": {
+   "not_proved": [],
+   "obligations": 10,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "15": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "16": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "17": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "18": {
+   "not_proved": [],
+   "obligations": 13,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next",
+    "trapc"
+   ]
+  },
+  "19": {
+   "not_proved": [],
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "trapc"
+   ]
+  },
+  "20": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "21": {
+   "not_proved": [],
+   "obligations": 5,
+   "ok": true,
+   "paths": [
+    "next"
+   ]
+  },
+  "22": {
+   "not_proved": [],
+   "obligations": 9,
+   "ok": true,
+   "paths": [
+    "next",
+    "next"
+   ]
+  },
+  "23": {
+   "not_proved": [],
+   "obligations": 8,
+   "ok": true,
+   "paths": [
+    "trapc",
+    "next"
+   ]
+  }
+ },
+ "no_fuel": {
+  "obligations": 1,
+  "ok": true,
+  "paths": [
+   "tlimit"
+  ]
+ },
+ "not_ok": 0,
+ "seconds": 52,
+ "setup": {
+  "not_proved": [],
+  "obligations": 6,
+  "ok": true,
+  "paths": [
+   "next"
+  ]
+ }
+}

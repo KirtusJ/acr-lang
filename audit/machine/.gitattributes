@@ -1,0 +1,3 @@
+# Preserve exported study bytes, including original line endings.
+* -text !eol
+*.bin binary

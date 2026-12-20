@@ -1,0 +1,265 @@
+{
+ "exp1_builds_pass_new_cases": {
+  "k0_trust_count": true,
+  "k1_mask_limit": true,
+  "k2_mask_sentinel": true,
+  "k3_trust_sentinel": true,
+  "k4_trust_count_fv": true,
+  "k5_mask_sent_fv": true,
+  "k6_mask_limit_fv": true
+ },
+ "mutants": [
+  {
+   "bit": 3,
+   "build": "k0_trust_count",
+   "byte": 290,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "sub r11d,r9d became sub r11,r9; the next instruction is a 32-bit sub, which discards bits 32-63"
+  },
+  {
+   "bit": 1,
+   "build": "k0_trust_count",
+   "byte": 1276,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "dispatch slot 0x0a, an undefined opcode the validator rejects"
+  },
+  {
+   "bit": 3,
+   "build": "k0_trust_count",
+   "byte": 495,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "movzx ebx,word became movzx rbx,word; both zero-extend to 64 bits"
+  },
+  {
+   "bit": 2,
+   "build": "k0_trust_count",
+   "byte": 1311,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "dispatch slot 0x1b, undefined opcode"
+  },
+  {
+   "bit": 4,
+   "build": "k0_trust_count",
+   "byte": 390,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "shr rax,16 became sar; a preceding shr rax,8 always clears bit 63"
+  },
+  {
+   "bit": 1,
+   "build": "k0_trust_count",
+   "byte": 268,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "identical_disassembly": true,
+    "survives_new_cases": true
+   },
+   "reason": "REX.X set on an instruction without an index register; identical disassembly"
+  },
+  {
+   "bit": 2,
+   "build": "k0_trust_count",
+   "byte": 1318,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "dispatch slot 0x1f, undefined opcode"
+  },
+  {
+   "bit": 4,
+   "build": "k5_mask_sent_fv",
+   "byte": 383,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "cmp became sub into rdx; dl is overwritten by sete and the rest of rdx is dead until rewritten"
+  },
+  {
+   "bit": 3,
+   "build": "k5_mask_sent_fv",
+   "byte": 1314,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "32-bit store of spent became 64-bit; spent < 2^32 so bytes 12-15 receive the zero they must hold"
+  },
+  {
+   "bit": 3,
+   "build": "k5_mask_sent_fv",
+   "byte": 205,
+   "class": "REAL",
+   "evidence": {
+    "mutant_fails": {
+     "n_zero_len16": true
+    },
+    "original_passes": true
+   },
+   "reason": "ja became jg in the N range check: N = 0 is no longer rejected there"
+  },
+  {
+   "bit": 5,
+   "build": "k5_mask_sent_fv",
+   "byte": 299,
+   "class": "REAL",
+   "evidence": {
+    "mutant_fails": {
+     "bad_cell0_of_8": false,
+     "bad_field_cell0_of_12": true,
+     "bad_field_cell1_of_12": true,
+     "bad_field_cell2_of_12": true,
+     "bad_field_cell3_of_12": true
+    },
+    "original_passes": true
+   },
+   "reason": "fast validator loads cell i+4 instead of cell i: cells 0-3 of programs with 6 or more cells go unchecked"
+  },
+  {
+   "bit": 7,
+   "build": "k5_mask_sent_fv",
+   "byte": 528,
+   "class": "REDUNDANT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "constant of the executor's L clamp; validated L <= 256 so cmova never moves"
+  },
+  {
+   "bit": 3,
+   "build": "k5_mask_sent_fv",
+   "byte": 427,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "add became or; operands are a multiple of 8 and a value 1-4"
+  },
+  {
+   "bit": 1,
+   "build": "k5_mask_sent_fv",
+   "byte": 1274,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "status constant of the fail-closed path"
+  },
+  {
+   "bit": 4,
+   "build": "k5_mask_sent_fv",
+   "byte": 1284,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "offset constant of the fail-closed path"
+  },
+  {
+   "bit": 1,
+   "build": "k5_mask_sent_fv",
+   "byte": 1288,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "identical_disassembly": true,
+    "survives_new_cases": true
+   },
+   "reason": "REX.X set without an index register; identical disassembly"
+  },
+  {
+   "bit": 7,
+   "build": "k5_mask_sent_fv",
+   "byte": 1406,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "dispatch slot 0x1f, undefined opcode"
+  },
+  {
+   "bit": 1,
+   "build": "k5_mask_sent_fv",
+   "byte": 988,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "identical_disassembly": true,
+    "survives_new_cases": true
+   },
+   "reason": "REX.X set without an index register; identical disassembly"
+  },
+  {
+   "bit": 7,
+   "build": "k5_mask_sent_fv",
+   "byte": 1442,
+   "class": "UNREACHED",
+   "evidence": {
+    "byte_executed_or_read": false,
+    "survives_new_cases": true
+   },
+   "reason": "dispatch slot 0x31, reachable only from an undefined opcode"
+  },
+  {
+   "bit": 2,
+   "build": "k5_mask_sent_fv",
+   "byte": 526,
+   "class": "REDUNDANT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "constant of the executor's L clamp, as above"
+  },
+  {
+   "bit": 0,
+   "build": "k5_mask_sent_fv",
+   "byte": 1258,
+   "class": "EQUIVALENT",
+   "evidence": {
+    "survives_new_cases": true
+   },
+   "reason": "xor edx,edx became xor dl,dl on the fuel trap; in the sentinel build dispatch has just zero-extended a 4-bit field into rdx. NOT equivalent in countdown or limit-pointer builds, see the transplant below"
+  }
+ ],
+ "tally": {
+  "EQUIVALENT": 10,
+  "REAL": 2,
+  "REDUNDANT": 2,
+  "UNREACHED": 7
+ },
+ "transplant": {
+  "k0_trust_count": {
+   "killed_by": [
+    "mod_then_fuel",
+    "div_then_fuel"
+   ],
+   "killed_by_exp1_directed": true
+  },
+  "k6_mask_limit_fv": {
+   "killed_by": [
+    "mod_then_fuel",
+    "div_then_fuel"
+   ],
+   "killed_by_exp1_directed": true
+  }
+ }
+}

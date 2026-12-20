@@ -1,0 +1,43 @@
+{
+ "accepted": [
+  {
+   "bit": 7,
+   "byte": 1007,
+   "delta": 19,
+   "symbol": "h_req"
+  },
+  {
+   "bit": 1,
+   "byte": 829,
+   "delta": 25,
+   "symbol": "h_div"
+  },
+  {
+   "bit": 5,
+   "byte": 803,
+   "delta": 17,
+   "symbol": "h_mul"
+  },
+  {
+   "bit": 2,
+   "byte": 1014,
+   "delta": 6,
+   "symbol": "h_ret"
+  },
+  {
+   "bit": 6,
+   "byte": 773,
+   "delta": 7,
+   "symbol": "t33"
+  }
+ ],
+ "range": [
+  616,
+  1022
+ ],
+ "tally": {
+  "accepted": 5,
+  "refuted": 13,
+  "tool_failure_only": 42
+ }
+}

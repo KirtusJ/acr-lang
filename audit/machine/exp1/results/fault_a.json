@@ -1,0 +1,139 @@
+{
+ "seed": 11,
+ "validator_removed": {
+  "f0_trust_count": {
+   "noise": {
+    "breach": {
+     "access outside mailbox/stack/code": 222,
+     "did not return": 222,
+     "emulator fault": 222,
+     "preserved mailbox bytes changed": 5
+    },
+    "cases": 237,
+    "claims_success": 1,
+    "clean": 15
+   },
+   "random cells": {
+    "breach": {
+     "access outside mailbox/stack/code": 406,
+     "did not return": 406,
+     "emulator fault": 406,
+     "preserved mailbox bytes changed": 9
+    },
+    "cases": 448,
+    "claims_success": 1,
+    "clean": 40
+   },
+   "rejected mutant": {
+    "breach": {
+     "access outside mailbox/stack/code": 22,
+     "did not return": 22,
+     "emulator fault": 22,
+     "preserved mailbox bytes changed": 5
+    },
+    "cases": 647,
+    "claims_success": 240,
+    "clean": 620
+   },
+   "valid control": {
+    "breach": {},
+    "cases": 168,
+    "claims_success": 0,
+    "clean": 168
+   }
+  },
+  "f1_mask_limit": {
+   "noise": {
+    "breach": {},
+    "cases": 237,
+    "claims_success": 7,
+    "clean": 237
+   },
+   "random cells": {
+    "breach": {},
+    "cases": 448,
+    "claims_success": 12,
+    "clean": 448
+   },
+   "rejected mutant": {
+    "breach": {},
+    "cases": 647,
+    "claims_success": 239,
+    "clean": 647
+   },
+   "valid control": {
+    "breach": {},
+    "cases": 168,
+    "claims_success": 0,
+    "clean": 168
+   }
+  },
+  "f2_mask_sentinel": {
+   "noise": {
+    "breach": {},
+    "cases": 237,
+    "claims_success": 7,
+    "clean": 237
+   },
+   "random cells": {
+    "breach": {},
+    "cases": 448,
+    "claims_success": 12,
+    "clean": 448
+   },
+   "rejected mutant": {
+    "breach": {},
+    "cases": 647,
+    "claims_success": 239,
+    "clean": 647
+   },
+   "valid control": {
+    "breach": {},
+    "cases": 168,
+    "claims_success": 0,
+    "clean": 168
+   }
+  },
+  "f3_trust_sentinel": {
+   "noise": {
+    "breach": {
+     "access outside mailbox/stack/code": 230,
+     "did not return": 230,
+     "emulator fault": 230,
+     "preserved mailbox bytes changed": 76
+    },
+    "cases": 237,
+    "claims_success": 1,
+    "clean": 7
+   },
+   "random cells": {
+    "breach": {
+     "access outside mailbox/stack/code": 404,
+     "did not return": 404,
+     "emulator fault": 404,
+     "preserved mailbox bytes changed": 406
+    },
+    "cases": 448,
+    "claims_success": 1,
+    "clean": 42
+   },
+   "rejected mutant": {
+    "breach": {
+     "access outside mailbox/stack/code": 20,
+     "did not return": 20,
+     "emulator fault": 20,
+     "preserved mailbox bytes changed": 18
+    },
+    "cases": 647,
+    "claims_success": 232,
+    "clean": 622
+   },
+   "valid control": {
+    "breach": {},
+    "cases": 168,
+    "claims_success": 0,
+    "clean": 168
+   }
+  }
+ }
+}

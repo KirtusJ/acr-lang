@@ -1,0 +1,149 @@
+{
+ "kernel_bit_flips": {
+  "k0_trust_count": {
+   "full_directed_cases": 13741,
+   "killed": 113,
+   "killed_only_by_full_directed": 8,
+   "mutants": 120,
+   "suite_cases": 646,
+   "survivors": [
+    {
+     "after_symbol": "vloop",
+     "bit": 3,
+     "byte": 290,
+     "delta": 3
+    },
+    {
+     "after_symbol": "jtab",
+     "bit": 1,
+     "byte": 1276,
+     "delta": 20
+    },
+    {
+     "after_symbol": "vloop",
+     "bit": 3,
+     "byte": 495,
+     "delta": 208
+    },
+    {
+     "after_symbol": "jtab",
+     "bit": 2,
+     "byte": 1311,
+     "delta": 55
+    },
+    {
+     "after_symbol": "vloop",
+     "bit": 4,
+     "byte": 390,
+     "delta": 103
+    },
+    {
+     "after_symbol": "acr_entry",
+     "bit": 1,
+     "byte": 268,
+     "delta": 268
+    },
+    {
+     "after_symbol": "jtab",
+     "bit": 2,
+     "byte": 1318,
+     "delta": 62
+    }
+   ]
+  },
+  "k5_mask_sent_fv": {
+   "full_directed_cases": 13741,
+   "killed": 106,
+   "killed_only_by_full_directed": 9,
+   "mutants": 120,
+   "suite_cases": 646,
+   "survivors": [
+    {
+     "after_symbol": "vdiag",
+     "bit": 4,
+     "byte": 383,
+     "delta": 57
+    },
+    {
+     "after_symbol": "finish",
+     "bit": 3,
+     "byte": 1314,
+     "delta": 21
+    },
+    {
+     "after_symbol": "acr_entry",
+     "bit": 3,
+     "byte": 205,
+     "delta": 205
+    },
+    {
+     "after_symbol": "vfast",
+     "bit": 5,
+     "byte": 299,
+     "delta": 3
+    },
+    {
+     "after_symbol": "vdiag",
+     "bit": 7,
+     "byte": 528,
+     "delta": 202
+    },
+    {
+     "after_symbol": "vdiag",
+     "bit": 3,
+     "byte": 427,
+     "delta": 101
+    },
+    {
+     "after_symbol": "fault0",
+     "bit": 1,
+     "byte": 1274,
+     "delta": 8
+    },
+    {
+     "after_symbol": "fault0",
+     "bit": 4,
+     "byte": 1284,
+     "delta": 18
+    },
+    {
+     "after_symbol": "vfail",
+     "bit": 1,
+     "byte": 1288,
+     "delta": 0
+    },
+    {
+     "after_symbol": "jtab",
+     "bit": 7,
+     "byte": 1406,
+     "delta": 62
+    },
+    {
+     "after_symbol": "h_shl",
+     "bit": 1,
+     "byte": 988,
+     "delta": 5
+    },
+    {
+     "after_symbol": "jtab",
+     "bit": 7,
+     "byte": 1442,
+     "delta": 98
+    },
+    {
+     "after_symbol": "vdiag",
+     "bit": 2,
+     "byte": 526,
+     "delta": 200
+    },
+    {
+     "after_symbol": "tfuel",
+     "bit": 0,
+     "byte": 1258,
+     "delta": 22
+    }
+   ]
+  }
+ },
+ "seed": 11
+}

@@ -1,0 +1,118 @@
+{
+ "bench": {
+  "c6": {
+   "all_add": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 17.0,
+    "total_per_cell": 27.0,
+    "validate_per_cell": 10.0
+   },
+   "all_div": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 22.0,
+    "total_per_cell": 32.0,
+    "validate_per_cell": 10.0
+   },
+   "all_li": {
+    "cond_branches_per_cell": 4.0,
+    "execute_per_cell": 17.0,
+    "total_per_cell": 27.0,
+    "validate_per_cell": 10.0
+   },
+   "all_sel_false": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 16.0,
+    "total_per_cell": 26.0,
+    "validate_per_cell": 10.0
+   },
+   "mix": {
+    "cond_branches_per_cell": 4.4,
+    "execute_per_cell": 17.2,
+    "total_per_cell": 27.2,
+    "validate_per_cell": 10.0
+   }
+  },
+  "exp1_k0": {
+   "all_add": {
+    "cond_branches_per_cell": 11.0,
+    "execute_per_cell": 17.0,
+    "total_per_cell": 57.0,
+    "validate_per_cell": 40.0
+   },
+   "all_div": {
+    "cond_branches_per_cell": 11.0,
+    "execute_per_cell": 21.0,
+    "total_per_cell": 61.0,
+    "validate_per_cell": 40.0
+   },
+   "all_li": {
+    "cond_branches_per_cell": 9.0,
+    "execute_per_cell": 15.0,
+    "total_per_cell": 53.0,
+    "validate_per_cell": 38.0
+   },
+   "all_sel_false": {
+    "cond_branches_per_cell": 11.0,
+    "execute_per_cell": 14.0,
+    "total_per_cell": 54.0,
+    "validate_per_cell": 40.0
+   },
+   "mix": {
+    "cond_branches_per_cell": 10.3,
+    "execute_per_cell": 16.200000000000003,
+    "total_per_cell": 56.0,
+    "validate_per_cell": 39.8
+   }
+  },
+  "exp1_k6": {
+   "all_add": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 18.0,
+    "total_per_cell": 28.0,
+    "validate_per_cell": 10.0
+   },
+   "all_div": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 22.0,
+    "total_per_cell": 32.0,
+    "validate_per_cell": 10.0
+   },
+   "all_li": {
+    "cond_branches_per_cell": 4.0,
+    "execute_per_cell": 16.0,
+    "total_per_cell": 26.0,
+    "validate_per_cell": 10.0
+   },
+   "all_sel_false": {
+    "cond_branches_per_cell": 5.0,
+    "execute_per_cell": 15.0,
+    "total_per_cell": 25.0,
+    "validate_per_cell": 10.0
+   },
+   "mix": {
+    "cond_branches_per_cell": 4.4,
+    "execute_per_cell": 17.2,
+    "total_per_cell": 27.2,
+    "validate_per_cell": 10.0
+   }
+  }
+ },
+ "bytes": {
+  "c6": 1472,
+  "c6_code": 1181,
+  "exp1_k0": 1472,
+  "exp1_k6": 1744
+ },
+ "diff": {
+  "cases": 18256,
+  "failures": 0
+ },
+ "seed": 5,
+ "tables_ok": true,
+ "validator_removed": {
+  "control": 168,
+  "invalid": 1332,
+  "invalid_breach": 0,
+  "invalid_status0": 258
+ }
+}
