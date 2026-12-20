@@ -1,4 +1,5 @@
 """Link the two dispatch theorems to the engine bytes and check the terminal addresses."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -108,6 +109,10 @@ def proof(src):
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--measured",action="store_true",
+                        help="require the exact engines used in the archived dispatch measurements")
+    args=parser.parse_args()
     need(ROOT==Path.cwd(),"run in the repository root")
     file=PROOF/"Dispatch.lean"
     src=file.read_text(encoding="utf8")
@@ -115,7 +120,11 @@ def main():
     reports={}
     for name,key in (("compact","base"),("tree","tree")):
         blob=OUT/(name+".bin")
-        need(digest(blob)==prior["engines"][key]["sha256"],"measured engine")
+        measured=digest(blob)==prior["engines"][key]["sha256"]
+        if args.measured:
+            need(measured, name+" differs from the measured engine")
+        if not measured:
+            print(name, "differs from the archived build. Checking the current dispatch windows.")
         need(src.count(literal(name))==1,"Lean window or destination differs")
         code,addrs,ends=read_target(name)
         trace(code,addrs,ends)

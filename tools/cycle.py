@@ -8,11 +8,22 @@ import struct
 import subprocess
 import tempfile
 import guest
+from build import assemble_flat
 from guest import OUT, ROOT, need, boot, assembly, call, link, digest
 import policy
 
 GOOD = "AL2 012302028"
 VETO = "AL2 01_______"
+
+
+def check_engine(flat):
+    # Compare the installed image with the current sources before packaging it.
+    # tests/receipt2.py --rebuilt checks a named historical build separately.
+    source = ROOT/"engine"/flat.with_suffix(".s").name
+    with tempfile.TemporaryDirectory(dir=OUT) as temp:
+        path = Path(temp)
+        expected = assemble_flat(source, path/"check.o", path/"check.bin")
+    need(flat.read_bytes() == expected, f"stale {flat.name}, run python -O tools/build.py")
 
 
 def pe_check(path):
@@ -121,8 +132,8 @@ if __name__ == "__main__":
     parser.add_argument("--compact", action="store_true")
     args = parser.parse_args()
     policy.check_images()
-    name, base = ("compact.bin","b3") if args.compact else ("extended.bin","b1")
-    need(digest(OUT/name) == digest(ROOT/"evidence"/base/name), "engine")
+    name = "compact.bin" if args.compact else "extended.bin"
+    check_engine(OUT/name)
     for bad in (False, True):
         elf, efi = build_pair(bad, args.compact)
         info = dict(engine=digest(OUT/name), elf=digest(elf), efi=digest(efi),

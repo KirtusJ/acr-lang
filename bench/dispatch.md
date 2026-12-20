@@ -1,6 +1,6 @@
 # Opcode dispatch on changing inputs
 
-The [standard engine](../engine/compact.s) tests opcodes in order. The optional [tree](../engine/tree.inc) tests ranges first. It occupies 2,426 bytes, 101 bytes more than the standard build. Both use the same validator, operation bodies, budget accounting and 16 KiB mailbox. Both execute the same binary profiles. There is no validation cache or opcode-indexed indirect jump. A third measurement tests the constant instruction before splitting by range.
+The [standard engine](../engine/compact.s) tests opcodes in order. The optional [tree](../engine/tree.inc) tests ranges first. In this experiment the tree occupied 2,426 bytes, 101 bytes more than the standard build. Both use the same validator, operation bodies, budget accounting and 16 KiB mailbox. Both execute the same binary profiles. There is no validation cache or opcode-indexed indirect jump. A third measurement tests the constant instruction before splitting by range.
 
 ## Results
 
@@ -41,8 +41,10 @@ From the repository root on Windows x64, follow the [test setup](../tests/README
 .\cmd\tree.cmd
 .\out\emperor-tree.exe examples\answer.emp -
 python -O bench/report_dispatch.py
-python -O tests/tree.py
+python -O tests/tree.py --measured
 ```
+
+The `--measured` option requires both local engines to match the archived hashes. Omit it to check a current build. The [dispatch proof](../proof/README.md) still requires the actual instruction windows and destination addresses to match its model. A change there requires a fresh proof.
 
 For a new measurement first run `python -O tools/build.py`. Use `python -O bench/dispatch.py --measure --seed 804721 --rounds 5`. Add `--work WORK` to boot the three comparison builds on [PCP-OS](../pcpos/README.md). The driver writes to `out`. The archived measurements stay unchanged. The guest exercises functional cases and sweeps. All timing comes from the host.
 

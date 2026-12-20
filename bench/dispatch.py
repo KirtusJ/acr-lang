@@ -33,17 +33,7 @@ def sources():
 
 
 def engines():
-    need(os.name=="nt" and digest(OUT/"compact.bin")==v.PIN,"compact engine required")
-    blobs={}
-    for name,source in sources():
-        p=OUT/("var_"+name)
-        p.with_suffix(".s").write_text(source,encoding="utf8",newline="\n")
-        assembly(p.with_suffix(".s"),"x86_64-unknown-none-elf",p.with_suffix(".o"))
-        call(os.getenv("LLD","lld"),"-flavor","gnu","-m","elf_x86_64","-Ttext=0",
-             "--oformat=binary","--entry=emp_run","-o",p.with_suffix(".bin"),p.with_suffix(".o"))
-        blobs[name]=p.with_suffix(".bin").read_bytes()
-    need(blobs["base"]==(OUT/"compact.bin").read_bytes(),"byte identity")
-    return blobs
+    return v.compile_sources(sources())
 
 
 def sequence():

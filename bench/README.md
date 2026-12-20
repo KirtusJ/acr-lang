@@ -29,6 +29,10 @@ A separate experiment compares a compact validator with a direct one at a shared
 
 ## Reproducing the measurements
 
+The 2,325-byte engine belongs to the [B3 record](../tests/receipt3.py) and the [archived dispatch experiment](report_dispatch.py). Those checks preserve the original measurements. New benchmarks assemble the reference engine from the current source, compare it byte for byte with `out/compact.bin` and record the actual size and digest. A different build needs its own measurements.
+
+On Windows x64 with Python 3.11+, LLVM, Unicorn and pyelftools, run `python -O tests/engine_build.py` to [check a changed build](../tests/engine_build.py). The test appends a byte in a temporary copy of the assembly, then substitutes a stale binary of the same length.
+
 From the repository root, `python -O bench/report2.py` recomputes the dispatch summaries from the stored observations. Run `python -O bench/analyze.py` for the validator ratios. Neither command starts a fresh timing experiment.
 
 For a new Windows x64 run, follow the [test setup](../tests/README.md) and build with `python -O tools/build.py`. Then run `python -O bench/variants.py --seed 60491 --rounds 7` for the bundled programs. Its output goes under `out/`. The complete archived workload also used `--proposals`. That option expects the [scheduler](https://github.com/KirtusJ/emperor-lang/tree/04ec04e3a717533f8a9fe9d44199b0f8c6592f48) and [grid](https://github.com/KirtusJ/emperor-lang/tree/3068a5df7682c61cc92c9cadc00d221e21f23227) Git objects to be available locally. The optional tests read the pinned program bytes without running code from those trees. Omit the option for a source archive.

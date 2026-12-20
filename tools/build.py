@@ -17,6 +17,16 @@ def assembly(src, target, output):
     call(os.getenv("CLANG", "clang"), "-c", "-target", target, src, "-o", output)
 
 
+def assemble_flat(asm, obj, flat):
+    assembly(asm, "x86_64-unknown-none-elf", obj)
+    call(os.getenv("LLD", "lld"), "-flavor", "gnu", "-m", "elf_x86_64", "-Ttext=0",
+         "--oformat=binary", "--entry=emp_run", "-o", flat, obj)
+    blob = flat.read_bytes()
+    if not 0 < len(blob) <= 16384:
+        raise RuntimeError("invalid flat image extent")
+    return blob
+
+
 def build(extended=False, compact=False):
     OUT.mkdir(exist_ok=True)
     name = "emperor_b1" if extended else "emperor_b0"
@@ -25,13 +35,8 @@ def build(extended=False, compact=False):
     if compact:
         name, asm, flat = "emperor", ROOT/"engine/compact.s", OUT/"compact.bin"
     obj = OUT / (name + ".o")
-    assembly(asm, "x86_64-unknown-none-elf", obj)
+    blob = assemble_flat(asm, obj, flat)
     lld = os.getenv("LLD", "lld")
-    call(lld, "-flavor", "gnu", "-m", "elf_x86_64", "-Ttext=0", "--oformat=binary",
-         "--entry=emp_run", "-o", flat, obj)
-    blob = flat.read_bytes()
-    if not 0 < len(blob) <= 16384:
-        raise RuntimeError("invalid flat image extent")
     print("engine", len(blob), hashlib.sha256(blob).hexdigest())
     if sys.platform == "win32":
         host = OUT / (name + ".dll")

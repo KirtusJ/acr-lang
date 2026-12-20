@@ -9,11 +9,11 @@ import sys
 from time import perf_counter_ns
 
 from paired import Engine, need, adapter, OUT, call, assembly, blocks, vectors, digest, ROOT
+from build import assemble_flat
 from control import image, cell, cond, ret, end, repeat, done, trials, CAP
 import cases
 import guest
 
-PIN = "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90"
 PADS = (0,16,32,48)
 OFFS = (0,16,32,48,4080)
 NAMES = ("base","defer","memory","tree","combined","split","bounded","tail","short")
@@ -83,21 +83,25 @@ def generate(name):
         # Use the exact same instruction layout. Vary only the first ECX.
         count = {"tail":704, "short":672, "tailbug":671}[name]
         s = once(s,"    mov ecx, 768\n.endif",f"    mov ecx, {count}\n.endif")
-    return ".set PROFILE1, 1\n.set PREDICATES, 1\n"+once(s,'.include "engine/check.inc"',check)
+    wrapper = (ROOT/"engine/compact.s").read_text(encoding="utf8")
+    return once(wrapper, '.include "engine/run.s"', once(s, '.include "engine/check.inc"', check))
+
+
+def compile_sources(sources):
+    need(os.name=="nt" and (OUT/"compact.bin").is_file(), "run python -O tools/build.py on Windows")
+    blobs = {}
+    for name, source in sources:
+        stem = OUT/("var_"+name)
+        stem.with_suffix(".s").write_text(source,encoding="utf8",newline="\n")
+        blobs[name] = assemble_flat(stem.with_suffix(".s"), stem.with_suffix(".o"), stem.with_suffix(".bin"))
+    need(blobs["base"]==(OUT/"compact.bin").read_bytes(), "stale compact.bin, run python -O tools/build.py")
+    return blobs
 
 
 def compile_all():
-    need(os.name=="nt" and digest(OUT/"compact.bin")==PIN, "run python -O tools/build.py on Windows with the specified LLVM toolchain")
-    blobs = {}
-    for name in NAMES+TESTS:
-        stem = OUT/("var_"+name)
-        stem.with_suffix(".s").write_text(generate(name),encoding="utf8",newline="\n")
-        assembly(stem.with_suffix(".s"),"x86_64-unknown-none-elf",stem.with_suffix(".o"))
-        call(os.getenv("LLD","lld"),"-flavor","gnu","-m","elf_x86_64","-Ttext=0",
-             "--oformat=binary","--entry=emp_run","-o",stem.with_suffix(".bin"),stem.with_suffix(".o"))
-        blobs[name] = stem.with_suffix(".bin").read_bytes()
-        need(0<len(blobs[name])<4000, name)
-    need(blobs["base"]==(OUT/"compact.bin").read_bytes(),"reference bytes")
+    blobs = compile_sources((name, generate(name)) for name in NAMES+TESTS)
+    for name, blob in blobs.items():
+        need(len(blob)<4000, name)
     for n in ("tail","short","tailbug"):
         need(blobs[n]==blobs["base"].replace(b"\xb9\x00\x03\x00\x00",
              b"\xb9"+{"tail":704,"short":672,"tailbug":671}[n].to_bytes(4,"little"),1), "layout")
