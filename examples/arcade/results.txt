@@ -1,0 +1,11 @@
+(0, 4294967295, 2, 42, 0, []) (32, 24, 1, 0, 0, [])
+2000 movement checks OK (0, 4294967295, 39, 28, 55, [])
+225 raster checks OK (0, 4294967295, 902, 224, 902)
+Invalid sprite, count and direction rejected
+5005 rule tests passed (including synthetic non-contiguous bodies)
+growth (0, 4294967295, 94, 1, 3617) [4, 12, 11, 10, 9, 8]
+short budget, preflight and malformed opcode checks passed
+212 consecutive legal growth turns to victory passed with controlled initial state and fruit
+Standalone growth, reversal block, pause, wall, restart and turn passed
+Native HTTP growth, reversal block, pause, wall, restart and turn passed
+672 native vs JS frame comparisons passed

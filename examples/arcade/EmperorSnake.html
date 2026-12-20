@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Emperor • Snake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 32%,#314057,#131a28 80%);color:#202738;font:700 13px monospace;padding:16px 0}main{width:min(94vw,490px,67svh);min-width:min(340px,94vw);background:linear-gradient(120deg,#f9f5e5,#dbd7c9);border-radius:24px 24px 56px 24px;padding:4.5% 5%;padding:clamp(14px,2.7svh,24px);box-shadow:inset 0 3px #fff9,0 7px #aba798,0 11px #858479,0 28px 55px #0007}header,footer,.row{display:flex;align-items:center;justify-content:space-between}header{margin:0 0 14px;gap:10px}h1{font:italic 1000 clamp(28px,5svh,43px)/1 Arial,sans-serif;letter-spacing:-2px;margin:0}small{font-size:10px;letter-spacing:2.5px}#brand{flex:1}.case{background:#303643;border-radius:13px 13px 30px 13px;padding:14px 16px 12px;box-shadow:0 2px #fff,inset 1px 3px #151a23}section{position:relative;background:#c7da86;color:#1b352c;padding:9px;box-shadow:inset 2px 3px 7px #27371c77;border-radius:4px}.row{padding:1px 2px 7px;letter-spacing:1px;font-size:12px}.row strong{font-size:18px}canvas{width:100%;display:block;image-rendering:pixelated;touch-action:none;border:2px solid #344727}#mode{font-size:10px;color:#deded6;text-align:center;letter-spacing:2px;padding-top:11px}#mode:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff633f;box-shadow:0 0 6px #ff6444;margin-right:9px}button{cursor:pointer;font:bold 12px monospace;letter-spacing:1px;background:#252b38;color:#fff8e9;border:0;box-shadow:0 4px #111620;border-radius:8px;padding:10px;touch-action:manipulation}button:active{transform:translateY(3px);box-shadow:none}#sound{color:#283044;background:#e8e4d8;border:1px solid #bdbbac;box-shadow:0 2px #aaa89c;font-size:11px}#action{background:#e74825;box-shadow:0 5px #9e311f;padding:16px 20px;border-radius:30px;font-size:14px;min-width:124px}footer{padding:18px 9px 2px;gap:8px}.pad{display:grid;grid-template-columns:repeat(3,clamp(32px,5svh,42px));grid-template-rows:repeat(3,clamp(30px,4.5svh,38px));filter:drop-shadow(0 3px #141926)}.pad button,.hub{border-radius:4px;box-shadow:none;background:#292f3b;font-size:16px;padding:0;color:#efede1}.hub{display:grid;place-items:center;color:#111926;font-size:24px}.pad button:active{background:#414859}aside{text-align:center}#tip{font-size:10px;letter-spacing:1px;margin-top:14px}#notice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#203827;color:#d7ea99;padding:12px 20px;text-align:center;font-size:20px;white-space:nowrap}#logo{width:46px;height:52px} @media(max-height:680px){header{margin-bottom:7px}footer{padding-top:9px}.case{padding:9px}#mode{padding-top:6px}}
+</style>
+<main>
+<header><svg id="logo" viewBox="0 0 16 18" shape-rendering="crispEdges" aria-label="Emperor penguin"><path fill="#202738" d="M5 0h6v1h2v4h-1v2h1v2h1v2h1v3h-2v-1h-1v3H4v-3H3v1H1v-3h1V9h1V7h1V5H3V2h2z"/><path fill="#fffdf3" d="M8 3h3v3h-1v1H7v1H6v2H5v5h6v-5h-1V8H9V6H8z"/><path fill="#ed5724" d="M12 4h3v1h1v1h-4zM3 16h4v2H2v-1h1zm6 0h4v1h1v1H9zM5 6h2v2H5z"/><path d="M10 3h1v1h-1z"/></svg>
+<div id=brand><small>EMPEROR ARCADE</small><h1>SNAKE</h1></div><button id=sound>♪ ON</button></header>
+<div class=case><section><div class=row><span>SCORE <strong id=score>000</strong></span><span>BEST <strong id=best>000</strong></span></div>
+<canvas width=384 height=336 aria-label="Snake playfield. Use arrows, WASD or swipe. Space to start or pause."></canvas><div id=notice role=status hidden></div></section><div id=mode></div></div>
+<footer><div class=pad><i></i><button data-d=3 aria-label=Up>▲</button><i></i><button data-d=2 aria-label=Left>◀</button><div class=hub>●</div><button data-d=0 aria-label=Right>▶</button><i></i><button data-d=1 aria-label=Down>▼</button></div>
+<aside><button id=action>▶ START</button><div id=tip>ARROWS + SPACE</div></aside></footer>
+</main>
+<script>
+// Trusted bundled cells only. Small-number interpreter, no admission of outside code.
+const native=false, programs={"move": "p0NSGgEBAAA6AAQAAAAAAAEPAAAAAAAABAAPAAAAAAABDwAAAQAAAAQBDwAAAAAAAQ8AAAIAAAAEAg8AAAAAAAEPAAADAAAABAMPAAAAAAABBAAAAQAAAAEFAAD/AAAAAQYAAAQAAAAhAAMGAAAAACMAAAAAAAAAEgYAAQAAAAAhAAYFAAAAACMAAAAAAAAAIQACBgAAAAAjAAAAAAAAABQHAgAAAAAAEQgABAAAAAABCQAAAAAAACAAAwkAAAAAMAAAAAAAAAAgAAcIAAAAADAAAAAAAAAAMQAAAAAAAAAQBQIEAAAAADIAAAAAAAAAMgAAAAAAAAABCQAAAQAAACAAAwkAAAAAMAAAAAAAAAARCgYAAAAAACEAAgoAAAAAMAAAAAAAAAAQBQIAAAAAADIAAAAAAAAAMgAAAAAAAAABCQAAAgAAACAAAwkAAAAAMAAAAAAAAAABCgAAAAAAACAABwoAAAAAMAAAAAAAAAAxAAAAAAAAABEFAgQAAAAAMgAAAAAAAAAyAAAAAAAAAAEJAAADAAAAIAADCQAAAAAwAAAAAAAAACEAAgAAAAAAMAAAAAAAAAAxAAAAAAAAABEFAgAAAAAAMgAAAAAAAAAyAAAAAAAAAAAFAAAAAAAA", "snake": "p0NSGgEBAABHAOQA4gAAAAEPAAAAAAAABAAPAAAAAAABDwAAAQAAAAQBDwAAAAAAAQ8AAAIAAAAEAg8AAAAAAAEPAAADAAAABAMPAAAAAAABBAAAAQAAAAEFAADgAAAAAQYAAAAAAAABBwAAAAAAACEABgEAAAAAIwAAAAAAAAAhAAEFAAAAACMAAAAAAAAAIQACBQAAAAAjAAAAAAAAACEAAwUAAAAAIwAAAAAAAAAhAAAFAAAAADAAAAAAAAAAMQAAAAAAAAABBwAAAgAAADIAAAAAAAAAAggBAAAAAAAgAAACAAAAADAAAAAAAAAAEAEBBAAAAAABBwAAAQAAADEAAAAAAAAAEQgIBAAAAAAyAAAAAAAAAAEJAAAEAAAAAQoAAAMAAAAzAAgA3wAAAAQLCQAAAAAAIQALBQAAAAAjAAAAAAAAACAACwAAAAAAMAAAAAAAAAABBwAAAgAAADIAAAAAAAAAQgQLAAAAAABECwoAAAAAABAJCQQAAAAAEAoKBAAAAAAyAQAAAAAAACAABwQAAAAAMAAAAAAAAABCBAAAAAAAACAAAQUAAAAAMAAAAAAAAAABBwAAAwAAAAECAAD/AAAAMQAAAAAAAAAzAAEA3wAAAEAMAwAAAAAAEAMDDAAAAAAUAwMFAAAAADIBAAAAAAAAAgIDAAAAAAAyAAAAAAAAADIAAAAAAAAAAQ8AAAAAAABEAQ8AAAAAAAEPAAABAAAARAIPAAAAAAABDwAAAgAAAEQADwAAAAAAAAcAAAAAAAA=", "raster": "p0NSGgEBAAAKAOEA4AAAAAEPAAAAAAAABAAPAAAAAAABAQAAAQAAAAECAAABAAAAMwAAAOAAAAAEAwEAAAAAAEQBAwAAAAAAEAEBAgAAAAAyAQAAAAAAAAAAAAAAAAAA"};
+function execute(name,data){
+ const bytes=atob(programs[name]), r=Array(16).fill(0), b=[],scratch=new Uint8Array(2048), out=Array(bytes.charCodeAt(12)).fill(0),loops=[];
+ let pc=16, fuel=1048576;
+ function skip(either){
+   let depth=0;
+   while(pc<bytes.length){
+     let op=bytes.charCodeAt(pc);pc+=8;
+     if(op===48||op===51)depth++;
+     if(op===49&&either&&!depth)return;
+     if(op===50&&depth--===0)return;
+   }
+   throw Error('Structure')
+ }
+ while(fuel--){
+   let [op,x,y,z,l,h]=Array.from(bytes.slice(pc,pc+6),s=>s.charCodeAt(0));pc+=8;
+   switch(op){
+    case 0:return [r[x],out];
+    case 1:r[x]=l+256*h;break;
+    case 2:r[x]=r[y];break;
+    case 4:r[x]=data[r[y]];break;
+    case 16:r[x]=r[y]+r[z];break;
+    case 17:r[x]=r[y]-r[z];break;
+    case 18:r[x]=r[y]*r[z];break;
+    case 20:r[x]=r[y]%r[z];break;
+    case 32:b[x]=r[y]===r[z];break;
+    case 33:b[x]=r[y]<r[z];break;
+    case 35:if(!b[x])throw Error('Precondition');break;
+    case 48:if(!b[x])skip(true);break;
+    case 49:skip(false);break;
+    case 50:if(x){let f=loops.at(-1);if(--f.n)pc=f.pc;else loops.pop()}break;
+    case 51:if(r[y]>l+256*h)throw Error('Count');if(r[y])loops.push({pc,n:r[y]});else skip(false);break;
+    case 64:r[x]=scratch[r[y]];break;
+    case 66:scratch[r[y]]=r[x];break;
+    case 68:out[r[y]]=r[x];break;
+    default:throw Error('Opcode')
+   }
+ }
+ throw Error('Budget')
+}
+function localStep(a,f,d,s){
+ let [t]=execute('move',[16,14,a[0],d]);
+ let [e,b]=execute('snake',[t,a.length,f,s,...a]);
+ if(e!==2){a=b.slice(2,2+b[0]);f=b[1]}
+ return [e,a,f,execute('raster',[a.length,...a])[1]]
+}
+async function advance(...args){
+ if(!native)return localStep(...args);
+ let result=await fetch('/tick',{method:'POST',body:JSON.stringify(args)});
+ if(!result.ok)throw Error('Native engine unavailable');
+ return result.json()
+}
+
+const $=q=>document.querySelector(q),cv=$('canvas'),c=cv.getContext('2d'),act=$('#action'),msg=$('#notice'),ink='#1d392a',pale='#c7da86';
+$('#mode').textContent=native?'EMPEROR • NATIVE X86-64':'EMPEROR • BYTECODE';
+let a,f,d,pixels,state='ready',queue=[],timer,busy=false,high=0,muted=false,ctx;
+try{high=Number(localStorage.empSnakeBest)||0}catch{}
+function beep(freq,ms=75){
+ if(muted||!window.AudioContext)return;
+ try{ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.value=.035;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+ms/1000);o.start();o.stop(ctx.currentTime+ms/1000)}catch{}
+}
+function reset(){
+ a=[105,104,103,102,101,100,116,132,148,149,150,151];d=0;f=108;queue=[];
+ pixels=execute('raster',[a.length,...a])[1];draw()
+}
+function draw(){
+ const box=(x,y,w,h,col=ink)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ c.clearRect(0,0,384,336);
+ pixels.forEach((id,i)=>{
+  const x=i%16*24,y=Math.floor(i/16)*24;
+  box(x+1,y+1,22,22,'#79904d23');
+  if(!id)return;
+  let n=id===a.length?5:2;
+  box(x+n,y+n,24-2*n,24-2*n);
+  if(id>1){
+   let k=a[id-2]-i,dx=k===1?1:k===-1?-1:0,dy=k===16?1:k===-16?-1:0;
+   box(x+6+dx*12,y+6+dy*12,12,12);
+   box(x+9,y+9,5,5,'#56713e')
+  }
+ });
+ let x=a[0]%16*24,y=Math.floor(a[0]/16)*24;
+ c.save();c.translate(x+12,y+12);c.rotate(d*Math.PI/2);
+ box(-10,-11,19,22);box(9,-8,3,16);for(let i of [-8,2]){box(1,i,6,6,pale);box(4,i+1,3,4)}
+ box(9,-1,3,2,pale);c.restore();
+ if(f<224){
+ x=f%16*24;y=Math.floor(f/16)*24;
+ const apple=['0000100','0001000','0110110','1111111','1011111','1111111','0111110','0010100'];
+ apple.forEach((line,j)=>[...line].forEach((v,i)=>{if(v==='1')box(x+2+i*3,y+j*3,3,3)}))
+ }
+ let points=a.length-12;
+ if(points>high){high=points;try{localStorage.empSnakeBest=high}catch{}}
+ $('#score').textContent=String(points).padStart(3,'0');$('#best').textContent=String(high).padStart(3,'0')
+}
+function set(s){
+ state=s;clearTimeout(timer);
+ msg.hidden=['run','ready'].includes(s);
+ msg.textContent=({pause:'PAUSED',lost:'GAME OVER',win:'BOARD CLEARED',error:'HOST OFFLINE'})[s]||'';
+ act.textContent=({run:'Ⅱ PAUSE',pause:'▶ RESUME',ready:'▶ START',error:'RETRY'})[s]||'↻ AGAIN';
+ if(s==='run'&&!busy)schedule()
+}
+function schedule(){timer=setTimeout(tick,Math.max(85,205-5*(a.length-12)))}
+async function tick(){
+ if(state!=='run'||busy)return;
+ busy=true;
+ try{
+  let turn=queue.shift()??d;d=turn;
+  let [e,body,fruit,p]=await advance(a,f,turn,Math.floor(Math.random()*224));
+  if(e===2){beep(95,330);set('lost');return}
+  a=body;f=fruit;pixels=p;d=turn;draw();
+  if(e)beep(880,140);if(e===3)set('win')
+ }catch(err){console.error(err);set('error')}
+ finally{busy=false;if(state==='run')schedule()}
+}
+function toggle(){
+ if(state==='run'){set('pause');return}
+ if(!['pause','ready'].includes(state))reset();
+ beep(440);set('run')
+}
+function steer(v){
+ if(state==='ready')toggle();
+ if(state!=='run'||queue.length>=2)return;
+ let last=queue.at(-1)??d;
+ if((last-v)%2!==0)queue.push(v)
+}
+act.onclick=toggle;
+$('#sound').onclick=()=>{muted=!muted;$('#sound').textContent=muted?'♪ OFF':'♪ ON';beep(660)};
+document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>steer(+el.dataset.d));
+onkeydown=e=>{
+ let k=e.key.toLowerCase(),v=['arrowright','arrowdown','arrowleft','arrowup','d','s','a','w'].indexOf(k);
+ if(v>=0||[' ','p','enter'].includes(k)){e.preventDefault();if(!e.repeat)v>=0?steer(v%4):toggle()}
+};
+document.onvisibilitychange=()=>{if(document.hidden&&state==='run')set('pause')};
+let touch;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);touch=[e.clientX,e.clientY]};
+cv.onpointerup=e=>{if(!touch)return;let x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))>12)steer(Math.abs(x)>Math.abs(y)?x>0?0:2:y>0?1:3)};
+reset()
+</script></html>
