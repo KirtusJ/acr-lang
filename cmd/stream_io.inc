@@ -2,13 +2,16 @@
 # directories. This is a disk-file port, not a filesystem sandbox.
 # Resolve RCX into pathName. Require a drive-letter path. Exclude explicit
 # device namespaces, UNC paths, alternate streams and DOS device aliases.
+# Both path resolution and publication return zero in EDX on success.
+.seh_proc .path
 .path:
     sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
     mov edx, 32768
     lea r8, [rip+pathName]
     xor r9d, r9d
     call GetFullPathNameW
-    add rsp, 40
     cmp eax, 4
     jb .badPath
     cmp eax, 32768
@@ -100,18 +103,24 @@
     cmp r9, 0x6c7074             # lpt0..9
     je .badPath
 .pathOK:
-    clc
+    xor edx, edx
+    add rsp, 40
     ret
 .badPath:
-    stc
+    mov edx, 1
+    add rsp, 40
     ret
+.seh_endproc
 
 # Only a complete, nonempty result reaches here. Write a CREATE_NEW sibling
 # with no sharing. Rename the open file after flush with ReplaceIfExists=0.
 # A failed write or rename requests deletion by handle. If close or stdout
 # fails after the rename, the complete file may already be visible.
+.seh_proc .publish
 .publish:
     sub rsp, 72
+    .seh_stackalloc 72
+    .seh_endprologue
     lea rsi, [rip+pathName]
     lea rdi, [rip+temporary]
     mov ecx, [rip+pathBytes]
@@ -169,8 +178,8 @@
     call CloseHandle
     test eax, eax
     jz .cannotPublish
+    xor edx, edx
     add rsp, 72
-    clc
     ret
 .discard:
     mov rcx, r14
@@ -181,9 +190,10 @@
     mov rcx, r14
     call CloseHandle
 .cannotPublish:
+    mov edx, 1
     add rsp, 72
-    stc
     ret
+.seh_endproc
 .remove: .byte 1
 .bss
 .balign 8

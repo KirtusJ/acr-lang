@@ -2,6 +2,7 @@
 # No supplied text or bytes are ever called. Only fresh outputs are published.
 .intel_syntax noprefix
 .set ARG_UNIT, 2
+.set MATCH_ONLY, 1
 .text
 .include "cmd/args.inc"
 .include "cmd/read.inc"
@@ -10,10 +11,16 @@
 .include "native/x64/assemble.inc"
 
 .globl start
+.seh_proc start
 start:
+    .irp saved, rbx, rbp, rsi, rdi, r12, r13, r14, r15
+    push \saved
+    .seh_pushreg \saved
+    .endr
+    sub rsp, 72
+    .seh_stackalloc 72
+    .seh_endprologue
     cld
-    and rsp, -16
-    sub rsp, 64
     call GetCommandLineW
     mov rcx, rax
     lea rdx, [rip+argc]
@@ -23,30 +30,32 @@ start:
     lea r13, [rax+8]
     cmp dword ptr [rip+argc], 2
     jb .usage
+.macro command name, target
     mov rsi, [r13]
-    lea rcx, [rip+.LhelpName]
+    lea rcx, [rip+\name]
     call .Lmatch
     test eax, eax
-    jnz .help
-    mov rsi, [r13]
-    lea rcx, [rip+.LcheckName]
-    call .Lmatch
-    test eax, eax
-    jnz .checkOnly
-    mov rsi, [r13]
-    lea rcx, [rip+.LrawName]
-    call .Lmatch
-    test eax, eax
-    jnz .raw
-    mov rsi, [r13]
-    lea rcx, [rip+.LobjName]
-    call .Lmatch
-    test eax, eax
-    jz .usage
+    jnz \target
+.endm
+    command .LhelpName, .help
+    command .LcheckName, .checkOnly
+    command .LpackName, .pack
+    command .LverifyName, .verify
+    command .LwrapName, .wrap
+    command .LlibraryName, .library
+    command .LrawName, .raw
+    command .LobjName, .external
+    jmp .usage
+.wrap:
+    mov byte ptr [rip+packed], 1
+.external:
     cmp dword ptr [rip+argc], 5
     jne .usage
-    # One external COFF symbol of 1..8 ASCII bytes. No string indirection.
     mov rsi, [r13+8]
+    add r13, 8
+.symbolStart:
+    # The same external names work in COFF and PE. Clear shorter repeats.
+    mov qword ptr [rip+symbol], 0
     lea rdi, [rip+symbol]
     xor ecx, ecx
 .symbolLoop:
@@ -54,7 +63,7 @@ start:
     test ax, ax
     jz .symbolEnd
     cmp ecx, 8
-    jae .usage
+    jae .badName
     cmp ax, '_'
     je .symbolOK
     movzx edx, ax
@@ -63,38 +72,61 @@ start:
     cmp edx, 25
     jbe .symbolOK
     test ecx, ecx
-    jz .usage
+    jz .badName
     movzx edx, ax
     sub edx, '0'
     cmp edx, 9
-    ja .usage
+    ja .badName
 .symbolOK:
     stosb
     inc ecx
     jmp .symbolLoop
 .symbolEnd:
     test ecx, ecx
-    jz .usage
-    add r13, 8
+    jz .badName
+    cmp dword ptr [rip+functions], 0
+    jne .libraryFile
     jmp .source
 .raw:
     cmp dword ptr [rip+argc], 4
     jne .usage
 .source:
     mov rcx, [r13+8]
+.loadFunction:
     call .path
-    jc .io
+    test edx, edx
+    jnz .io
     lea rdx, [rip+input]
     mov r8d, 16384
     call .read
-    jc .io
-    mov rcx, [r13+16]
-    call .path
-    jc .io
+    test edx, edx
+    jnz .io
+    # A short source can follow a long one. Restore the lookahead sentinel.
+    lea rsi, [rip+input]
+    mov word ptr [rsi+rax], 0
+    cmp byte ptr [rip+packed], 0
+    je .textInput
+    cmp dword ptr [rip+functions], 0
+    jne .append
+    cmp eax, 128
+    ja .reject
+    mov ecx, eax
+    lea rdi, [rip+body]
+    rep movsb
+    jmp .one
+.textInput:
     call .Lassemble
     test eax, eax
     jz .syntax
+    lea rsi, [rip+body]
+    cmp dword ptr [rip+functions], 0
+    jne .append
+.one:
     mov ebp, eax
+    mov rcx, [r13+16]
+    call .path
+    test edx, edx
+    jnz .io
     lea rcx, [rip+body]
     mov edx, ebp
     call emx_check
@@ -125,19 +157,23 @@ start:
     lea rax, [rip+output]
     sub rdi, rax
     mov [rip+outputSize], edi
+.publishFile:
     call .publish
-    jc .io
+    test edx, edx
+    jnz .io
     jmp .success
 .checkOnly:
     cmp dword ptr [rip+argc], 3
     jne .usage
     mov rcx, [r13+8]
     call .path
-    jc .io
+    test edx, edx
+    jnz .io
     lea rdx, [rip+input]
     mov r8d, 16384
     call .read
-    jc .io
+    test edx, edx
+    jnz .io
     mov edx, eax
     lea rcx, [rip+input]
     call emx_check
@@ -199,6 +235,8 @@ start:
     mov ecx, r15d
     call ExitProcess
     ud2
+.include "native/x64/library.inc"
+.seh_endproc
 
 .section .rdata,"dr"
 .Lheader:
@@ -216,13 +254,21 @@ start:
     .long 4
 .Lhex: .ascii "0123456789abcdef"
 .LobjName: .asciz "object"
+.LwrapName: .asciz "wrap"
 .LcheckName: .asciz "check"
+.LlibraryName: .asciz "library"
+.LpackName: .asciz "pack"
+.LverifyName: .asciz "verify"
 .Lguide:
     .ascii "Emperor x86-64    Windows x64 leaf functions\n"
     .ascii "  emx --raw  SOURCE.emx NEW.bin\n"
     .ascii "  emx object SYMBOL SOURCE.emx NEW.obj\n"
+    .ascii "  emx wrap   SYMBOL CODE.bin NEW.obj\n"
     .ascii "  emx check  CODE.bin\n"
-    .ascii "Use local paths. The checker reads raw instruction bytes only.\n"
+    .ascii "  emx pack NEW.dll SYMBOL CODE.bin [SYMBOL CODE.bin ...]\n"
+    .ascii "  emx library NEW.dll SYMBOL SOURCE.emx [SYMBOL SOURCE.emx ...]\n"
+    .ascii "  emx verify LIBRARY.dll\n"
+    .ascii "Use local paths and 1..16 unique symbols in ascending ASCII order.\n"
 .set .LguideLen, .-.Lguide
 .Lok: .ascii "OK\n"
 .set .LokLen, .-.Lok
@@ -243,5 +289,5 @@ transferred: .zero 4
 last: .zero 1
 symbol: .zero 8
 outputSize: .zero 4
-output: .zero 210
+output: .zero 3072
 input: .zero 16386

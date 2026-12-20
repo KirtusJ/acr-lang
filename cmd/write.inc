@@ -1,5 +1,8 @@
+.seh_proc .write
 .write:
     sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
 .more:
     mov rcx, r14
     mov rdx, rsi
@@ -24,3 +27,4 @@
     xor eax, eax
     add rsp, 40
     ret
+.seh_endproc

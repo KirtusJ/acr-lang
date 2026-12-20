@@ -53,13 +53,15 @@ start:
     lea rdx, [rbx+First+1024]
     mov r8d, 8208
     call .read
-    jc .io
+    test edx, edx
+    jnz .io
     mov [rbx+First+496], eax
     mov rcx, [r13+8]
     lea rdx, [rbx+Second+1024]
     mov r8d, 8208
     call .read
-    jc .io
+    test edx, edx
+    jnz .io
     mov [rbx+Second+496], eax
     mov r12, rbx
     mov rcx, [r13+16]

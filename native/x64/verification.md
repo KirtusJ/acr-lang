@@ -10,6 +10,8 @@ Start in a trusted checkout on Windows x64 with Clang, LLD and 64-bit CPython 3.
 .\native\x64\build.cmd
 python -B -O tools/build.py
 python -B -O tests/x64.py
+python -B -O tests/x64_library.py
+python -B -O tests/x64_frames.py
 python -B -O tests/x64_check.py
 python -B -O tests/x64_proof.py
 python -B -O tests/x64_guest.py
@@ -41,6 +43,20 @@ Each call checked the status, result word and two surrounding words. The first t
 
 A single changed condition in credit, `cmovb` in place of `cmova`, is structurally legal. The checker accepted that variant and the mathematical check found a counterexample. The variant was never called. With balance 10, increment 4 and ceiling 18, the incorrect comparison would return 18 instead of 14.
 
+## Application boundary
+
+[Library tests](../../tests/x64_library.py) used a private working directory with an empty PATH. One case had only the native tool and the three binary inputs. For each count from 1 to 16, the tests compared both input routes with a separately written PE serializer. Windows loaded the two 16-export files at distinct addresses, resolved each name and ordinal, and ran four input triples per function. The tests also exercised stale input suffixes, truncation, duplicate names, ordering, oversized bodies, failed late inputs, refusal to replace a file, altered metadata, padding and machine code. The valid but incorrect conditional move passed the structural check as expected. No modified test DLL was loaded.
+
+[Native call measurements](../../bench/x64/README.md) use the same generated library. They include the caller's loop and distinguish the result for each function.
+
+## Core packaging
+
+The [Core build](../../tools/build.py) assembles ELF by default. For Windows COFF it supplies `-Wa,-defsym,EMP_COFF=1`. The [entry](../../engine/run.s) records eight nonvolatile pushes for Windows and marks ELF objects with a non-executable stack note. The flat bytes for all three builds stayed unchanged. The compact SHA-256 is `68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90`.
+
+[Object and frame tests](../../tests/x64_frames.py) inspect all three ELF notes and the exact Windows function boundaries and unwind records. Windows [RtlVirtualUnwind](https://learn.microsoft.com/en-us/windows/win32/api/winnt/nf-winnt-rtlvirtualunwind) reconstructed the synthetic return address, caller stack pointer and eight saved register values at 18 instruction positions per DLL. The [standard runner](../../cmd/windows.s) links the described engine object. The command tests cover functional behavior. The synthetic unwind checks apply only to the three engine exports. Flat bytes embedded in other tools carry no Windows frame table by themselves.
+
+The [three-way comparison](../../tests/reference.py) matched 9,847 host cases across Core, Rust and Python, including six invalid image lengths. This evidence concerns the portable profiles. It supplies no proof for the native library format.
+
 ## Guest observations
 
 The [guest driver](../../tests/x64_guest.py) pins the raw routine digests and verifies that the same payload occurs exactly once in both executable files. The [fixture](guest.inc) supplies Windows-compatible register arguments, calls the three leaves directly, and checks the full return statuses and output words before reporting one character per call.
@@ -52,4 +68,4 @@ The [guest driver](../../tests/x64_guest.py) pins the raw routine digests and ve
 
 The leading X marks the firmware handoff. Lowercase hex characters show the low result digits. R marks a rejected balance and O marks arithmetic overflow. The failure control changes an expected value while keeping the functions identical. The emulator's exit codes are fixture conventions. [Normal receipt](../../evidence/x64/emx_calls.json) · [Failure control](../../evidence/x64/emx_wrong.json)
 
-Both guests used disposable, offline virtual machines with the same QEMU x86-64 emulation and host. This checks two caller environments. Physical firmware, other processors, cross-architecture portability, timing, fault handling and whole-application migration remain untested.
+Both guests used disposable, offline virtual machines with the same QEMU x86-64 emulation and host. This checks two callers of the raw functions. The guest observations do not cover the Windows DLL loader, physical firmware, other processors, guest timing, fault handling or whole-application migration.

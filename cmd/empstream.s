@@ -42,11 +42,13 @@ start:
     jne .usage
     mov rcx, [r13]
     call .path
-    jc .bundleIO
+    test edx, edx
+    jnz .bundleIO
     lea rdx, [rip+bundle]
     mov r8d, MaxImages * 8208
     call .read
-    jc .bundleIO
+    test edx, edx
+    jnz .bundleIO
 
     # Parse N only after establishing the header extent. One private
     # mailbox per image keeps a stable copy across nonsequential turns.
@@ -98,11 +100,13 @@ start:
 
     mov rcx, [r13+8]
     call .path
-    jc .inputIO
+    test edx, edx
+    jnz .inputIO
     lea rdx, [rip+input]
     mov r8d, MaxBytes
     call .read
-    jc .inputIO
+    test edx, edx
+    jnz .inputIO
     mov [rip+inputSize], rax
     mov rsi, [r13+16]
     lea rcx, [rip+.dash]
@@ -111,16 +115,19 @@ start:
     jnz .ready
     mov rcx, [r13+16]
     call .path
-    jc .assetIO
+    test edx, edx
+    jnz .assetIO
     lea rdx, [rip+asset]
     mov r8d, MaxBytes
     call .read
-    jc .assetIO
+    test edx, edx
+    jnz .assetIO
     mov [rip+assetSize], rax
 .ready:
     mov rcx, [r13+24]
     call .path
-    jc .outputPath
+    test edx, edx
+    jnz .outputPath
     # Initial F0..11, output and scratch start zero. Read input at 0.
     lea rbx, [rip+boxes]
     lea rdi, [rbx+F+96]
@@ -223,7 +230,8 @@ start:
     cmp qword ptr [rip+outputSize], 0
     je .empty
     call .publish
-    jc .outputIO
+    test edx, edx
+    jnz .outputIO
     xor ebp, ebp
     mov edx, -1
     xor r15d, r15d

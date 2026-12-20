@@ -1,4 +1,4 @@
-# Private, single-use assembler for the Windows CLI. Never jumps to input.
+# Private assembler for the Windows CLI. Never jumps to input.
 # RSI scans the source, RDI writes at most 110 body bytes plus 18 terminal
 # bytes. R14 indexes pending forward branches. R15 marks the final commit.
 # Input has a trailing zero in allocated storage. Interior NULs are invalid.
@@ -49,7 +49,11 @@
 .LcarryWord:  .ascii "overflow"
 .text
 
+.seh_proc .Lassemble
 .Lassemble:
+    sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
     lea rsi, [rip+input]
     mov ecx, [rip+size]
     mov dword ptr [rip+line], 1
@@ -97,7 +101,8 @@
     jnz .LbadSource
     lea r8, [rip+.Lmnemonics]
     call .Llookup
-    jc .LbadSource
+    cmp eax, -1
+    je .LbadSource
     mov ebp, eax
     cmp eax, 0xff
     je .Lcommit
@@ -138,7 +143,8 @@
 .Loperands:
     lea r8, [rip+.Lregs]
     call .Llookup
-    jc .LbadSource
+    cmp eax, -1
+    je .LbadSource
     mov r12d, eax
     call .Lskip
     cmp al, ','
@@ -148,7 +154,8 @@
     je .Limmediate
     lea r8, [rip+.Lregs]
     call .Llookup
-    jc .LbadSource
+    cmp eax, -1
+    je .LbadSource
     # Most operations use r/m as destination. CMOV uses reg.
     mov edx, eax
     cmp ebp, 0x42
@@ -247,6 +254,7 @@
     jmp .LnextLine
 .LbadSource:
     xor eax, eax
+    add rsp, 40
     ret
 
 .LdoneSource:
@@ -271,7 +279,9 @@
     rep movsb
     sub rdi, rbx
     mov eax, edi
+    add rsp, 40
     ret
+.seh_endproc
 
 # Skip horizontal space, return first unconsumed byte in AL.
 .Lskip:
@@ -285,7 +295,11 @@
     jmp .Lskip
 .Lskipped:
     ret
+.seh_proc .Llookup
 .Llookup:
+    sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
     call .Lword
     test rax, rax
     jz .Lunknown
@@ -297,14 +311,20 @@
     add r8, 16
     jmp .Lentry
 .Lunknown:
-    stc
+    mov eax, -1
+    add rsp, 40
     ret
 .Lfound:
     movzx eax, byte ptr [r8+8]
-    clc
+    add rsp, 40
     ret
+.seh_endproc
 
+.seh_proc .Lword
 .Lword:
+    sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
     call .Lskip
     lea rdx, [rip+token]
     mov qword ptr [rdx], 0
@@ -326,10 +346,13 @@
     jmp .Lletter
 .LwordEnd:
     mov rax, [rdx]
+    add rsp, 40
     ret
 .LnoWord:
     xor eax, eax
+    add rsp, 40
     ret
+.seh_endproc
 
 .Lterminal:
     mov [r9], rax

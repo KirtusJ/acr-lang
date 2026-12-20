@@ -1,7 +1,11 @@
 # RCX path, RDX destination, R8D capacity. Trust the operator to give
 # stable local input paths. Require disk handles and a consistent size.
+# Return the length in EAX and a separate error flag in EDX.
+.seh_proc .read
 .read:
     sub rsp, 72
+    .seh_stackalloc 72
+    .seh_endprologue
     mov rdi, rdx
     mov esi, r8d
     mov edx, 0x80000000
@@ -61,13 +65,14 @@
     test eax, eax
     jz .readError
     mov eax, [rip+size]
+    xor edx, edx
     add rsp, 72
-    clc
     ret
 .closeRead:
     mov rcx, r12
     call CloseHandle
 .readError:
+    mov edx, 1
     add rsp, 72
-    stc
     ret
+.seh_endproc

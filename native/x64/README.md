@@ -1,8 +1,21 @@
 # Emperor x86-64
 
-Emperor x86-64 is an experimental assembly language for bounded unsigned functions. The assembler writes x86-64 instructions directly. An independent decoder checks the complete instruction stream before the assembler publishes either raw bytes or an AMD64 COFF object.
+Emperor x86-64 is an experimental assembly language for bounded unsigned functions. A program is a [canonical instruction stream](contract.md#byte-grammar) of at most 128 bytes. The optional text spelling uses explicit registers. Both routes use the same independent byte checker.
 
-The [assembler](assemble.inc), [checker](check.s) and [Windows command](emx.s) are written in x86-64 assembly. The emitted functions require no Emperor engine, allocator, system call or scripting runtime. Use a host language for orchestration, files and user interfaces.
+The [assembler](assemble.inc), [checker](check.s), [library writer](library.inc) and [Windows command](emx.s) are written in x86-64 assembly. The emitted functions require no Emperor engine, allocator, system call or scripting runtime. A host application supplies the surrounding workflow.
+
+## Binary input
+
+With a built `emx.exe` in `out`, these commands require only the executable, the binary inputs and Windows x64. Use fresh file names. Each function gets a name at the application boundary.
+
+```powershell
+.\out\emx.exe check native\x64\examples\credit.bin
+.\out\emx.exe pack out\accounts.dll credit native\x64\examples\credit.bin sum native\x64\examples\sum.bin
+.\out\emx.exe verify out\accounts.dll
+.\out\emx.exe wrap credit native\x64\examples\credit.bin out\credit.obj
+```
+
+`pack` produces a ready-to-load DLL. `wrap` produces an object for an application that already has a link step. The [library format](library.md) specifies the accepted subset. A valid file may still compute the wrong value. Compare each artifact to an approved build before use.
 
 ## A first function
 
@@ -27,16 +40,18 @@ All the instructions through the final carry test correspond directly to Intel m
 
 ## Build on Windows x64
 
-Run these commands in PowerShell at the repository root. Building the assembler and linking examples require LLVM's Clang and LLD on PATH or the environment variables `CLANG` and `LLD` set to full executable paths. The built assembler can produce new raw files and objects on its own.
+Run these commands in PowerShell at the repository root. Building the tool itself requires LLVM's Clang and LLD on PATH or the environment variables `CLANG` and `LLD` set to full executable paths. To start from the optional text form, use these commands.
 
 ```powershell
 .\native\x64\build.cmd
 .\out\emx.exe --raw native\x64\examples\credit.emx out\credit.bin
 .\out\emx.exe check out\credit.bin
 .\out\emx.exe object credit native\x64\examples\credit.emx out\credit.obj
+.\out\emx.exe library out\credit.dll credit native\x64\examples\credit.emx
+.\out\emx.exe verify out\credit.dll
 ```
 
-Choose new names for outputs. The command refuses to replace an existing file. The object command takes one external symbol name of one to eight ASCII letters, digits or underscores. The first character must be a letter or underscore. The raw checker accepts the exact body plus exits, with no file header. It does not inspect the contents of a DLL or an object container.
+The command refuses to replace an existing file. Each symbol has one to eight ASCII letters, digits or underscores. The first character must be a letter or underscore. For `library` and `pack`, supply 1–16 name and file pairs in strictly increasing ASCII name order. `check` accepts the exact body plus exits. `verify` checks the entire Emperor DLL as data. Neither mode executes the file. COFF objects require a separate link check.
 
 Exit 0 indicates success. Exit 1 indicates rejected source or instructions. Exit 2 indicates a usage, path, file or reporting error. A syntax error identifies the source line. The independent checker gives a single structural error. Use trusted local paths and directories. Publication uses a flushed temporary sibling and a rename without replacement. A reporting failure can follow publication. Check both the command status and the intended artifact.
 
@@ -48,7 +63,7 @@ Build [credit](examples/credit.emx), [reserve](examples/reserve.emx) and [sum](e
 .\native\x64\examples.cmd out\leaves
 ```
 
-A Windows x64 C caller can link `out\leaves\examples.lib` and use this declaration.
+A Windows x64 C caller can link the individual `out\leaves\credit.obj` with its own application or resolve the named export from the DLL. The declaration is the same.
 
 ```c
 #include <stdint.h>
@@ -88,6 +103,6 @@ Check input types and ranges before conversion. A foreign-function binding can t
 
 Existing `.emp` and `.emps` programs retain their formats. The native assembler neither translates them nor accepts them as native executable files. Existing applications such as Folio still use Core. A future port to another processor would need its own encodings, ABI and independent checks.
 
-This first subset covers register arithmetic and a single result. General memory access, loops, calls, interrupts and full applications are outside it. A broader transition requires explicit bounds for memory and control flow, host integration, migration tests and direct measurements against comparable native code. No deployment qualification or speed advantage is claimed.
+This first subset covers register arithmetic and a single result. General memory access, loops, calls, interrupts and full applications are outside it. The [warm call measurements](../../bench/x64/README.md) vary by function. Neither deployment qualification nor a general speed advantage follows.
 
 [Instruction contract](contract.md) · [Verification and limitations](verification.md) · [Emperor](../../README.md)

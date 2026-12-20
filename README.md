@@ -26,14 +26,15 @@
   <a href="tests/README.md">Verification</a>
 </p>
 
-**[Emperor x86-64](native/x64/README.md)** is an experimental assembly language. The assembler produces raw machine instructions or a linkable Windows object. A separate checker enforces a small instruction set, register initialization, checked arithmetic and fixed exits. Existing languages handle scripting and applications can call the resulting functions directly.
+**[Emperor x86-64](native/x64/README.md)** is an experimental, machine-first assembly language. Its primary program form is a short sequence of x86-64 instructions. A producer can supply bytes directly or use the optional text assembler. The checker enforces register initialization, checked unsigned arithmetic and fixed exits. Applications call the resulting functions through the Windows x64 ABI.
 
 ```powershell
 .\native\x64\build.cmd
-.\out\emx.exe object credit native\x64\examples\credit.emx out\credit.obj
+.\out\emx.exe pack out\accounts.dll credit native\x64\examples\credit.bin
+.\out\emx.exe verify out\accounts.dll
 ```
 
-Use Windows x64 with Clang and LLD on PATH and a fresh output name. The [first three functions](native/x64/examples/) cover unsigned register arithmetic. See the [calling example](native/x64/README.md#call-it-from-an-existing-language) and [verification scope](native/x64/verification.md). The native assembler does not accept general x86 code or convert existing Emperor programs.
+Building `emx.exe` from source takes Clang and LLD. Once built, the tool writes a [Windows DLL](native/x64/library.md) on its own. Choose a new output name. The DLL needs no Emperor runtime. See the [calling example](native/x64/README.md#call-it-from-an-existing-language), [checks](native/x64/verification.md) and [comparison with optimized C](bench/x64/README.md). The current native subset covers register arithmetic with one result.
 
 ## Existing binary programs
 

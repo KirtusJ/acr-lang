@@ -8,6 +8,7 @@
     movzx \reg, byte ptr [rsi + \off]
 .endif
 .endm
+.ifndef MATCH_ONLY
 .Linput:
     xor r8d, r8d
     xor ecx, ecx
@@ -80,6 +81,7 @@
     mov [rbx + 504], eax
     mov eax, 1
     ret
+.endif
 .Lmatch:
     # RCX points to an ASCII literal including its zero terminator.
     getunit edx
@@ -97,9 +99,11 @@
     ret
 .LrawName: .asciz "--raw"
 .LhelpName: .asciz "--help"
+.ifndef MATCH_ONLY
 .Lusage: .ascii "Emperor   x86-64   profiles 0 and 1\nUsage: emperor [--raw] FILE.emp [HEX|- [BUDGET]]\n"
 .set .LusageSize, . - .Lusage
 .Lio: .ascii "emperor: cannot read the program file\n"
 .set .LioSize, . - .Lio
 .Lconsole: .ascii "emperor: redirect binary output to a file or pipe\n"
 .set .LconsoleSize, . - .Lconsole
+.endif

@@ -1,6 +1,6 @@
 # Native integer function contract
 
-The accepted object of review is one contiguous x86-64 instruction stream. An assembler, a linker and a calling program each have a distinct responsibility. The [assembler](assemble.inc) encodes source. The [checker](check.s) reads the complete bytes before publication. The caller must ensure that its linked entry still points to those bytes and obey the ABI.
+The unit of review is one contiguous x86-64 instruction stream. A producer may supply the bytes directly or use the [assembler](assemble.inc). The [checker](check.s) reads the complete bytes before publication. The [library writer](library.md) can package these functions without a separate linker. The caller must ensure that its entry still points to the approved bytes and obey the ABI.
 
 ## Call boundary
 

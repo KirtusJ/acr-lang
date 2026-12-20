@@ -74,13 +74,14 @@ class Native(unittest.TestCase):
         self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
 
     def test_examples(self):
-        # Link only the three project-owned examples. Compare all bytes before
+        # Package only the three project-owned examples. Compare all bytes before
         # a call. Never invoke fuzzed bytes, hand-edited objects or source input.
         lib = self.tmp / "cases"
         run("cmd.exe", "/d", "/c", "native\\x64\\examples.cmd", str(lib))
         raw = {}
         for name in ("credit", "reserve", "sum"):
             raw[name] = (lib / (name + ".bin")).read_bytes()
+            self.assertEqual(raw[name], (EXAMPLES / (name + ".bin")).read_bytes())
             self.assertEqual(raw[name], llvm((EXAMPLES / (name + ".emx")).read_text("ascii"), self.tmp))
             coff(name, (lib / (name + ".obj")).read_bytes(), raw[name])
         engine = Engine(compact=True)

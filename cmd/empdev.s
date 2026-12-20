@@ -82,7 +82,8 @@ start:
     lea rdx, [rbx+1024]
     mov r8d, 8208
     call .read
-    jc .io
+    test edx, edx
+    jnz .io
     mov [rbx+496], eax
     mov rsi, [r13+16]
     lea rcx, [rip+.dash]
@@ -98,7 +99,8 @@ start:
     lea rdx, [rbx+512]
     mov r8d, 256
     call .read
-    jc .io
+    test edx, edx
+    jnz .io
 .combine:
     mov edi, eax
     mov ecx, [rip+trial+500]
