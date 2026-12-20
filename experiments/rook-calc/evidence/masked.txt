@@ -1,0 +1,4 @@
+EMPEROR OS   /   ROOK 02    x86-64   PIT + IRQ0   /   3 TASKS
+c SCIENTIFIC CALCULATOR    p pause/resume    f fault    r recover    h halt
+Hex jobs      00 source   01 sink   02 beacon   03 idle   04 halt
+IR JB ER FL MS TX RX HB QM PS

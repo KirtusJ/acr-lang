@@ -1,0 +1,78 @@
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GNU assembler (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or later.
+This program has absolutely no warranty.
+This assembler was configured for a target of `x86_64-linux-gnu'.
+   512 boot.bin
+ 37616 payload.bin
+    88 beacon.emp
+   816 exact.emp
+   320 guide.emp
+   440 number.emp
+   952 policy.emp
+   488 sequence.emp
+    80 sink.emp
+    88 source.emp
+ 65536 Rook.img
+106936 total
+   text	   data	    bss	    dec	    hex	filename
+  37611	      0	  21008	  58619	   e4fb	rook.elf
+e3d37b16699b025790e1e25015868915e6622031d9a8d174716cfc2215c729ba  Rook.img
+18340dec72a89fcb24f05e2779981612b18976cbb918e89e7d1600d5008ae1eb  masked.img
+7dbe61caae9e1eb78a61fd400d447ef68ac0ed1c1aacca8b2ff40fc585abf71b  dirty.img
+41deb78c258401fcc52addf89f07a1f19aa48311426102599af739c8d365de2d  beacon.emp
+33918de9fdb5c9ce5af49e9aeb425b36da37626b3ee91f226ef5cdddec6dfcd2  exact.emp
+f2e8ad2d2de70814d84669b07009eee5c919a3df57bc7092a228661182e90dad  guide.emp
+c09d3bbd498ea87087dd3d483923e031814a816b78e5682954218126225e375f  number.emp
+57b1016e70697ddccebe8bfa69a8099448de4d1d301a5ff27e5c0524edb649a8  policy.emp
+d3c9067236356a4bccd3da3971a0d772b358c8be2fc664f2abb6d55b9d485080  sequence.emp
+a88ca4bf6913bd03a63429f2988b0362cd6d56a9b1d8bccc0cef5fade99b5fa5  sink.emp
+41deb78c258401fcc52addf89f07a1f19aa48311426102599af739c8d365de2d  source.emp
+a76dd63aa5225b3c785582519217c3ee0bde4a565768fc06e6cdb6daff406d33  engine/compact.s
+6c4584c77745a073cac4a55c6f48b86b0268d758ffec5b3f7184861d08765927  engine/run.s
+38592ec5f7a9dcde057a84e20805cd21add8d31d9411786dc3280abcbb30337b  engine/blocks.inc
+718d93e9e10dde72a98c960efaacd56665acc8662398065d2bec92f2c42089ad  engine/check.inc
+af72f20fc44cb1d3cd69b9bd2fd3bcc99151f72766715de689974d56975a2b68  engine/predicates.inc
+policy 9216 matched; observed peak 127 bound 139
+single-field invalid state traps passed
+source 256 matched; bound 9 staged output discarded on short budget
+sink 65536 matched; bound 8 staged output discarded on short budget
+beacon 256 matched; bound 9 staged output discarded on short budget
+No vector registers found in objdump. Engine call site:
+cli
+mov    $0x20210,%ecx
+sub    $0x20,%rsp
+call   cf46 <acr_run>
+sti
+Standalone optimized native.py refused as intended
+policy cells 117 constant loads 39
+RC-01 control reproduced mixed-error precedence, 256 middle bytes and stale tail
+Two BIOS packets reconstruct the linked payload across the 64 KiB boundary
+Numeric field syntax, diagnostic order, 256 middle bytes and stale tails passed
+5640 exact arithmetic cases and 167 budget cuts passed
+Guide transitions, invalid counts, all sequence tokens and 1..8 step lengths passed
+pc dispatch, starvation, quarantine, heartbeat, PS/2 pause, serial resume, recovery and halt passed
+q35 dispatch, starvation, quarantine, heartbeat, PS/2 pause, serial resume, recovery and halt passed
+IRQ0 masked: header and zero dispatches observed over 650 ms
+invalid policy: status 9, stopped before dispatch
+valid policy with zero scan count: all idle for six ticks
+780 uninterrupted dispatches matched across counter rollover, including a valid zero message
+empty-sink veto with 0 prior entries, zero offending entries
+full-source veto with 1 prior entries, zero offending entries
+false quarantine report vetoed before any further job entry
+synthetic dirty output[255] after real trap caused LEAK STOP 20
+Q35 64 KiB disk: firmware rejected disk
+pc ordered sequence, precedence, editing, rollback, complex, angles, E0 and heartbeat passed
+q35 ordered sequence, precedence, editing, rollback, complex, angles, E0 and heartbeat passed
+Exact MUL -> ADD mutation returns 13 instead of 42
+Control-character reply rejected, old answer retained
+160 guest menu routes matched reference vectors
+525 numeric guest cases passed; largest abs(error)/max(1,abs(reference)) 8.143e-10
