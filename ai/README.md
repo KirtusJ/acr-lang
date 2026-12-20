@@ -4,6 +4,12 @@ Emperor is machine-first. A model can emit the actual instruction cells. A tool 
 
 The [offline adapter](run.ps1) demonstrates two tasks. A caller chooses the task and input independently of any model. A proposal cannot select a file, command, network operation, program budget or permission. Use only a trusted build and caller-controlled arguments. Run in a separate, limited process with an external timeout when integrating a service. This example neither implements an MCP server nor provides OS isolation. The separation follows the [MCP tool guidance on validating inputs and outputs](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#security-considerations).
 
+## Using Puffin predictions
+
+[Puffin](https://github.com/KirtusJ/Puffin) and Emperor have an explicit integration for low-resource, local use. Puffin computes next-token scores. Emperor ranks them and detects a change of winner between checkpoints. The [working example](puffin/README.md) accepts a fresh prompt or replays a saved binary score table with two fixed programs. No generated token chooses a tool or file path. Other models can supply the same score layout if their token mapping and masking agree.
+
+The [integration guide](../docs/integration.md) covers both untrusted program proposals and model predictions as data.
+
 ## Run
 
 Build from the repository root on Windows x64 with PowerShell 7.2 or later.

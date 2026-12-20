@@ -28,3 +28,5 @@ The [direct authorship experiment](bench/authorship/README.md) used one source a
 ## Other projects
 
 The [ACR protocol](https://github.com/KirtusJ/acr-protocol) is a separate work. Its authorship, versioning and terms are independent of Emperor. References to external software and research identify tools, sources and points of comparison. They do not imply endorsement.
+
+For [Emperor scripting](scripting/README.md), Codex implemented the desktop host, application images and executable checks. Claude Fable, Gemini Neon and OpenAI API sessions evaluated separate-language proposals, host responsibilities, state ownership and reviewability. The [Folio](apps/folio/README.md) application uses the PDFium library and Windows services. Their licenses and runtime requirements are separate from Emperor's.

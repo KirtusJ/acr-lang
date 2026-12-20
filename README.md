@@ -8,7 +8,10 @@
 <p align="center">A machine-first binary programming language for bounded computation and AI integration.</p>
 
 <p align="center">
-  <a href="#run-a-program">Quick start</a> ·
+  <a href="docs/quickstart.md">Quick start</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="scripting/README.md">Scripting</a> ·
+  <a href="apps/folio/README.md">Folio PDF</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
   <a href="ai/README.md">AI integration</a> ·
@@ -25,7 +28,13 @@
 
 **Emperor Core** defines two binary instruction profiles. An Emperor program is a sequence of bytes in an `.emp` file. The engine validates the whole image before running it. Each invocation has a step budget. Checked arithmetic, bounded memory and staged output make failures observable. A program can still be valid and compute the wrong answer.
 
-**Experimental.** The current engine occupies 2,325 bytes of machine code and uses a 16 KiB caller-owned mailbox. It has run on Windows x64, under PCP-OS and after UEFI handoff in QEMU. No version is qualified for safety-critical deployment.
+**Emperor scripting** binds the same binary images to files, events and devices. [Compare two Puffin checkpoints](ai/puffin/README.md) using the file runner, or [edit and print PDFs in Folio](apps/folio/README.md) with the Windows desktop host. Both use Core directly. The [scripting guide](scripting/README.md) follows one unchanged program across the boundary.
+
+**Experimental.** Engine size varies by implementation and build. The x86-64 interface uses a 16 KiB caller-owned mailbox. The engine has run on Windows x64, under PCP-OS and after UEFI handoff in QEMU. No version is qualified for safety-critical deployment.
+
+## Getting started
+
+Use [the quick start](docs/quickstart.md) to build a runner, sort a binary input and check a controlled failure. Continue with [binary authoring](docs/authoring.md), [AI and Puffin](docs/integration.md) or [the full guide](docs/README.md).
 
 ## Run a program
 
@@ -65,6 +74,9 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Files | Runs two stages over a file with one budget and a final publication check | [File adapter](cmd/empflow.md) · [Worked example](examples/flow/README.md) |
 | Fixed-width records | Folds a file into checked state and a final scalar | [File driver](cmd/empfold.md) · [Sequence gaps](examples/sequence/README.md) · [Numerical input](mathematics/pairs.bin) |
 | AI integration | Validates machine-authored instruction proposals for two unsigned tasks | [Contract](ai/README.md) · [Schema](ai/request.schema.json) · [Tests](tests/proposals.ps1) |
+| Puffin | Compares the two highest token scores from each of two model checkpoints | [CPU inference and binary replay](ai/puffin/README.md) |
+| Emperor scripting | Binds unchanged images to a host and checks their data flow | [Guide](scripting/README.md) · [Binary inspection](scripting/audit.md) |
+| Desktop | Edits PDF documents through a CLI and graphical window | [Folio](apps/folio/README.md) · [Desktop ABI](desktop/README.md) |
 | Emperor Cryptography | Verifies signed artifacts with a caller-provisioned public key on the host | [Interface and limits](cryptography/README.md) |
 | Emperor Mathematics | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](mathematics/README.md) · [Rounding](mathematics/round32.md) · [Cancellation input](mathematics/cancellation.bin) |
 | Emperor Science | Interprets force and displacement in a common frame | [Work in joules](science/README.md) |

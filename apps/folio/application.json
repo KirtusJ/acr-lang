@@ -1,0 +1,4968 @@
+{
+  "abi": 1,
+  "name": "Folio",
+  "version": "1.0",
+  "tagline": "PDF workspace",
+  "home": "demo",
+  "load": "open",
+  "bindings": {
+    "new": "create",
+    "combine": "merge",
+    "print": "print",
+    "save": "save",
+    "position": "page",
+    "back": "undo",
+    "forward": "redo",
+    "previous": "prev",
+    "next": "next",
+    "smaller": "out",
+    "larger": "in",
+    "reset": "fit"
+  },
+  "groups": [
+    "Organize",
+    "Content",
+    "Inspect",
+    "Export"
+  ],
+  "actions": [
+    {
+      "id": "open",
+      "title": "Open",
+      "group": "file",
+      "hint": "Work on a local PDF copy.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        }
+      ],
+      "icon": "open",
+      "entry": 1,
+      "cli": false,
+      "ui": true,
+      "replace": true,
+      "key": "Ctrl+O"
+    },
+    {
+      "id": "save",
+      "title": "Save a copy",
+      "group": "file",
+      "hint": "Save the current revision under a fresh name.",
+      "fields": [
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "save",
+      "entry": 5,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+Shift+S"
+    },
+    {
+      "id": "prev",
+      "title": "Previous",
+      "group": "nav",
+      "hint": "Choose a page.",
+      "fields": [],
+      "icon": "prev",
+      "entry": 6,
+      "cli": false,
+      "ui": true,
+      "key": "Left",
+      "active": true
+    },
+    {
+      "id": "next",
+      "title": "Next",
+      "group": "nav",
+      "hint": "Choose a page.",
+      "fields": [],
+      "icon": "next",
+      "entry": 8,
+      "cli": false,
+      "ui": true,
+      "key": "Right",
+      "active": true
+    },
+    {
+      "id": "page",
+      "title": "Go to page",
+      "group": "nav",
+      "hint": "Choose a page.",
+      "fields": [
+        {
+          "index": 11,
+          "type": "number",
+          "label": "Page",
+          "initial": "1",
+          "hint": "1 to 10000",
+          "min": 1,
+          "max": 10000,
+          "id": "page"
+        }
+      ],
+      "icon": "page",
+      "entry": 10,
+      "cli": false,
+      "ui": true,
+      "key": "Ctrl+G",
+      "active": true
+    },
+    {
+      "id": "fit",
+      "title": "Fit page",
+      "group": "nav",
+      "hint": "Fit page",
+      "fields": [],
+      "icon": "fit",
+      "entry": 13,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+0"
+    },
+    {
+      "id": "in",
+      "title": "Zoom in",
+      "group": "nav",
+      "hint": "Zoom in",
+      "fields": [],
+      "icon": "in",
+      "entry": 14,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl++"
+    },
+    {
+      "id": "out",
+      "title": "Zoom out",
+      "group": "nav",
+      "hint": "Zoom out",
+      "fields": [],
+      "icon": "out",
+      "entry": 15,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+-"
+    },
+    {
+      "id": "undo",
+      "title": "Undo",
+      "group": "nav",
+      "hint": "Undo",
+      "fields": [],
+      "icon": "undo",
+      "entry": 16,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+Z"
+    },
+    {
+      "id": "redo",
+      "title": "Redo",
+      "group": "nav",
+      "hint": "Redo",
+      "fields": [],
+      "icon": "redo",
+      "entry": 23,
+      "cli": false,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+Y"
+    },
+    {
+      "id": "merge",
+      "title": "Merge files",
+      "group": "file",
+      "hint": "Combine pages from the selected files.",
+      "fields": [
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        },
+        {
+          "index": 11,
+          "type": "pdfList",
+          "label": "Files",
+          "initial": "",
+          "hint": "One or more PDFs, in the order to append",
+          "min": 0,
+          "max": 0,
+          "id": "files"
+        }
+      ],
+      "icon": "merge",
+      "entry": 43,
+      "cli": true,
+      "ui": true,
+      "replace": true
+    },
+    {
+      "id": "append",
+      "title": "Append files",
+      "group": "Organize",
+      "hint": "Add every page to the end.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "pdfList",
+          "label": "Files",
+          "initial": "",
+          "hint": "One or more PDFs, in the order to append",
+          "min": 0,
+          "max": 0,
+          "id": "files"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "append",
+      "entry": 44,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "select",
+      "title": "Arrange pages",
+      "group": "Organize",
+      "hint": "Keep pages in the order given. Repeats make copies.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "all",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "select",
+      "entry": 57,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "delete",
+      "title": "Delete pages",
+      "group": "Organize",
+      "hint": "Remove selected pages. Keep at least one.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "current",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "delete",
+      "entry": 67,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "move",
+      "title": "Move page",
+      "group": "Organize",
+      "hint": "Move one page to a new position.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "number",
+          "label": "From",
+          "initial": "1",
+          "hint": "1 to 10000",
+          "min": 1,
+          "max": 10000,
+          "id": "from"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "To",
+          "initial": "2",
+          "hint": "1 to 10000",
+          "min": 1,
+          "max": 10000,
+          "id": "to"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "move",
+      "entry": 79,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "rotate",
+      "title": "Rotate",
+      "group": "Organize",
+      "hint": "Turn the chosen pages clockwise.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "current",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "Degrees",
+          "initial": "90",
+          "hint": "90 to 270",
+          "min": 90,
+          "max": 270,
+          "id": "degrees"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "rotate",
+      "entry": 86,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true,
+      "key": "Ctrl+R"
+    },
+    {
+      "id": "blank",
+      "title": "Blank document",
+      "group": "file",
+      "hint": "Start with empty pages. Sizes are in PDF points.",
+      "fields": [
+        {
+          "index": 11,
+          "type": "number",
+          "label": "Pages",
+          "initial": "1",
+          "hint": "1 to 500",
+          "min": 1,
+          "max": 500,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "Width",
+          "initial": "612",
+          "hint": "36 to 5000",
+          "min": 36,
+          "max": 5000,
+          "id": "width"
+        },
+        {
+          "index": 13,
+          "type": "number",
+          "label": "Height",
+          "initial": "792",
+          "hint": "36 to 5000",
+          "min": 36,
+          "max": 5000,
+          "id": "height"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "blank",
+      "entry": 97,
+      "cli": true,
+      "ui": true,
+      "replace": true
+    },
+    {
+      "id": "insert",
+      "title": "Insert blank",
+      "group": "Organize",
+      "hint": "Insert at a page position. Use 0 to append.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "number",
+          "label": "Position",
+          "initial": "0",
+          "hint": "0 to 10000",
+          "min": 0,
+          "max": 10000,
+          "id": "position"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "Width",
+          "initial": "612",
+          "hint": "36 to 5000",
+          "min": 36,
+          "max": 5000,
+          "id": "width"
+        },
+        {
+          "index": 13,
+          "type": "number",
+          "label": "Height",
+          "initial": "792",
+          "hint": "36 to 5000",
+          "min": 36,
+          "max": 5000,
+          "id": "height"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "insert",
+      "entry": 99,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "create",
+      "title": "New from text",
+      "group": "file",
+      "hint": "Typeset paragraphs on letter pages.",
+      "fields": [
+        {
+          "index": 11,
+          "type": "textIn",
+          "label": "Text",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "text"
+        },
+        {
+          "index": 12,
+          "type": "text",
+          "label": "Title",
+          "initial": "Untitled",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "title"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "create",
+      "entry": 106,
+      "cli": true,
+      "ui": true,
+      "replace": true,
+      "key": "Ctrl+N"
+    },
+    {
+      "id": "stamp",
+      "title": "Add text",
+      "group": "Content",
+      "hint": "Single line. X and Y start at the visible lower left.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "current",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "text",
+          "label": "Text",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "text"
+        },
+        {
+          "index": 13,
+          "type": "number",
+          "label": "X",
+          "initial": "45",
+          "hint": "0 to 9999",
+          "min": 0,
+          "max": 9999,
+          "id": "x"
+        },
+        {
+          "index": 14,
+          "type": "number",
+          "label": "Y",
+          "initial": "45",
+          "hint": "0 to 9999",
+          "min": 0,
+          "max": 9999,
+          "id": "y"
+        },
+        {
+          "index": 15,
+          "type": "number",
+          "label": "Size",
+          "initial": "14",
+          "hint": "4 to 200",
+          "min": 4,
+          "max": 200,
+          "id": "size"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "stamp",
+      "entry": 113,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "number",
+      "title": "Page numbers",
+      "group": "Content",
+      "hint": "Place a sequence in the lower right.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "all",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "First",
+          "initial": "1",
+          "hint": "0 to 99999",
+          "min": 0,
+          "max": 99999,
+          "id": "first"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "number",
+      "entry": 124,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "image",
+      "title": "Place image",
+      "group": "Content",
+      "hint": "Use a PNG or JPEG. Height follows the source aspect ratio.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "current",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "imageIn",
+          "label": "Image",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "image"
+        },
+        {
+          "index": 13,
+          "type": "number",
+          "label": "X",
+          "initial": "48",
+          "hint": "0 to 9999",
+          "min": 0,
+          "max": 9999,
+          "id": "x"
+        },
+        {
+          "index": 14,
+          "type": "number",
+          "label": "Y",
+          "initial": "48",
+          "hint": "0 to 9999",
+          "min": 0,
+          "max": 9999,
+          "id": "y"
+        },
+        {
+          "index": 15,
+          "type": "number",
+          "label": "Width",
+          "initial": "210",
+          "hint": "1 to 9999",
+          "min": 1,
+          "max": 9999,
+          "id": "width"
+        },
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "image",
+      "entry": 135,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "edit": true
+    },
+    {
+      "id": "info",
+      "title": "Properties",
+      "group": "Inspect",
+      "hint": "Page geometry and document information.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        }
+      ],
+      "icon": "info",
+      "entry": 148,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "area": "report"
+    },
+    {
+      "id": "find",
+      "title": "Find next",
+      "group": "Inspect",
+      "hint": "Search from the next page and wrap once.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "text",
+          "label": "Search",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "search"
+        }
+      ],
+      "icon": "find",
+      "entry": 156,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+F"
+    },
+    {
+      "id": "text",
+      "title": "Export text",
+      "group": "Export",
+      "hint": "Export embedded text in UTF-8.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "all",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "txtOut",
+          "label": "Text file",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "text-file"
+        }
+      ],
+      "icon": "text",
+      "entry": 167,
+      "cli": true,
+      "ui": true,
+      "active": true
+    },
+    {
+      "id": "png",
+      "title": "Export PNG",
+      "group": "Export",
+      "hint": "Render one page to an image. Page 0 uses the current page.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "number",
+          "label": "Page",
+          "initial": "0",
+          "hint": "0 to 10000",
+          "min": 0,
+          "max": 10000,
+          "id": "page"
+        },
+        {
+          "index": 12,
+          "type": "number",
+          "label": "Width",
+          "initial": "1600",
+          "hint": "16 to 8192",
+          "min": 16,
+          "max": 8192,
+          "id": "width"
+        },
+        {
+          "index": 13,
+          "type": "pngOut",
+          "label": "Image file",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "image-file"
+        }
+      ],
+      "icon": "png",
+      "entry": 180,
+      "cli": true,
+      "ui": true,
+      "active": true
+    },
+    {
+      "id": "split",
+      "title": "Split to folder",
+      "group": "Export",
+      "hint": "Create one file per page in an existing folder.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "folderOut",
+          "label": "Folder",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "folder"
+        }
+      ],
+      "icon": "split",
+      "entry": 188,
+      "cli": true,
+      "ui": true,
+      "active": true
+    },
+    {
+      "id": "print",
+      "title": "Print",
+      "group": "file",
+      "hint": "Send the page selection through the system print dialog.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "all",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        }
+      ],
+      "icon": "print",
+      "entry": 198,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "key": "Ctrl+P",
+      "area": "print"
+    },
+    {
+      "id": "print-file",
+      "title": "Print to PDF",
+      "group": "Export",
+      "hint": "Use the local Microsoft Print to PDF driver. Pages are rasterized.",
+      "fields": [
+        {
+          "index": 9,
+          "type": "pdfIn",
+          "label": "Source",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "source"
+        },
+        {
+          "index": 11,
+          "type": "range",
+          "label": "Pages",
+          "initial": "all",
+          "hint": "Examples   1,3-5   /   4-2   /   all   /   current",
+          "min": 0,
+          "max": 0,
+          "id": "pages"
+        },
+        {
+          "index": 12,
+          "type": "pdfOut",
+          "label": "Print output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "print-output"
+        }
+      ],
+      "icon": "print-file",
+      "entry": 202,
+      "cli": true,
+      "ui": true,
+      "active": true,
+      "area": "print"
+    },
+    {
+      "id": "demo",
+      "title": "Example",
+      "group": "file",
+      "hint": "Open the built-in sample.",
+      "fields": [
+        {
+          "index": 10,
+          "type": "pdfOut",
+          "label": "Output",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "output"
+        }
+      ],
+      "icon": "demo",
+      "entry": 212,
+      "cli": true,
+      "ui": false,
+      "replace": true
+    },
+    {
+      "id": "catalog",
+      "title": "Browse folder",
+      "group": "Inspect",
+      "hint": "List local PDF names, sizes and modification times.",
+      "fields": [
+        {
+          "index": 11,
+          "type": "folderIn",
+          "label": "Folder",
+          "initial": "",
+          "hint": "",
+          "min": 0,
+          "max": 0,
+          "id": "folder"
+        }
+      ],
+      "icon": "catalog",
+      "entry": 228,
+      "cli": true,
+      "ui": true,
+      "area": "table",
+      "key": "Ctrl+B"
+    }
+  ],
+  "strings": [
+    "Copy saved",
+    "That page is outside the document.",
+    "No history in that direction.",
+    "Undo",
+    "Redo",
+    "pages",
+    "Updated in memory",
+    "Merged document",
+    "Keep at least one page.",
+    "Source out of range.",
+    "Destination out of range.",
+    "Choose 90, 180 or 270 degrees.",
+    "Untitled",
+    "Shorten the document title.",
+    "Text extends beyond the page width.",
+    "Text extends beyond the page height.",
+    "Page too narrow.",
+    "Image too wide.",
+    "Image too tall.",
+    "Title",
+    "Author",
+    "Creator",
+    "Producer",
+    "title",
+    "author",
+    "creator",
+    "producer",
+    "page",
+    "width_pt",
+    "height_pt",
+    "degrees",
+    "match",
+    "Text found",
+    "No matching page",
+    "exported",
+    "Text saved",
+    "Image saved",
+    "Select at most 512 pages before splitting.",
+    "Pages saved",
+    "Print job sent",
+    "Coastal Atlas.pdf",
+    "S  U  R  V  E  Y      /      01",
+    "Coastal Atlas",
+    "Field notes from the outer islands",
+    "The tidal shelf",
+    "On the ebb tide, a chain of dark rocks appears below the headland.",
+    "FOLIO     /     EXAMPLE DOCUMENT",
+    "01",
+    "S  U  R  V  E  Y      /      02",
+    "South Channel",
+    "Contours of a sheltered passage",
+    "Islands in the sound",
+    "The narrow cut divides the dunes from the cliffs along the south shore.",
+    "02",
+    "S  U  R  V  E  Y      /      03",
+    "Harbor Lights",
+    "Observations after sunset",
+    "A changing horizon",
+    "Across the inlet, the last fishing boats return to their moorings.",
+    "03",
+    "documents",
+    "bytes",
+    "Folder listed"
+  ],
+  "arrays": [
+    [
+      [
+        0,
+        0,
+        0,
+        612,
+        792,
+        16776695
+      ],
+      [
+        0,
+        0,
+        240,
+        612,
+        552,
+        1195339
+      ],
+      [
+        0,
+        398,
+        341,
+        34,
+        3,
+        16104549
+      ],
+      [
+        0,
+        388,
+        344,
+        54,
+        3,
+        16104549
+      ],
+      [
+        0,
+        381,
+        347,
+        68,
+        3,
+        16104549
+      ],
+      [
+        0,
+        375,
+        350,
+        80,
+        3,
+        16104549
+      ],
+      [
+        0,
+        370,
+        353,
+        90,
+        3,
+        16104549
+      ],
+      [
+        0,
+        366,
+        356,
+        98,
+        3,
+        16104549
+      ],
+      [
+        0,
+        363,
+        359,
+        104,
+        3,
+        16104549
+      ],
+      [
+        0,
+        359,
+        362,
+        112,
+        3,
+        16104549
+      ],
+      [
+        0,
+        356,
+        365,
+        118,
+        3,
+        16104549
+      ],
+      [
+        0,
+        354,
+        368,
+        122,
+        3,
+        16104549
+      ],
+      [
+        0,
+        351,
+        371,
+        128,
+        3,
+        16104549
+      ],
+      [
+        0,
+        349,
+        374,
+        132,
+        3,
+        16104549
+      ],
+      [
+        0,
+        347,
+        377,
+        136,
+        3,
+        16104549
+      ],
+      [
+        0,
+        346,
+        380,
+        138,
+        3,
+        16104549
+      ],
+      [
+        0,
+        344,
+        383,
+        142,
+        3,
+        16104549
+      ],
+      [
+        0,
+        343,
+        386,
+        144,
+        3,
+        16104549
+      ],
+      [
+        0,
+        341,
+        389,
+        148,
+        3,
+        16104549
+      ],
+      [
+        0,
+        340,
+        392,
+        150,
+        3,
+        16104549
+      ],
+      [
+        0,
+        339,
+        395,
+        152,
+        3,
+        16104549
+      ],
+      [
+        0,
+        338,
+        398,
+        154,
+        3,
+        16104549
+      ],
+      [
+        0,
+        338,
+        401,
+        154,
+        3,
+        16104549
+      ],
+      [
+        0,
+        337,
+        404,
+        156,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        407,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        410,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        413,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        416,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        335,
+        419,
+        160,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        422,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        425,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        428,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        336,
+        431,
+        158,
+        3,
+        16104549
+      ],
+      [
+        0,
+        337,
+        434,
+        156,
+        3,
+        16104549
+      ],
+      [
+        0,
+        338,
+        437,
+        154,
+        3,
+        16104549
+      ],
+      [
+        0,
+        338,
+        440,
+        154,
+        3,
+        16104549
+      ],
+      [
+        0,
+        339,
+        443,
+        152,
+        3,
+        16104549
+      ],
+      [
+        0,
+        340,
+        446,
+        150,
+        3,
+        16104549
+      ],
+      [
+        0,
+        341,
+        449,
+        148,
+        3,
+        16104549
+      ],
+      [
+        0,
+        343,
+        452,
+        144,
+        3,
+        16104549
+      ],
+      [
+        0,
+        344,
+        455,
+        142,
+        3,
+        16104549
+      ],
+      [
+        0,
+        346,
+        458,
+        138,
+        3,
+        16104549
+      ],
+      [
+        0,
+        347,
+        461,
+        136,
+        3,
+        16104549
+      ],
+      [
+        0,
+        349,
+        464,
+        132,
+        3,
+        16104549
+      ],
+      [
+        0,
+        351,
+        467,
+        128,
+        3,
+        16104549
+      ],
+      [
+        0,
+        354,
+        470,
+        122,
+        3,
+        16104549
+      ],
+      [
+        0,
+        356,
+        473,
+        118,
+        3,
+        16104549
+      ],
+      [
+        0,
+        359,
+        476,
+        112,
+        3,
+        16104549
+      ],
+      [
+        0,
+        363,
+        479,
+        104,
+        3,
+        16104549
+      ],
+      [
+        0,
+        366,
+        482,
+        98,
+        3,
+        16104549
+      ],
+      [
+        0,
+        370,
+        485,
+        90,
+        3,
+        16104549
+      ],
+      [
+        0,
+        375,
+        488,
+        80,
+        3,
+        16104549
+      ],
+      [
+        0,
+        381,
+        491,
+        68,
+        3,
+        16104549
+      ],
+      [
+        0,
+        388,
+        494,
+        54,
+        3,
+        16104549
+      ],
+      [
+        0,
+        398,
+        497,
+        34,
+        3,
+        16104549
+      ],
+      [
+        0,
+        0,
+        293,
+        318,
+        3,
+        2127216
+      ],
+      [
+        0,
+        356,
+        283,
+        256,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        296,
+        311,
+        3,
+        2127216
+      ],
+      [
+        0,
+        359,
+        286,
+        253,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        299,
+        303,
+        3,
+        2127216
+      ],
+      [
+        0,
+        362,
+        289,
+        250,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        302,
+        295,
+        3,
+        2127216
+      ],
+      [
+        0,
+        366,
+        292,
+        246,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        305,
+        287,
+        3,
+        2127216
+      ],
+      [
+        0,
+        369,
+        295,
+        243,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        308,
+        279,
+        3,
+        2127216
+      ],
+      [
+        0,
+        372,
+        298,
+        240,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        311,
+        270,
+        3,
+        2127216
+      ],
+      [
+        0,
+        376,
+        301,
+        236,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        314,
+        260,
+        3,
+        2127216
+      ],
+      [
+        0,
+        380,
+        304,
+        232,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        317,
+        251,
+        3,
+        2127216
+      ],
+      [
+        0,
+        384,
+        307,
+        228,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        320,
+        240,
+        3,
+        2127216
+      ],
+      [
+        0,
+        388,
+        310,
+        224,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        323,
+        229,
+        3,
+        2127216
+      ],
+      [
+        0,
+        392,
+        313,
+        220,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        326,
+        218,
+        3,
+        2127216
+      ],
+      [
+        0,
+        396,
+        316,
+        216,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        329,
+        207,
+        3,
+        2127216
+      ],
+      [
+        0,
+        401,
+        319,
+        211,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        332,
+        195,
+        3,
+        2127216
+      ],
+      [
+        0,
+        406,
+        322,
+        206,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        335,
+        183,
+        3,
+        2127216
+      ],
+      [
+        0,
+        411,
+        325,
+        201,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        338,
+        171,
+        3,
+        2127216
+      ],
+      [
+        0,
+        416,
+        328,
+        196,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        341,
+        160,
+        3,
+        2127216
+      ],
+      [
+        0,
+        422,
+        331,
+        190,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        344,
+        148,
+        3,
+        2127216
+      ],
+      [
+        0,
+        428,
+        334,
+        184,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        347,
+        138,
+        3,
+        2127216
+      ],
+      [
+        0,
+        434,
+        337,
+        178,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        350,
+        128,
+        3,
+        2127216
+      ],
+      [
+        0,
+        441,
+        340,
+        171,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        353,
+        118,
+        3,
+        2127216
+      ],
+      [
+        0,
+        447,
+        343,
+        165,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        356,
+        110,
+        3,
+        2127216
+      ],
+      [
+        0,
+        454,
+        346,
+        158,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        359,
+        102,
+        3,
+        2127216
+      ],
+      [
+        0,
+        462,
+        349,
+        150,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        362,
+        95,
+        3,
+        2127216
+      ],
+      [
+        0,
+        469,
+        352,
+        143,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        365,
+        89,
+        3,
+        2127216
+      ],
+      [
+        0,
+        477,
+        355,
+        135,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        368,
+        83,
+        3,
+        2127216
+      ],
+      [
+        0,
+        485,
+        358,
+        127,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        371,
+        79,
+        3,
+        2127216
+      ],
+      [
+        0,
+        493,
+        361,
+        119,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        374,
+        75,
+        3,
+        2127216
+      ],
+      [
+        0,
+        501,
+        364,
+        111,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        377,
+        72,
+        3,
+        2127216
+      ],
+      [
+        0,
+        509,
+        367,
+        103,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        380,
+        70,
+        3,
+        2127216
+      ],
+      [
+        0,
+        518,
+        370,
+        94,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        383,
+        67,
+        3,
+        2127216
+      ],
+      [
+        0,
+        526,
+        373,
+        86,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        386,
+        66,
+        3,
+        2127216
+      ],
+      [
+        0,
+        535,
+        376,
+        77,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        389,
+        64,
+        3,
+        2127216
+      ],
+      [
+        0,
+        544,
+        379,
+        68,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        392,
+        63,
+        3,
+        2127216
+      ],
+      [
+        0,
+        553,
+        382,
+        59,
+        3,
+        743000
+      ],
+      [
+        0,
+        0,
+        240,
+        612,
+        64,
+        5221795
+      ],
+      [
+        0,
+        405,
+        244,
+        20,
+        2,
+        16243867
+      ],
+      [
+        0,
+        396,
+        249,
+        37,
+        2,
+        16243867
+      ],
+      [
+        0,
+        388,
+        254,
+        54,
+        2,
+        16243867
+      ],
+      [
+        0,
+        405,
+        259,
+        20,
+        2,
+        16243867
+      ],
+      [
+        0,
+        396,
+        264,
+        37,
+        2,
+        16243867
+      ],
+      [
+        0,
+        388,
+        269,
+        54,
+        2,
+        16243867
+      ],
+      [
+        0,
+        405,
+        274,
+        20,
+        2,
+        16243867
+      ],
+      [
+        0,
+        396,
+        279,
+        37,
+        2,
+        16243867
+      ],
+      [
+        0,
+        388,
+        284,
+        54,
+        2,
+        16243867
+      ],
+      [
+        0,
+        405,
+        289,
+        20,
+        2,
+        16243867
+      ],
+      [
+        0,
+        396,
+        294,
+        37,
+        2,
+        16243867
+      ],
+      [
+        0,
+        46,
+        74,
+        520,
+        1,
+        8891559
+      ],
+      [
+        1,
+        0,
+        0,
+        612,
+        792,
+        16776695
+      ],
+      [
+        1,
+        0,
+        240,
+        612,
+        552,
+        2315376
+      ],
+      [
+        1,
+        163,
+        341,
+        34,
+        3,
+        16104549
+      ],
+      [
+        1,
+        153,
+        344,
+        54,
+        3,
+        16104549
+      ],
+      [
+        1,
+        146,
+        347,
+        68,
+        3,
+        16104549
+      ],
+      [
+        1,
+        140,
+        350,
+        80,
+        3,
+        16104549
+      ],
+      [
+        1,
+        135,
+        353,
+        90,
+        3,
+        16104549
+      ],
+      [
+        1,
+        131,
+        356,
+        98,
+        3,
+        16104549
+      ],
+      [
+        1,
+        128,
+        359,
+        104,
+        3,
+        16104549
+      ],
+      [
+        1,
+        124,
+        362,
+        112,
+        3,
+        16104549
+      ],
+      [
+        1,
+        121,
+        365,
+        118,
+        3,
+        16104549
+      ],
+      [
+        1,
+        119,
+        368,
+        122,
+        3,
+        16104549
+      ],
+      [
+        1,
+        116,
+        371,
+        128,
+        3,
+        16104549
+      ],
+      [
+        1,
+        114,
+        374,
+        132,
+        3,
+        16104549
+      ],
+      [
+        1,
+        112,
+        377,
+        136,
+        3,
+        16104549
+      ],
+      [
+        1,
+        111,
+        380,
+        138,
+        3,
+        16104549
+      ],
+      [
+        1,
+        109,
+        383,
+        142,
+        3,
+        16104549
+      ],
+      [
+        1,
+        108,
+        386,
+        144,
+        3,
+        16104549
+      ],
+      [
+        1,
+        106,
+        389,
+        148,
+        3,
+        16104549
+      ],
+      [
+        1,
+        105,
+        392,
+        150,
+        3,
+        16104549
+      ],
+      [
+        1,
+        104,
+        395,
+        152,
+        3,
+        16104549
+      ],
+      [
+        1,
+        103,
+        398,
+        154,
+        3,
+        16104549
+      ],
+      [
+        1,
+        103,
+        401,
+        154,
+        3,
+        16104549
+      ],
+      [
+        1,
+        102,
+        404,
+        156,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        407,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        410,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        413,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        416,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        100,
+        419,
+        160,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        422,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        425,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        428,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        101,
+        431,
+        158,
+        3,
+        16104549
+      ],
+      [
+        1,
+        102,
+        434,
+        156,
+        3,
+        16104549
+      ],
+      [
+        1,
+        103,
+        437,
+        154,
+        3,
+        16104549
+      ],
+      [
+        1,
+        103,
+        440,
+        154,
+        3,
+        16104549
+      ],
+      [
+        1,
+        104,
+        443,
+        152,
+        3,
+        16104549
+      ],
+      [
+        1,
+        105,
+        446,
+        150,
+        3,
+        16104549
+      ],
+      [
+        1,
+        106,
+        449,
+        148,
+        3,
+        16104549
+      ],
+      [
+        1,
+        108,
+        452,
+        144,
+        3,
+        16104549
+      ],
+      [
+        1,
+        109,
+        455,
+        142,
+        3,
+        16104549
+      ],
+      [
+        1,
+        111,
+        458,
+        138,
+        3,
+        16104549
+      ],
+      [
+        1,
+        112,
+        461,
+        136,
+        3,
+        16104549
+      ],
+      [
+        1,
+        114,
+        464,
+        132,
+        3,
+        16104549
+      ],
+      [
+        1,
+        116,
+        467,
+        128,
+        3,
+        16104549
+      ],
+      [
+        1,
+        119,
+        470,
+        122,
+        3,
+        16104549
+      ],
+      [
+        1,
+        121,
+        473,
+        118,
+        3,
+        16104549
+      ],
+      [
+        1,
+        124,
+        476,
+        112,
+        3,
+        16104549
+      ],
+      [
+        1,
+        128,
+        479,
+        104,
+        3,
+        16104549
+      ],
+      [
+        1,
+        131,
+        482,
+        98,
+        3,
+        16104549
+      ],
+      [
+        1,
+        135,
+        485,
+        90,
+        3,
+        16104549
+      ],
+      [
+        1,
+        140,
+        488,
+        80,
+        3,
+        16104549
+      ],
+      [
+        1,
+        146,
+        491,
+        68,
+        3,
+        16104549
+      ],
+      [
+        1,
+        153,
+        494,
+        54,
+        3,
+        16104549
+      ],
+      [
+        1,
+        163,
+        497,
+        34,
+        3,
+        16104549
+      ],
+      [
+        1,
+        0,
+        293,
+        330,
+        3,
+        1588562
+      ],
+      [
+        1,
+        331,
+        283,
+        281,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        296,
+        321,
+        3,
+        1588562
+      ],
+      [
+        1,
+        335,
+        286,
+        277,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        299,
+        311,
+        3,
+        1588562
+      ],
+      [
+        1,
+        340,
+        289,
+        272,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        302,
+        301,
+        3,
+        1588562
+      ],
+      [
+        1,
+        345,
+        292,
+        267,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        305,
+        290,
+        3,
+        1588562
+      ],
+      [
+        1,
+        351,
+        295,
+        261,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        308,
+        279,
+        3,
+        1588562
+      ],
+      [
+        1,
+        356,
+        298,
+        256,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        311,
+        267,
+        3,
+        1588562
+      ],
+      [
+        1,
+        362,
+        301,
+        250,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        314,
+        255,
+        3,
+        1588562
+      ],
+      [
+        1,
+        368,
+        304,
+        244,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        317,
+        243,
+        3,
+        1588562
+      ],
+      [
+        1,
+        374,
+        307,
+        238,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        320,
+        230,
+        3,
+        1588562
+      ],
+      [
+        1,
+        381,
+        310,
+        231,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        323,
+        218,
+        3,
+        1588562
+      ],
+      [
+        1,
+        388,
+        313,
+        224,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        326,
+        205,
+        3,
+        1588562
+      ],
+      [
+        1,
+        395,
+        316,
+        217,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        329,
+        193,
+        3,
+        1588562
+      ],
+      [
+        1,
+        402,
+        319,
+        210,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        332,
+        181,
+        3,
+        1588562
+      ],
+      [
+        1,
+        410,
+        322,
+        202,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        335,
+        170,
+        3,
+        1588562
+      ],
+      [
+        1,
+        418,
+        325,
+        194,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        338,
+        160,
+        3,
+        1588562
+      ],
+      [
+        1,
+        426,
+        328,
+        186,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        341,
+        150,
+        3,
+        1588562
+      ],
+      [
+        1,
+        434,
+        331,
+        178,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        344,
+        141,
+        3,
+        1588562
+      ],
+      [
+        1,
+        442,
+        334,
+        170,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        347,
+        133,
+        3,
+        1588562
+      ],
+      [
+        1,
+        451,
+        337,
+        161,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        350,
+        126,
+        3,
+        1588562
+      ],
+      [
+        1,
+        459,
+        340,
+        153,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        353,
+        119,
+        3,
+        1588562
+      ],
+      [
+        1,
+        468,
+        343,
+        144,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        356,
+        113,
+        3,
+        1588562
+      ],
+      [
+        1,
+        477,
+        346,
+        135,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        359,
+        108,
+        3,
+        1588562
+      ],
+      [
+        1,
+        486,
+        349,
+        126,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        362,
+        104,
+        3,
+        1588562
+      ],
+      [
+        1,
+        494,
+        352,
+        118,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        365,
+        99,
+        3,
+        1588562
+      ],
+      [
+        1,
+        503,
+        355,
+        109,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        368,
+        96,
+        3,
+        1588562
+      ],
+      [
+        1,
+        512,
+        358,
+        100,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        371,
+        92,
+        3,
+        1588562
+      ],
+      [
+        1,
+        521,
+        361,
+        91,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        374,
+        89,
+        3,
+        1588562
+      ],
+      [
+        1,
+        529,
+        364,
+        83,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        377,
+        85,
+        3,
+        1588562
+      ],
+      [
+        1,
+        538,
+        367,
+        74,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        380,
+        82,
+        3,
+        1588562
+      ],
+      [
+        1,
+        546,
+        370,
+        66,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        383,
+        78,
+        3,
+        1588562
+      ],
+      [
+        1,
+        555,
+        373,
+        57,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        386,
+        74,
+        3,
+        1588562
+      ],
+      [
+        1,
+        563,
+        376,
+        49,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        389,
+        71,
+        3,
+        1588562
+      ],
+      [
+        1,
+        571,
+        379,
+        41,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        392,
+        67,
+        3,
+        1588562
+      ],
+      [
+        1,
+        578,
+        382,
+        34,
+        3,
+        743000
+      ],
+      [
+        1,
+        0,
+        240,
+        612,
+        64,
+        5221795
+      ],
+      [
+        1,
+        170,
+        244,
+        20,
+        2,
+        16243867
+      ],
+      [
+        1,
+        161,
+        249,
+        37,
+        2,
+        16243867
+      ],
+      [
+        1,
+        153,
+        254,
+        54,
+        2,
+        16243867
+      ],
+      [
+        1,
+        170,
+        259,
+        20,
+        2,
+        16243867
+      ],
+      [
+        1,
+        161,
+        264,
+        37,
+        2,
+        16243867
+      ],
+      [
+        1,
+        153,
+        269,
+        54,
+        2,
+        16243867
+      ],
+      [
+        1,
+        170,
+        274,
+        20,
+        2,
+        16243867
+      ],
+      [
+        1,
+        161,
+        279,
+        37,
+        2,
+        16243867
+      ],
+      [
+        1,
+        153,
+        284,
+        54,
+        2,
+        16243867
+      ],
+      [
+        1,
+        170,
+        289,
+        20,
+        2,
+        16243867
+      ],
+      [
+        1,
+        161,
+        294,
+        37,
+        2,
+        16243867
+      ],
+      [
+        1,
+        46,
+        74,
+        520,
+        1,
+        8891559
+      ],
+      [
+        2,
+        0,
+        0,
+        612,
+        792,
+        1256769
+      ],
+      [
+        2,
+        0,
+        240,
+        612,
+        552,
+        1122615
+      ],
+      [
+        2,
+        302,
+        341,
+        34,
+        3,
+        14020574
+      ],
+      [
+        2,
+        292,
+        344,
+        54,
+        3,
+        14020574
+      ],
+      [
+        2,
+        285,
+        347,
+        68,
+        3,
+        14020574
+      ],
+      [
+        2,
+        279,
+        350,
+        80,
+        3,
+        14020574
+      ],
+      [
+        2,
+        274,
+        353,
+        90,
+        3,
+        14020574
+      ],
+      [
+        2,
+        270,
+        356,
+        98,
+        3,
+        14020574
+      ],
+      [
+        2,
+        267,
+        359,
+        104,
+        3,
+        14020574
+      ],
+      [
+        2,
+        263,
+        362,
+        112,
+        3,
+        14020574
+      ],
+      [
+        2,
+        260,
+        365,
+        118,
+        3,
+        14020574
+      ],
+      [
+        2,
+        258,
+        368,
+        122,
+        3,
+        14020574
+      ],
+      [
+        2,
+        255,
+        371,
+        128,
+        3,
+        14020574
+      ],
+      [
+        2,
+        253,
+        374,
+        132,
+        3,
+        14020574
+      ],
+      [
+        2,
+        251,
+        377,
+        136,
+        3,
+        14020574
+      ],
+      [
+        2,
+        250,
+        380,
+        138,
+        3,
+        14020574
+      ],
+      [
+        2,
+        248,
+        383,
+        142,
+        3,
+        14020574
+      ],
+      [
+        2,
+        247,
+        386,
+        144,
+        3,
+        14020574
+      ],
+      [
+        2,
+        245,
+        389,
+        148,
+        3,
+        14020574
+      ],
+      [
+        2,
+        244,
+        392,
+        150,
+        3,
+        14020574
+      ],
+      [
+        2,
+        243,
+        395,
+        152,
+        3,
+        14020574
+      ],
+      [
+        2,
+        242,
+        398,
+        154,
+        3,
+        14020574
+      ],
+      [
+        2,
+        242,
+        401,
+        154,
+        3,
+        14020574
+      ],
+      [
+        2,
+        241,
+        404,
+        156,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        407,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        410,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        413,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        416,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        239,
+        419,
+        160,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        422,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        425,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        428,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        240,
+        431,
+        158,
+        3,
+        14020574
+      ],
+      [
+        2,
+        241,
+        434,
+        156,
+        3,
+        14020574
+      ],
+      [
+        2,
+        242,
+        437,
+        154,
+        3,
+        14020574
+      ],
+      [
+        2,
+        242,
+        440,
+        154,
+        3,
+        14020574
+      ],
+      [
+        2,
+        243,
+        443,
+        152,
+        3,
+        14020574
+      ],
+      [
+        2,
+        244,
+        446,
+        150,
+        3,
+        14020574
+      ],
+      [
+        2,
+        245,
+        449,
+        148,
+        3,
+        14020574
+      ],
+      [
+        2,
+        247,
+        452,
+        144,
+        3,
+        14020574
+      ],
+      [
+        2,
+        248,
+        455,
+        142,
+        3,
+        14020574
+      ],
+      [
+        2,
+        250,
+        458,
+        138,
+        3,
+        14020574
+      ],
+      [
+        2,
+        251,
+        461,
+        136,
+        3,
+        14020574
+      ],
+      [
+        2,
+        253,
+        464,
+        132,
+        3,
+        14020574
+      ],
+      [
+        2,
+        255,
+        467,
+        128,
+        3,
+        14020574
+      ],
+      [
+        2,
+        258,
+        470,
+        122,
+        3,
+        14020574
+      ],
+      [
+        2,
+        260,
+        473,
+        118,
+        3,
+        14020574
+      ],
+      [
+        2,
+        263,
+        476,
+        112,
+        3,
+        14020574
+      ],
+      [
+        2,
+        267,
+        479,
+        104,
+        3,
+        14020574
+      ],
+      [
+        2,
+        270,
+        482,
+        98,
+        3,
+        14020574
+      ],
+      [
+        2,
+        274,
+        485,
+        90,
+        3,
+        14020574
+      ],
+      [
+        2,
+        279,
+        488,
+        80,
+        3,
+        14020574
+      ],
+      [
+        2,
+        285,
+        491,
+        68,
+        3,
+        14020574
+      ],
+      [
+        2,
+        292,
+        494,
+        54,
+        3,
+        14020574
+      ],
+      [
+        2,
+        302,
+        497,
+        34,
+        3,
+        14020574
+      ],
+      [
+        2,
+        0,
+        293,
+        331,
+        3,
+        1725789
+      ],
+      [
+        2,
+        329,
+        283,
+        283,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        296,
+        319,
+        3,
+        1725789
+      ],
+      [
+        2,
+        336,
+        286,
+        276,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        299,
+        306,
+        3,
+        1725789
+      ],
+      [
+        2,
+        344,
+        289,
+        268,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        302,
+        294,
+        3,
+        1725789
+      ],
+      [
+        2,
+        351,
+        292,
+        261,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        305,
+        281,
+        3,
+        1725789
+      ],
+      [
+        2,
+        359,
+        295,
+        253,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        308,
+        267,
+        3,
+        1725789
+      ],
+      [
+        2,
+        367,
+        298,
+        245,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        311,
+        254,
+        3,
+        1725789
+      ],
+      [
+        2,
+        376,
+        301,
+        236,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        314,
+        242,
+        3,
+        1725789
+      ],
+      [
+        2,
+        384,
+        304,
+        228,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        317,
+        229,
+        3,
+        1725789
+      ],
+      [
+        2,
+        393,
+        307,
+        219,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        320,
+        217,
+        3,
+        1725789
+      ],
+      [
+        2,
+        401,
+        310,
+        211,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        323,
+        206,
+        3,
+        1725789
+      ],
+      [
+        2,
+        410,
+        313,
+        202,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        326,
+        195,
+        3,
+        1725789
+      ],
+      [
+        2,
+        419,
+        316,
+        193,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        329,
+        185,
+        3,
+        1725789
+      ],
+      [
+        2,
+        428,
+        319,
+        184,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        332,
+        176,
+        3,
+        1725789
+      ],
+      [
+        2,
+        436,
+        322,
+        176,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        335,
+        168,
+        3,
+        1725789
+      ],
+      [
+        2,
+        445,
+        325,
+        167,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        338,
+        160,
+        3,
+        1725789
+      ],
+      [
+        2,
+        454,
+        328,
+        158,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        341,
+        153,
+        3,
+        1725789
+      ],
+      [
+        2,
+        463,
+        331,
+        149,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        344,
+        147,
+        3,
+        1725789
+      ],
+      [
+        2,
+        471,
+        334,
+        141,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        347,
+        141,
+        3,
+        1725789
+      ],
+      [
+        2,
+        480,
+        337,
+        132,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        350,
+        136,
+        3,
+        1725789
+      ],
+      [
+        2,
+        488,
+        340,
+        124,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        353,
+        131,
+        3,
+        1725789
+      ],
+      [
+        2,
+        496,
+        343,
+        116,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        356,
+        126,
+        3,
+        1725789
+      ],
+      [
+        2,
+        504,
+        346,
+        108,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        359,
+        122,
+        3,
+        1725789
+      ],
+      [
+        2,
+        512,
+        349,
+        100,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        362,
+        117,
+        3,
+        1725789
+      ],
+      [
+        2,
+        519,
+        352,
+        93,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        365,
+        112,
+        3,
+        1725789
+      ],
+      [
+        2,
+        527,
+        355,
+        85,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        368,
+        107,
+        3,
+        1725789
+      ],
+      [
+        2,
+        534,
+        358,
+        78,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        371,
+        102,
+        3,
+        1725789
+      ],
+      [
+        2,
+        541,
+        361,
+        71,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        374,
+        96,
+        3,
+        1725789
+      ],
+      [
+        2,
+        548,
+        364,
+        64,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        377,
+        90,
+        3,
+        1725789
+      ],
+      [
+        2,
+        554,
+        367,
+        58,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        380,
+        84,
+        3,
+        1725789
+      ],
+      [
+        2,
+        560,
+        370,
+        52,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        383,
+        77,
+        3,
+        1725789
+      ],
+      [
+        2,
+        566,
+        373,
+        46,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        386,
+        71,
+        3,
+        1725789
+      ],
+      [
+        2,
+        571,
+        376,
+        41,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        389,
+        64,
+        3,
+        1725789
+      ],
+      [
+        2,
+        577,
+        379,
+        35,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        392,
+        58,
+        3,
+        1725789
+      ],
+      [
+        2,
+        582,
+        382,
+        30,
+        3,
+        2114644
+      ],
+      [
+        2,
+        0,
+        240,
+        612,
+        64,
+        3307386
+      ],
+      [
+        2,
+        309,
+        244,
+        20,
+        2,
+        9815746
+      ],
+      [
+        2,
+        300,
+        249,
+        37,
+        2,
+        9815746
+      ],
+      [
+        2,
+        292,
+        254,
+        54,
+        2,
+        9815746
+      ],
+      [
+        2,
+        309,
+        259,
+        20,
+        2,
+        9815746
+      ],
+      [
+        2,
+        300,
+        264,
+        37,
+        2,
+        9815746
+      ],
+      [
+        2,
+        292,
+        269,
+        54,
+        2,
+        9815746
+      ],
+      [
+        2,
+        309,
+        274,
+        20,
+        2,
+        9815746
+      ],
+      [
+        2,
+        300,
+        279,
+        37,
+        2,
+        9815746
+      ],
+      [
+        2,
+        292,
+        284,
+        54,
+        2,
+        9815746
+      ],
+      [
+        2,
+        309,
+        289,
+        20,
+        2,
+        9815746
+      ],
+      [
+        2,
+        300,
+        294,
+        37,
+        2,
+        9815746
+      ],
+      [
+        2,
+        46,
+        74,
+        520,
+        1,
+        8891559
+      ]
+    ]
+  ],
+  "images": [
+    "open.emp",
+    "reset.emp",
+    "reset-count.emp",
+    "clear-history.emp",
+    "save.emp",
+    "prev.emp",
+    "prev-set.emp",
+    "next.emp",
+    "next-set.emp",
+    "page.emp",
+    "page-set.emp",
+    "bad-page.emp",
+    "fit.emp",
+    "in.emp",
+    "out.emp",
+    "undo.emp",
+    "undo-push.emp",
+    "undo-push-shift.emp",
+    "undo-push-more.emp",
+    "undo-pop.emp",
+    "undo-shrink.emp",
+    "undo-finish.emp",
+    "redo.emp",
+    "redo-push.emp",
+    "redo-push-shift.emp",
+    "redo-push-more.emp",
+    "redo-pop.emp",
+    "redo-shrink.emp",
+    "redo-finish.emp",
+    "recount.emp",
+    "clamp.emp",
+    "edited.emp",
+    "publish.emp",
+    "disk.emp",
+    "history.emp",
+    "history-shift.emp",
+    "history-more.emp",
+    "replace.emp",
+    "clear-redo.emp",
+    "created.emp",
+    "created-apply.emp",
+    "replace-file.emp",
+    "merge.emp",
+    "append.emp",
+    "append-load.emp",
+    "append-existing.emp",
+    "append-cardinality.emp",
+    "append-edit.emp",
+    "append-init.emp",
+    "append-file.emp",
+    "append-read.emp",
+    "append-other.emp",
+    "append-count.emp",
+    "append-page.emp",
+    "append-more.emp",
+    "append-done.emp",
+    "select.emp",
+    "select-load.emp",
+    "select-existing.emp",
+    "select-cardinality.emp",
+    "select-edit.emp",
+    "select-loop.emp",
+    "select-loop-n.emp",
+    "select-loop-get.emp",
+    "select-loop-next.emp",
+    "select-add.emp",
+    "delete.emp",
+    "delete-load.emp",
+    "delete-existing.emp",
+    "delete-cardinality.emp",
+    "delete-edit.emp",
+    "drop-length.emp",
+    "drop-at.emp",
+    "drop-mark.emp",
+    "drop-descend.emp",
+    "drop-query.emp",
+    "drop-now.emp",
+    "drop-more.emp",
+    "move.emp",
+    "move-load.emp",
+    "move-existing.emp",
+    "move-cardinality.emp",
+    "move-edit.emp",
+    "move-copy.emp",
+    "move-put.emp",
+    "rotate.emp",
+    "rotate-load.emp",
+    "rotate-existing.emp",
+    "rotate-cardinality.emp",
+    "rotate-edit.emp",
+    "rotate-loop.emp",
+    "rotate-loop-n.emp",
+    "rotate-loop-get.emp",
+    "rotate-loop-next.emp",
+    "read-angle.emp",
+    "rotate-page.emp",
+    "blank.emp",
+    "blank-page.emp",
+    "insert.emp",
+    "insert-load.emp",
+    "insert-existing.emp",
+    "insert-cardinality.emp",
+    "insert-edit.emp",
+    "insert-at.emp",
+    "insert-after.emp",
+    "create.emp",
+    "wrap.emp",
+    "new-page.emp",
+    "heading.emp",
+    "line-get.emp",
+    "line-write.emp",
+    "line-more.emp",
+    "stamp.emp",
+    "stamp-load.emp",
+    "stamp-existing.emp",
+    "stamp-cardinality.emp",
+    "stamp-edit.emp",
+    "stamp-loop.emp",
+    "stamp-loop-n.emp",
+    "stamp-loop-get.emp",
+    "stamp-loop-next.emp",
+    "stamp-size.emp",
+    "stamp-mark.emp",
+    "number.emp",
+    "number-load.emp",
+    "number-existing.emp",
+    "number-cardinality.emp",
+    "number-edit.emp",
+    "number-loop.emp",
+    "number-loop-n.emp",
+    "number-loop-get.emp",
+    "number-loop-next.emp",
+    "num-size.emp",
+    "num-mark.emp",
+    "image.emp",
+    "image-load.emp",
+    "image-existing.emp",
+    "image-cardinality.emp",
+    "image-edit.emp",
+    "image-info.emp",
+    "image-scale.emp",
+    "image-loop.emp",
+    "image-loop-n.emp",
+    "image-loop-get.emp",
+    "image-loop-next.emp",
+    "image-size.emp",
+    "image-mark.emp",
+    "info.emp",
+    "info-load.emp",
+    "info-existing.emp",
+    "info-cardinality.emp",
+    "meta.emp",
+    "metadata.emp",
+    "geometry.emp",
+    "properties.emp",
+    "find.emp",
+    "find-load.emp",
+    "find-existing.emp",
+    "find-cardinality.emp",
+    "search.emp",
+    "scan.emp",
+    "contains.emp",
+    "found.emp",
+    "jump.emp",
+    "keep.emp",
+    "miss.emp",
+    "text.emp",
+    "text-load.emp",
+    "text-existing.emp",
+    "text-cardinality.emp",
+    "extract.emp",
+    "text-loop.emp",
+    "text-loop-n.emp",
+    "text-loop-get.emp",
+    "text-loop-next.emp",
+    "text-line.emp",
+    "text-write.emp",
+    "text-encode.emp",
+    "text-publish.emp",
+    "png.emp",
+    "png-load.emp",
+    "png-existing.emp",
+    "png-cardinality.emp",
+    "png-index.emp",
+    "png-page.emp",
+    "png-use.emp",
+    "png-save.emp",
+    "split.emp",
+    "split-load.emp",
+    "split-existing.emp",
+    "split-cardinality.emp",
+    "split-check.emp",
+    "split-open.emp",
+    "split-add.emp",
+    "split-save.emp",
+    "split-write.emp",
+    "split-done.emp",
+    "print.emp",
+    "print-load.emp",
+    "print-existing.emp",
+    "print-cardinality.emp",
+    "print-file.emp",
+    "print-file-load.emp",
+    "print-file-existing.emp",
+    "print-file-cardinality.emp",
+    "print-loop.emp",
+    "print-loop-n.emp",
+    "print-loop-get.emp",
+    "print-loop-next.emp",
+    "print-add.emp",
+    "print-submit.emp",
+    "demo.emp",
+    "sheets.emp",
+    "engrave.emp",
+    "art-count.emp",
+    "art-get.emp",
+    "art-x.emp",
+    "art-y.emp",
+    "art-draw.emp",
+    "letters.emp",
+    "letters-4.emp",
+    "letters-8.emp",
+    "letters-12.emp",
+    "letters-16.emp",
+    "letters-20.emp",
+    "demo-done.emp",
+    "demo-save.emp",
+    "catalog.emp",
+    "folder-size.emp",
+    "folder-test.emp",
+    "folder-item.emp",
+    "folder-properties.emp",
+    "folder-row.emp",
+    "folder-end.emp"
+  ],
+  "pins": {
+    "open.emp": "e0fbf11c46941dab54411e2108d8c84dd6ef691e01c22da0794b8aec4ef45d33",
+    "reset.emp": "10f9400036f0401d0cbab0acb2d29c723031bdc3bf5fceeb04e24be7a197abe2",
+    "reset-count.emp": "d15b0f8be2411f33810c535a62dcbd0c701224a6a8b7db5d9d763e51cf0fe661",
+    "clear-history.emp": "9a643bbe441c77739a0bf613d44d3f8d9c446b3e0ee965b0e7e8d369cfe11008",
+    "save.emp": "4258af1d243241b0ceed154191177ceb9e0718ee01c0b38c3a8c764077a50106",
+    "prev.emp": "395d082e1aedcca636a9960cc9a907afaa6fe04ee108c7567712536b889e77b4",
+    "prev-set.emp": "cd9a2172a2b8c5fa072bf3d365a1bd9d9339dff1187fb9b0fc0a67f77f810a9d",
+    "next.emp": "0ae1cea0228e02a5f6523761fd5612fb3971ed11b10112ac6b0d0f4e0a0d4eb1",
+    "next-set.emp": "d194ae30e26c2f0d6c8231ed11c8479024e23aae08b6563980773afaf98b392f",
+    "page.emp": "776d83bda79c2cc3ca20fa00235732ed85cd8b9ba12fd6ac62c5892e6f908558",
+    "page-set.emp": "415192b8056212faa5c35e86866f2291a9c009f9ff872046b61367fb7630034f",
+    "bad-page.emp": "3648a92b741e13e3e7f9c02d52e43da41c8f23b0e8b8fb954171de625570f7c6",
+    "fit.emp": "86c445b06982230b200d419314da57db4e14b63375444e5b96cbfeffae3f3805",
+    "in.emp": "db7eb217ac6c728d31ff3e1d796f104fff2a0c3edfe6059e527d2added0fae17",
+    "out.emp": "cc3f3764d420f07dd8d52b1eb277929d9c748573be00921fe8c895adae70067c",
+    "undo.emp": "5a6979519a7fa68a4c86217510bb91e456b51694e901c6184c0b02e9f42a7ef2",
+    "undo-push.emp": "9d8aa9ba07fa97d2c8328d19f15bd8daefc7b505a0f8359ef76bdf9086eeb70a",
+    "undo-push-shift.emp": "c8c7376a3e9b2eb4cf31df39f9cc512fb0b5ffbb6e761a8d31c6d706edf822c6",
+    "undo-push-more.emp": "ced9fd04fa30194bf722a5b5a213eb3ba0818280f930f243eb351d0c8f48dd7e",
+    "undo-pop.emp": "94fefb35903d1488eb994d4a59a6c581d55af9465cfc7ebcb25fce874088f9cc",
+    "undo-shrink.emp": "c8c94d2e4b04e869b001aaf38e70bd61223f9b76ec0a8b85ac0b38505cd84fa9",
+    "undo-finish.emp": "ce5cb44119de0ee4503e59ebebfb5dee3c0a0ad65384e22e7612393945091851",
+    "redo.emp": "8f653c245deb3e8ae3ac1590e22613626d6d4a46107e12b7ddd31b6a3ff33a48",
+    "redo-push.emp": "359a6e512337fd3aa12ba0ccd627050ede13da921a02dbe65d26cf35955834bb",
+    "redo-push-shift.emp": "5052f1bc080bd983be467802f392210be044b872cc46d251f24981b2a5a5c980",
+    "redo-push-more.emp": "820549a530e9dada5b0e2d17bc286989c13ed0a4c0487d911545c723997e27d9",
+    "redo-pop.emp": "a956fbbb22cad22c0aeef3e50ca84f3da9f338766101d103d21fafdf40382f13",
+    "redo-shrink.emp": "760dbe1fe2b0063301dfe19d42ab4caa1a712eff79afca45888d6f25c56a34c7",
+    "redo-finish.emp": "47362397bff9e1a88c50150b40f98ccbf965bbb9569f1dee76dbc97cd756f230",
+    "recount.emp": "787b70e87896aa0bba49f12915c4be2284547b0e94c938d615434e9da1e4cf87",
+    "clamp.emp": "c5b5e895c129b356a4960013e501fbdfebd2034e100030110184449984429d8d",
+    "edited.emp": "418e8533e464badde54c84cf472c56aee6508ee435076836c948af67725e27ab",
+    "publish.emp": "fc81462d2985cc4436e9ae8fa62b360c28f0a9c37676c4562fda37d15457538c",
+    "disk.emp": "21f4e2e4775c67c338a64f52b16a878c523df57d98c8e9084f3aa755fe1246ae",
+    "history.emp": "edb54e70175bd872218a52c6b5ae41aa50778a92e721e221c5ef15155854eef7",
+    "history-shift.emp": "170581e0fe33a1239d524ff21eda5176bcbc74172639a7aaea682fab0edd865c",
+    "history-more.emp": "e35118c6bf8f126741157af159d6bcb3f9dde3a592d6db6436603419dc3576ff",
+    "replace.emp": "44f874bea34ea3c9a8a220fa0773d5f1fd715222e448288b80efa071e1cf066d",
+    "clear-redo.emp": "8a0469502d1e51357ef5ec6b91eecfe507dd633489b3b3377c8be5ab71d889cd",
+    "created.emp": "9bdc2f0e6e40a0c60bfcf854a02719b5e5aa08cfd9826fae79572164678428d1",
+    "created-apply.emp": "8bfbc61e59ad6c1d576d832b8735d4f1dfc698600fb7ebf2c83020b995f3ab52",
+    "replace-file.emp": "8def2800e3f0e773a431beaf79103faeef6e92d8095ca1a0d80c4760a8043846",
+    "merge.emp": "859c3451519a6fafaea6dece5ff997b622b5282ab857d215b411044940308f33",
+    "append.emp": "1f5a2cd11273eb706497353bbb5c771f3a10f7c35d5f7c8dd4a5b57f8932846f",
+    "append-load.emp": "ef2bf92ecbedba7aacfd5ed94e2d2ad2f0670ca7da9f10a7a037b9ef824e3db2",
+    "append-existing.emp": "2c6b55ffb094e0367a89e42d9b57436b942dc85ff6140f7e26787af395ff2980",
+    "append-cardinality.emp": "ad1f8b6b9af2c36b2f6a69742590f5bd6940c87fa5704acc6d1fe286e83aaab0",
+    "append-edit.emp": "57fa1f162641abeca14b6e4b475382768437b8e7248b4c8400a2974c92defafc",
+    "append-init.emp": "13fc32659585821135d92728bc1702461737e0b671f3e1bd7301509490397ba2",
+    "append-file.emp": "9eb240fb59283b6319b7acf95c9dbb2c27eee7cf6a3a4070908f61e72cd9b2dc",
+    "append-read.emp": "728b3eaa07cf1233b34a5d51538269ddd582fbfa4d0499a0d27ffd669bb867db",
+    "append-other.emp": "3e8b923328bc1b254d271beac9dbd6c41f18715fe14fa1a433fd9a4b4eb68426",
+    "append-count.emp": "4095587ce7f262afb115f37b7f575e97fdfc5869b683a16b20825d0f1b6a8425",
+    "append-page.emp": "5360ff3f360d1442e24056d58d1dd0a03893547454d25697ad1be3d9d2054ffe",
+    "append-more.emp": "b786459561da6b92add5bd38aa9f793fd0309219b970ab46fc17967a9f07b865",
+    "append-done.emp": "6db8a7a871c7728024864c749c8533686415a65507824c994e2c4a9f01bfb0ca",
+    "select.emp": "2c31c3c92b70237f48cbcb34462bf1e3f2ad7ce53a29661276e51e261cb84b5c",
+    "select-load.emp": "b414e3fc5b6edd1f6e9761eee4cb255179dbca6a145167ecc75747ec81c48542",
+    "select-existing.emp": "3836d7a1038726861ed30f9040986225a4689d0022acdceefcf99dc26a314845",
+    "select-cardinality.emp": "5ccff81a3754b0d3b97d3389b17e5219ac848677fe37c8760686f855878209c3",
+    "select-edit.emp": "e1fa1c09600c5efae25539e3413b3f7a34cd5e6938c49d367944c21512d408a3",
+    "select-loop.emp": "d3af0c4bc956c5c8363ce4c2e2ed961f07a7827e9ec5e501de87124ccfe8a42b",
+    "select-loop-n.emp": "f096ad8c84abf48c28f5bbf070b9deff78f18b293b6af434fccb20ce52466ee3",
+    "select-loop-get.emp": "2c6097a0061bddfd05189b12dd4804b9144a6c697810680579718777ff43cd78",
+    "select-loop-next.emp": "78876f65e76fa00dddd09019fba9268f6a32a733c00c0f40e129202209b1b795",
+    "select-add.emp": "7de74f9f5bacf1453efba44384058134f69dedd4ad6cc0de1ff13bdefe3861bf",
+    "delete.emp": "9a79f87d956d15817c28eaf291c211ded07ff0ffee0dde726ad18aabb7e84a97",
+    "delete-load.emp": "4dfc3fda2fde70200255834a1b00da20fe140728b23fe886cf1a539d062c2a99",
+    "delete-existing.emp": "0473434bf34d537c987b34fd5fa25067205adbe3fdce86a2831b42db3a69f7a0",
+    "delete-cardinality.emp": "292b30f349e41470eb58632db4b7db6243246b014ae4193e4044d98188ad7bb1",
+    "delete-edit.emp": "2adfcccc9fbfc09beb9bc1f943dd5b3556de4d937ae75480d16c4b5961eb7b67",
+    "drop-length.emp": "f127dab94c54c629b15b344da10c27522aa32d1570d22732336c7fc06645f938",
+    "drop-at.emp": "fdf1d831d55cd1ba80c734dad3a22aecf391baf2200e5703b625617f1957be9c",
+    "drop-mark.emp": "d597b1c3f4a6602594891ccb055c87f77e0209096e3be55a9d3e85a152d608eb",
+    "drop-descend.emp": "72a7fa915910a90546d1fe927b3f4b2d861ca5301edae8c838dfeaa6eb2ba768",
+    "drop-query.emp": "272a8219265c612ed34d94ff4be923f4d251a55e883a276f69eb02f7d2056216",
+    "drop-now.emp": "d294be31e173a658648faaf90c0b9347b10d62df394428ceb9c4231c3c0e4943",
+    "drop-more.emp": "bf074a28eff0dbb28307794a7a6988dc4383a75ea5e08eeeca2afe258801dd33",
+    "move.emp": "8af58883ba071f3bbb505677ce61ef07d259eba697129b25838457bbf97ff476",
+    "move-load.emp": "93a886bf0cd6cef8bbab4a61d2977414ec193cec3c03e327e85ef96d516ac67d",
+    "move-existing.emp": "64e34e953b580765bd9a92936a85a869efcf85af12cb9e45eeb155c1248a671b",
+    "move-cardinality.emp": "18de7f4ec021390c72493111509cecb2f8a9912978d86be1ab961526c2c967b6",
+    "move-edit.emp": "1e9fa07fc724d57235b39416392c3a9ebc387218df55db96345f496511d5f59b",
+    "move-copy.emp": "d4890c1b3b9363264e7a83cdd225eec7235ef412cf8f94b7d9c3ce4506b36ca6",
+    "move-put.emp": "0850efd95f374b2dc13c46b313e3f5666174de4345dfd6c11765524ba7b6beae",
+    "rotate.emp": "4e248fc61be21cf48d966fafee34491dbc739ad14f29a85e74375d81427c4209",
+    "rotate-load.emp": "f5d80e949cd35cb68c26502b22ad7007abd31ffe07753e3ea38861b1eb5a6f72",
+    "rotate-existing.emp": "7b4da335fad4161d8981753b91f3a58553ae67540ad23ef9943d4dc9f44473f1",
+    "rotate-cardinality.emp": "7fbd8b2885b5ee785bfcdbf0dacf6eb5d7b903fd115550d104ae9b782f46f623",
+    "rotate-edit.emp": "ba8b77f2ea3741021e1f8e70148666ee03578ab2e9b94b9564966ebf21e05569",
+    "rotate-loop.emp": "33918923033be3d2ae163a97a2820e56301234f51d60fab2e239c3003524a88b",
+    "rotate-loop-n.emp": "f10e06c74ed47caee1fe2b23c8f6d6f3038fdcd509c91d8644588f596d8b9ecb",
+    "rotate-loop-get.emp": "455e83d1cbdff6801d3a255638861062363e292e72f3b481f90964948943d423",
+    "rotate-loop-next.emp": "4e30c85d682b044cfbf8aef3c45d4f8824c2013cbc69484c380ed782b7afad32",
+    "read-angle.emp": "403e5df74ae339951cd985721a7ca6e1df30e8d6c8f749bd06b83f5aeda4f277",
+    "rotate-page.emp": "75de0e81cfb976434a362792985e6a587efcd5b02d40b15b1cfe571c7992e7a3",
+    "blank.emp": "fae7f5e3ae947254081e1c9c2c08fe5c0c83e878d84154e03af31ce54884751c",
+    "blank-page.emp": "7df4f8c7fc67c00d963bf066875fa56dd7291375e9e2ef9b3aa246a3907ce3ee",
+    "insert.emp": "ecbdc8e49ef4ddbfb919dffcd3ef12296dc2616e954d69c940ca6cb579679d8f",
+    "insert-load.emp": "bf808c42a962e3906a9d4946179c4909ac10a2b4db122f8d86ba297a481f8207",
+    "insert-existing.emp": "eeea53ea10f5e84178e1f3b7d57859987ee84bea36fa789c326df9dec65f6485",
+    "insert-cardinality.emp": "c5a8ba3c2ec0f664d19e4c5f02d7e6cb16521c31b02775b1028d67b97c47c756",
+    "insert-edit.emp": "bafd2431b41f96bb6995a25dda557172c247be2a571f5422d300b49a02192c5b",
+    "insert-at.emp": "124fab07979f65a4910da800a57b63e35e8e8df61fbb2bb781823a5b22ca3f9d",
+    "insert-after.emp": "d3e6815bbf05208ed892feedd6f9c214859b26a8197516101db6a1322c396922",
+    "create.emp": "78655d3df7ba5645867f0194df64dad8d7d864d4390e259611609f2b10c1c221",
+    "wrap.emp": "66c3f4fae34587c5ad22ee7f9de74d6d21f5a327c1762cc18fc39235704675a9",
+    "new-page.emp": "27d0d3bc5f39fe0181c689f0eaa2f7f558e97f1526155c509218eeef46d80e39",
+    "heading.emp": "3b4861415de02a99dbe479074e99ca0c3fa39e6af61e57e822ea6f18470ce6ec",
+    "line-get.emp": "31751c14d51ada2e7b400e7d211532748d97f8c6e11d86cee34b2bbeec05ec5b",
+    "line-write.emp": "664f82e568bffafed55e6da7f4c419b6d335d10f1e50377c8c065f6107355b1e",
+    "line-more.emp": "bffb4a84b018e2fabe5401ece42ff58d5c3e503c496656ea5f2d22656e011133",
+    "stamp.emp": "4154131e005ed454fd57cf53b47d335ae303cde7907f286104b506ee4020c639",
+    "stamp-load.emp": "f5fd5204673303c650b7fa4670c6779976f54e19fe8d3b4f3f25018543553898",
+    "stamp-existing.emp": "deb8e8bf7368198ff5ceeb2f3c0d8f72ebac62b5a53f35fbf048ab04d3190d0a",
+    "stamp-cardinality.emp": "f0defbdab1af479a204f55a0574099ca1fb0ddc73ac66ef5cbbc21b2d9375a16",
+    "stamp-edit.emp": "244177b7121fa96a9778535638b75eba16589a6f5a4525b3c80d930e67b22c32",
+    "stamp-loop.emp": "97d6838a4f49a3b0f29284e873bef9e5c83f5864005f0a8220b5db55dd12d07e",
+    "stamp-loop-n.emp": "d61853983713a86ffd0f1d9b06314fcd0c9621dcf7d8b19fde07ed1d65cbf2a1",
+    "stamp-loop-get.emp": "9bf131489321b5045916d30deba47fedacb4e0660c20d3ad885d80b925ce3e2f",
+    "stamp-loop-next.emp": "0687c4f9cf2b8c05ab854291ac3a767a72511fa9bff5f5c6f2e1e4cd99e6f293",
+    "stamp-size.emp": "154be5a05ebc1ab01298db65b1f2cee40bcdba01c3c6b1c0c2c64bc9f4cc225a",
+    "stamp-mark.emp": "07ed32dbaa2546ca4e990bfe76e07f63115f9dac8c0f6056c756e91a5af57b91",
+    "number.emp": "95b0f79e93cd3610734b5270f1b4be7506cecac42b724e0fccd9401b09be3aca",
+    "number-load.emp": "4df5985a3c6a2500eee95c538ecd6387d9b1080db4d76def8d6a0a2afebaea1c",
+    "number-existing.emp": "fac09e5271daa1a4b36c17580dbbd9f67703a502dbc3b0057f833727b31ca25f",
+    "number-cardinality.emp": "31bd46e8fb38768e64f57721063bc53029ced86c786209aa7968d0f76602c756",
+    "number-edit.emp": "97566a8cb46ae7660200f72d1f98c5ce3127d5aaf1430f72dd007bbec5aa1435",
+    "number-loop.emp": "2e70489dcccc540924140e530a65e2c2624740c537b1cf824b5e8f32cc04f0d9",
+    "number-loop-n.emp": "630eba11d5eb0dd93553f2cbb8bff1026d47e1edfffedc3a1cf848750b5060dc",
+    "number-loop-get.emp": "d4a3a60e1b2631d7b87031a933d4192cb54a5d7cfb8524dcbf28172bddf4add6",
+    "number-loop-next.emp": "bca503645623dedaa6488b7cd39f0fc9b08e1246544524cb2a23e95a60b2dee4",
+    "num-size.emp": "14484d0648bbe5e2041865ff160b2cda2ba7ef543729d4879bda1f9c9c788076",
+    "num-mark.emp": "8f911c78af4fdcc67c0c02928f3c7f865a88787ebb0cdc11f3fd68e6ea3dd8bc",
+    "image.emp": "329c64d7e39005819ecfc81d954950a447150884ed638b13951a63e1c2bda5da",
+    "image-load.emp": "fbcf63916aa2c8b8fecab062e0e4c96b4f238c3128dc47e421f9f72d46896896",
+    "image-existing.emp": "8d37a95cd7727f4a29bad95754b795164c452bf4628c0af5ee424708f670df4e",
+    "image-cardinality.emp": "59d60761adb05326aa7ae6a86d5be8f82b888c8ed0e29d6c131ea7fb57a55a01",
+    "image-edit.emp": "bcfb0df37ea7921c942d6a8c8730786b079e346fc930d680a21e45148df7abce",
+    "image-info.emp": "5492d5a7aa8d95ae947276af905734c28308d3a2d797ae74ca1d5d3fe98e941b",
+    "image-scale.emp": "90dffa23929f3c949cd16cf8e662f198407721d697ea2c69e1e1d2cb1f8470bf",
+    "image-loop.emp": "5f4e35353040dfa77ba58cc03e43160fe4cd3a648015f44232ed2b346e5826c9",
+    "image-loop-n.emp": "20909afd57e1dade9f9034fe797dc8114207b9b59dd0123996ed3b62b7408b37",
+    "image-loop-get.emp": "c95fc462ba8e04cfdd0d70b88a7285cc2ee38d19964ecaa0ec0cc711ea627099",
+    "image-loop-next.emp": "a15ae33298c41f97bfb47378df46dc5b6372aa903539b85df1b4fc270b1e70ba",
+    "image-size.emp": "9172b9151fa2447d105e13db8b7a492b3db733ee67a62ca2cd5a87b1f24cf183",
+    "image-mark.emp": "3299a9cead772abb20f59e8f4ea7d657419e5af7baa1e3f8cb47cbe4a153e6d8",
+    "info.emp": "83bdac96e6efa8a3e6d865dd5b0ad0183603846f9351931e879a33c168316fc8",
+    "info-load.emp": "eadf1e21fbb793ed5326a5ae3a2be31044019cdf4dd723df76c985a700d96cd7",
+    "info-existing.emp": "891da00957a9296c1b8ef8894158245a01aa310bc5d3a2cf7d2570ad9a633d5b",
+    "info-cardinality.emp": "e4fa5e1017ed5a78085c97e89cfb4816a3f417b896e2dbfc9164c93f38df139f",
+    "meta.emp": "a3c570c3be597e08e921c120cfa5d1066cfd33ed86a7220d87c7b851372007e5",
+    "metadata.emp": "a61d5a9fa7230893f4eecb79ae9fed985b29311090f7f138b368be48f2d72677",
+    "geometry.emp": "91fb9706896f9fbdb4e0b61088900b2f69a8fd66fc593d32d4b3ccfedbd66f47",
+    "properties.emp": "2aa9f3e61ac7a11ffc1f94f193e9c166543900c7c6590d1664092a0aac6ae26e",
+    "find.emp": "ddc81b85e992c12df65bdfb942b659235a533292bf89c2542f813f22724c218e",
+    "find-load.emp": "8ec078d17525429d13fdf7f4079bf846e3a6796b3cc85998cfd28db729db227e",
+    "find-existing.emp": "66947061d9ae753d61e3ce565386495e94312fe85c9f47c7b2c3d51e0709502a",
+    "find-cardinality.emp": "cd1c6b75173e78768e54c6fe9f8329cfb4077f0d1273cab174f3ed00ac6cca14",
+    "search.emp": "50f20d65d7320d266e79f4e4a602be00b29e9d0b5ae4c96efed1b33b6b293186",
+    "scan.emp": "349bce37912e5ce01426d6292979acc377523463fac0f26ac40395c86498af08",
+    "contains.emp": "fdeb20fdb28134e501085693768e277d8ffa7231914101d3951eb85e20befe56",
+    "found.emp": "652d42d428b00e40699a4c02c76444be1a745d290580ddf6389aac68eb5a651b",
+    "jump.emp": "ceafd999e09bfcde282c726675bdd76119a5b5d2f0c14a569f5721882617faf4",
+    "keep.emp": "36ff14e9fa14a1b0857adf72c2867a0c28a4df4e0ed5fd27507340084eefc0e0",
+    "miss.emp": "b033525bf518f7768b141da1091670694191e017f2a40a2c9c270fff376b2baa",
+    "text.emp": "1c6c8d4600976879726f7fc147fd3cdcce37e08d9968b2d64cf22544046d6914",
+    "text-load.emp": "75cc782c3f550fce5cccbac9e66dc0a4a6c2ec5386cfa768f8fa99d7c926cba0",
+    "text-existing.emp": "0205c97d31e3814b8acbee14863ede56a98924fc7dd03128411e3ff95efb37ec",
+    "text-cardinality.emp": "61350e80b061712e4879e83d71f87a66b73b5214df601c5fd14ac9dfcd9ae1bf",
+    "extract.emp": "588a1a3e9237e1dd6ef7bc75480c834d00012fcead8276a328578e87423e1bb8",
+    "text-loop.emp": "43a53d5195c5af0aecb049941fe7d744262ca605de1f8ff72154a4f6a1aec0e4",
+    "text-loop-n.emp": "12e131e70532cf4c9cf245717991febd0ba23e47aa204158100cf00740948e30",
+    "text-loop-get.emp": "775a47a2937617bbee57e2cb6ba1f3030ab5c1631717806b1ad30301cd9f4a17",
+    "text-loop-next.emp": "5228f4d5225e2130c1c6b49da6426556f4c51ee6ba2edef8caf5e967f28a8e0e",
+    "text-line.emp": "551afd67ea7841cb5e031b7230e97b5a5d87cfcc3bd7574ac291b3ec943d66cd",
+    "text-write.emp": "1c499a228184533e2150ee63f88ca0be9ee227e1a379eb80e12a8f032f606288",
+    "text-encode.emp": "445bdc0f5c93de998f1acc074647636756b092ff8194ee869a430cbfecacdbb7",
+    "text-publish.emp": "57afe3cf60e2144b33e09a2189fac60c24dd5ee38bd0dde468bb136b96c717a9",
+    "png.emp": "ec8949b5b838ff289058794b7bbea3bc2230daccbb84bfed485a5a2e6f41b935",
+    "png-load.emp": "4df8f224fc9c73f755ca57a2c04ab8691ca8d83e765b4f47764576c6b4b52ec1",
+    "png-existing.emp": "69be0c189b582f3d8dd7247cda522338c145247ea0c4faf086130de0e53cbe35",
+    "png-cardinality.emp": "f8176b7b11449f219b0a440897aa6d2ae7e279b5375ec5cbd4f5fc7dd1731765",
+    "png-index.emp": "e3ea5a337b1993ec6e11cd7dcc69b741fd35a559ea6883934d419ce283a1cfff",
+    "png-page.emp": "9bb5eb7317e44a448d1607ef00e16a5f92cb7355ba9b88d26cb785eb60750ef8",
+    "png-use.emp": "e2a95efc053c0f5dfef57b54c026a4ef6125e008a30af978737861d750efbfda",
+    "png-save.emp": "3c8bd19e2ef5d53c95ec6ba1346c4c527db08f216f2ffe221d246b3c50c77a5c",
+    "split.emp": "d3aaffa7273c879dcf9712236ac75042a2761ff26447875597cef6d85e3938d0",
+    "split-load.emp": "d4fd69ffd2229444be8d5eb4726d7d1550407b7f1f210b61a329679ad6c5b6dc",
+    "split-existing.emp": "4974e27985afb84415851dc94464f49a6d2448f4e0f9c739239f02a3c0109a69",
+    "split-cardinality.emp": "adfaadd4272f4a648bd6c7dd77c4b863df530034513e3c76da6bff422ab916c6",
+    "split-check.emp": "df76c81ec831207920ac32ac1e15199e376d560a30a2af0837ebc407c8adce54",
+    "split-open.emp": "2be03965c0192851cc5fc91eee36b71d62c071d7239fd89497ec954df81a2234",
+    "split-add.emp": "795b4b69bf2ce6a15fb6c6a547e00cc53ec821abf4ea8b3bcddf4d87191b7156",
+    "split-save.emp": "817ad9d56f7640452fa78cef57aa922c6915c2247bf22ec3a1abb8398e3a3196",
+    "split-write.emp": "2173d9aeb167ef908f9affc79e8bb43946bc95d25683f195ded2055b504ccfa8",
+    "split-done.emp": "85506d6e6e9413da326936649336293c16642c17d48ba3884d5605c4428ceae5",
+    "print.emp": "94cbc7e85d935f8018eb3cd8228a0e2d688e2eac3aa743125b3ec71f2069f553",
+    "print-load.emp": "431bf198521ff4c7c1144f3cac3d4bf2c4d2c84e7c4c5cc2e256788c502119a6",
+    "print-existing.emp": "da465ea74c7fbcad82e0ab6d20aa1d9998dec70a5bbba0474920e25212218c44",
+    "print-cardinality.emp": "0a859a5d792c7ebf0286a662941acb65897f1ffada71011cbb793b2fc94af2aa",
+    "print-file.emp": "2aca5fe1cf45759dd4950e3067b6aca10095a659b4f497864d8acfb1d687c3cb",
+    "print-file-load.emp": "04fd310e454b1e339f6b0e6bc77f67c1f4c5815b8f16a1409ca0e6f5cf7f110a",
+    "print-file-existing.emp": "d02cacbe4afdb6bb984275cd26a4e115e8dddef0253ffdc2aef7918626652a74",
+    "print-file-cardinality.emp": "0a859a5d792c7ebf0286a662941acb65897f1ffada71011cbb793b2fc94af2aa",
+    "print-loop.emp": "07b72ce86e7c9a1714a0e51def9deacfcf82b494c516bce9d06e9a35378fed9b",
+    "print-loop-n.emp": "b18e4a88067491ede77519debaa4a4036e0c35d5e6dba0a5de5e6b4abfa64675",
+    "print-loop-get.emp": "ce2a83e952f0a70a4885aebed1366c04b63f6b027c39aa2da57b60dbf0319b41",
+    "print-loop-next.emp": "7cc2a1d3f228c87ecbc33f543092147e51a91b170851471fd7e698935856d3c1",
+    "print-add.emp": "d98011ddb4875e73bdd9e12408f47db0670e44edd70c064350dbc8215dd59c85",
+    "print-submit.emp": "12b3ff82bd00312b9d7294d4b95889cb7c2debc4f87be845e1ec425125661bfe",
+    "demo.emp": "8acb658686fdffbb915582cd5169d68e80713945be3bcadea26dcd96c3e16e1d",
+    "sheets.emp": "37015b9f66b3b67a4cf149ba2aa45e86b6b64b89bfa183b08042eb47908856b6",
+    "engrave.emp": "6844ef074f4c912c9646021b8768e006a5c0148d9ab31172d395f0ae8fcf90de",
+    "art-count.emp": "2b95588c19f467ef8d74bc6f1825cf48072abb4e4992f060ebee3c812074a00e",
+    "art-get.emp": "f8dfe09ce6669308249806e868d867f628de71459fd5166d855c32650a2d4e7d",
+    "art-x.emp": "d8c148ddea44f31206ac2504998ee95d8603c176caf022c83f223dbd54e91f03",
+    "art-y.emp": "acff649d64c21494f214f1760ddc8955ce79459274c278054a4b74b87c4759cd",
+    "art-draw.emp": "20e02ad4b5c21830dee4a36f01ad483b9f3b14a83d30dacf89627ad4bfdff0ee",
+    "letters.emp": "76b3b83b22eb61e371016fc1879344c482600ce1286d858a96daf8602b5f4cc8",
+    "letters-4.emp": "21e0e484c3aaeeb2efa5109f1ad3c213561bbbcb97e16cbd88fdc164f409174e",
+    "letters-8.emp": "8e4f4d72df34fe6a73b7ace11287f01db1a36da500a43e7ad4d83d9d3a663ffd",
+    "letters-12.emp": "87d93ded430cdbb8d0a2ea6cdbc0cbb9e83160bdd40cb825df0561844cb12533",
+    "letters-16.emp": "83883c9b4a84bf17e3f83fdc1c4b06df9876d28f01082bdcd513254152942e38",
+    "letters-20.emp": "351fc0cead8f0f5f443b07488c25e7297cfea1dea0020e641fa985c8de29dd19",
+    "demo-done.emp": "e167e6282d0ac60b9f61f04d08bf4e24ff7c5d378e2ea42fb718bb5b43df8087",
+    "demo-save.emp": "dd03163a31e0190f3faeb20fbd6698ec0f03a23c9bf341a187995cc76c09a02e",
+    "catalog.emp": "73a6db090012acb263226e4772d89cf62fb0c22036f3ec544ec21dd459d1896e",
+    "folder-size.emp": "0d04357cf05b582870a8126579a2ddcd8d239c96f824cf1381a167c8a703b32d",
+    "folder-test.emp": "f292d81d1c541baea79d3d3e4e6d4330f0d94fa4269939f49aaa81b808e7070c",
+    "folder-item.emp": "efffffb4e89163c01f13076d613150e09550c49d8af2c54c33554e42b6f49f28",
+    "folder-properties.emp": "00351ba51fb3ea1ca99693b59cb185b4ab4a47c598aa29b93b70139517e7283f",
+    "folder-row.emp": "477a0b6964c1949ba2466111be39951eaa219886316ca9bcdcb07c799ceee842",
+    "folder-end.emp": "e1b357beb54fe9cc1847b5e0505093dbc5e7179ed9c5268db1a104457fb3166c"
+  }
+}

@@ -4,6 +4,8 @@ Run the examples from the repository root in a fresh checkout. Use trusted build
 
 For numerical work, use the comparison, fault injection and Lean checks for [exact accumulation](../mathematics/README.md#verification) and [single rounding](../mathematics/round32.md#verification-and-limits).
 
+See [desktop verification](desktop/README.md) for the Folio CLI, graphical interface, service contract and virtual printer. The [Puffin checks](../ai/puffin/README.md) compare binary score processing to an independent numerical sort.
+
 ## Minimal Windows x64 check
 
 Install Python 3.11 or later, Clang and LLD. The command-line build uses LLVM's assembler and linker. The test build also creates the native library used by the Windows tests. Stop after a failing command.
@@ -91,7 +93,7 @@ For a live comparison, complete the Windows build, configure [Rust](../rust/READ
 
 ```powershell
 .\cmd\tree.cmd
-python -O tests/tree.py
+python -O tests/tree.py --measured
 python -O tests/saturate.py
 python -O tests/reference.py --work WORK
 python -O tests/fold.py --work WORK
