@@ -1,0 +1,10 @@
+*.bin
+*.o
+*.elf
+*.so
+masked.img
+dirty.img
+q35.img
+replay/
+__pycache__/
+Rook-02.zip

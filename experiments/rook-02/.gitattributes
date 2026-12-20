@@ -1,0 +1,4 @@
+* text eol=lf
+*.emp binary
+*.img binary
+*.zip binary
