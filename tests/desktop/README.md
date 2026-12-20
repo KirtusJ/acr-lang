@@ -11,6 +11,10 @@ python -B -O tests/desktop/contract.py
 python -B -O tests/desktop/folio.py
 ./out/Folio/Provider.exe
 ./out/Folio/Interaction.exe out/ui-check-1
+./out/Folio/DisplayTests.exe
+./out/Folio/NavigationTests.exe
+python -B -O tests/desktop/navigation.py
+python -B -O tests/desktop/compare.py
 ./out/Folio/Timing.exe
 ```
 
@@ -25,6 +29,23 @@ The optional command `./out/Folio/Provider.exe --virtual` sends an additional jo
 | Are pages usable outside the application? | [Black-box tests](folio.py) independently create and reopen PDFs, check ordered text, rotations, cropped coordinates, color samples, protected-file refusal, folder enumeration and rollback with PyMuPDF. | A finite selection of fonts, PDF features and page transforms. |
 | Does editing survive repeated use? | [Interaction](Interaction.cs) runs an off-screen Windows form, drives pointer handlers, invokes the same action path as forms and checks undo, redo, branching, failure, save and reopen. The PNGs capture the actual paint routine. | Automated checks bypass some interactive dialogs and cannot establish accessibility or manual usability. |
 | Is the provider correct? | [Provider](Provider.cs) checks storage lifetime, mixed orientation, embedding, import, page contents, bad inputs and optional virtual printing. | No guarantee for every PDF, device or graphics driver. |
+
+## Display concurrency
+
+[NavigationTests](NavigationTests.cs) compares native navigation with the stock Core jobs in 1,454 cases. It checks the result, notice, state, history and view, including off-grid zoom errors, out-of-range destinations, single-page documents and a redo branch. It also challenges cache arithmetic and use of a private output slot on the wrong thread. [Library admission](navigation.py) rebuilds each binary from its text spelling and reproduces the DLL. It tries a missing DLL, three modified files and a different catalog with the same action names.
+
+[DisplayTests](DisplayTests.cs) stalls a worker during sixty UI messages, switches views, changes dimensions, simulates four scale factors and closes during pending work. A separate schedule lets the worker finish before changing the request, then pumps the delayed UI completion. It injects a renderer error, checks recovery and exercises byte eviction with larger zooms. The cache cap excludes the live working bitmap and parser. A finite set of schedules cannot prove freedom from races or guarantee a close deadline.
+
+## Desktop performance
+
+See the [timing definitions and data](../../bench/x64/folio/README.md). Build this checkout with `-Tests` and the [original tree](https://github.com/KirtusJ/emperor-lang/tree/210d10f55ad7ca27a73e122a9e5afdd428ed29c1) separately with the same PDFium. Keep the old folder dedicated to this test. From the current checkout run the commands below, substituting paths to the original tree and two trusted, distinct local PDFs of at least six pages each. Use a new directory for the output.
+
+```powershell
+./tests/desktop/legacy.ps1 -Root ../legacy
+python -B -O tests/desktop/compare.py --directory out/trial --run ../legacy/out/Folio/WindowReplay.exe out/Folio/WindowReplay.exe paper.pdf guide.pdf
+```
+
+[The comparison](compare.py) uses [Frames](Frames.cs) to drive the off-screen paint routine, exercise both current paths and check the full matrix. [Legacy compilation](legacy.ps1) changes only the test driver in the separate output directory. Keep display settings fixed through all three rounds. The clock includes message pumping and waiting for outstanding previews. A first paint can precede the requested page.
 
 ## Folio Press
 

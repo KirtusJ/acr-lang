@@ -1,0 +1,12 @@
+QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)
+02 pc boot, scheduler, serial, PS/2, VGA, halt passed
+02 q35 boot, scheduler, serial, PS/2, VGA, halt passed
+02 fault controls and 780 scheduler turns passed
+02 verified 4dc592ff353b98703d5f38862880726e52b840f374d9a89b2ce908ae2c103ba5
+scientific pc boot, scheduler, serial, PS/2, VGA, halt passed
+scientific q35 boot, scheduler, serial, PS/2, VGA, halt passed
+scientific fault controls and 780 scheduler turns passed
+Invalid sum and malformed digits rejected, preceding answer retained
+160 menu routes matched their reference vectors
+525 numerical and domain cases, max scaled error 8.143e-10
+scientific verified 683a453ee129ffff1eebbcd7e51d4a879e4110de320f0d472aac3844d81930f2

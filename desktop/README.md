@@ -16,12 +16,12 @@ if ($LASTEXITCODE) { throw "Dependency setup failed" }
 ./out/Folio/Folio-Desktop.exe
 ```
 
-[build.ps1](build.ps1) checks the PDFium DLL digest, assembles Emperor, compiles the Windows provider, copies the binary programs, includes license notices and validates the catalog. The runtime has no Python, JavaScript, Rust, model, account or network dependency. Keep both executables, both DLLs, the application directory and licenses together. The normal build uses the checked-in [images](../apps/folio/images/). Node.js is optional for auditing the [offline recipe](../tools/folio-images.mjs).
+[build.ps1](build.ps1) checks the PDFium DLL digest, builds Core and verifies the [navigation library](../apps/folio/native/README.md), compiles the Windows provider, copies the binary programs, includes license notices and validates the catalog. The runtime has no Python, JavaScript, Rust, model, account or network dependency. Keep both executables, all three DLLs, the application directory and licenses together. The normal build uses the checked-in [images](../apps/folio/images/). Node.js is optional for auditing the [offline recipe](../tools/folio-images.mjs).
 
 ## Execution contract
 
 1. Admit a trusted local bundle. Check the complete catalog digest, ABI number, action names, entry numbers, field destinations, image names, sizes, digests and 256-byte interfaces. The one-based slot order is part of the catalog. Co-located digests detect changes relative to those digests. Authenticating a distribution requires an independently trusted reference.
-2. Resolve an event to an entry number. Bind typed inputs to a 32-word frame. The [CLI](windows/Program.cs) and [window](windows/Workspace.cs) use the same entries. Input collection, layout, selection, confirmation and presentation belong to the host.
+2. Resolve an event to an entry number. Bind typed inputs to a 32-word frame. The [CLI](windows/Program.cs) and [window](windows/Workspace.cs) share the catalog. Only the exact stock Folio GUI may dispatch six presentation actions to native functions and return immediately. All Core entries follow steps 3–5. Input collection, layout, selection, confirmation and presentation belong to the host.
 3. Copy the snapshot into the [native mailbox](../spec/abi.md) and pass the original bytes to Core. Every call runs Core validation. On success the scalar selects the next slot or zero to finish after this turn. The host checks the slot, status, output length, cost and distinct nonzero destinations. It never compiles or evaluates a script string.
 4. Decode four fixed 64-byte records in order. Each contains a little-endian u64 tag and seven u64 arguments. Zero tag skips the record. The low byte selects a [service](services.md). The upper bits specify destination 0–31. Zero discards the reply. Arguments and continuation come from the **old** input frame. The next invocation sees the updated frame. Effects on a document occur in record order. A record cannot reference another record's reply.
 5. Abort on a trap, failed service, invalid continuation or exhausted budget. Work on private PDF copies. At a successful terminal event, validate the new presentation and publish pending writes or print requests before changing the session. Each output uses same-directory staging and a non-replacing rename. A multi-file batch can be partially published if storage fails or another writer wins a race during publication. A submitted print job cannot be rolled back.
@@ -36,7 +36,7 @@ if ($LASTEXITCODE) { throw "Dependency setup failed" }
 | 9–15 | Arguments by field index. CLI source and destination typically occupy 9 and 10 |
 | 16–31 | Transient working words, cleared at the start of each event |
 
-The session has 64 additional persistent slots. Folio uses slots 0–3 for undo and 4–7 for redo. Only immutable snapshot bytes and title text survive as referenced objects. Working PDFs, bitmaps and service objects expire after the event. A typed handle indexes a process-local table. It does not isolate mutually hostile scripts. Only run trusted bundles with authorized paths.
+The session has 64 additional persistent slots. Folio uses slots 0–3 for undo and 4–7 for redo. Only immutable snapshot bytes and title text survive as referenced objects. Temporary job objects expire after the event. The window retains a separate PDF view and display cache until replacement or disposal. A typed handle indexes a process-local table. It does not isolate mutually hostile scripts. Only run trusted bundles with authorized paths.
 
 | Limit | Value |
 |---|---:|
@@ -46,8 +46,10 @@ The session has 64 additional persistent slots. Folio uses slots 0–3 for undo 
 | Input PDF / aggregate file reads | 96 / 384 MiB |
 | Retained session snapshots / queued output | 384 / 256 MiB |
 | Pages per document / output files per batch / queued print pages | 10,000 / 512 / 512 |
+| Completed display cache | 96 MiB of pixel data, 32 entries |
+| In-flight display work | One page or thumbnail per window |
 
-These limits do not bound native parsing time, memory expansion, drawing time, driver delays or overall process resources. The synchronous host runs PDFium in process. Use trusted files. Isolate files of unknown provenance.
+These limits do not bound native parsing time, memory expansion, drawing time, driver delays or overall process resources. The host runs PDFium in process. Page and thumbnail rendering run on a worker. Opening, editing, saving and printing can still make the window wait. Use trusted files. Isolate files of unknown provenance.
 
 ## Inspection and reproduction
 

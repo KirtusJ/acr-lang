@@ -494,10 +494,11 @@ namespace Emperor.Desktop
             }
         }
 
-        internal Bitmap Render(int i, int width, int height, bool printing)
+        internal Bitmap Render(int i, int width, int height, bool printing, Func<bool> obsolete = null)
         {
             lock (Gate)
             {
+                if (obsolete != null && obsolete()) throw new OperationCanceledException();
                 CheckBitmap(width, height);
                 SelectPage(i);
                 Bitmap result = new Bitmap(width, height, PixelFormat.Format32bppArgb);
@@ -508,12 +509,15 @@ namespace Emperor.Desktop
                         int flags = 1 | (printing ? 0x800 : 0); // FPDF_ANNOT, FPDF_PRINTING.
                         Stopwatch watch = Stopwatch.StartNew();
                         Native.Pause pause = new Native.Pause {
-                            Version = 1, Check = delegate(IntPtr self) { return watch.ElapsedMilliseconds > 30000 ? 1 : 0; }
+                            Version = 1, Check = delegate(IntPtr self) {
+                                return (obsolete != null && obsolete()) || watch.ElapsedMilliseconds > 30000 ? 1 : 0;
+                            }
                         };
                         try
                         {
                             int status = Native.FPDF_RenderPageBitmap_Start(bitmap, page,
                                 0, 0, width, height, 0, flags, ref pause);
+                            if (obsolete != null && obsolete()) throw new OperationCanceledException();
                             if (status == 1) throw new TimeoutException("PDF rendering exceeded its time budget.");
                             if (status != 2) throw new InvalidDataException("PDF rendering failed.");
                         }

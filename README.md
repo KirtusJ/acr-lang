@@ -15,6 +15,7 @@
   <a href="docs/README.md">Documentation</a> ·
   <a href="scripting/README.md">Host interfaces</a> ·
   <a href="apps/folio/README.md">Folio PDF</a> ·
+  <a href="systems/rook/README.md">Emperor OS</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
   <a href="ai/README.md">AI integration</a> ·
@@ -38,6 +39,12 @@
 Building `emx.exe` from source takes Clang and LLD. Once built, the tool writes a [Windows DLL](native/x64/library.md) on its own. Choose a new output name. The DLL needs no Emperor runtime. See the [calling example](native/x64/README.md#call-it-from-an-existing-language), [checks](native/x64/verification.md) and [comparison with optimized C](bench/x64/README.md). The default contract writes one private result. The [shared contract](native/x64/concurrency.md) can conditionally replace one aligned word.
 
 The [Windows application](desktop/concurrency/README.md) compares private totals, shared updates, batching and a managed reference. The same 46-byte shared function also runs in two [offline guest fixtures](native/x64/verification.md#shared-updates). [Measurements](bench/x64/concurrency.md) separate contention from the cost of crossing the managed boundary.
+
+### Applications
+
+The [Folio workspace](apps/folio/README.md) uses six native functions for page and zoom changes and one to check the display cache budget. The [desktop measurements](bench/x64/folio/README.md) distinguish the cost of a session action from the time to display the page.
+
+[Emperor OS](systems/rook/README.md) boots a scheduler or a scientific calculator in QEMU. Both check native code at startup, use an atomic operation to reserve a message slot and cross-check counters against Core. The calculator also checks exact addition. Each guest uses one virtual CPU.
 
 ## Existing binary programs
 
@@ -94,6 +101,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Puffin | Compares the two highest token scores from each of two model checkpoints | [CPU inference and binary replay](ai/puffin/README.md) |
 | Emperor scripting | Binds unchanged images to a host and checks their data flow | [Guide](scripting/README.md) · [Binary inspection](scripting/audit.md) |
 | Document creation | Typesets text, places RGB images and reads the resulting PDF in Emperor | [Folio Press](apps/folio/press/README.md) · [Streaming runner](cmd/empstream.md) |
+| Virtual machines | Boot the scheduler or the calculator in QEMU | [Rook and Rook Scientific](systems/rook/README.md) |
 | Desktop | Edits PDF documents through a CLI and graphical window | [Folio](apps/folio/README.md) · [Desktop ABI](desktop/README.md) |
 | Emperor Cryptography | Verifies signed artifacts with a caller-provisioned public key on the host | [Interface and limits](cryptography/README.md) |
 | Emperor Mathematics | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](mathematics/README.md) · [Rounding](mathematics/round32.md) · [Cancellation input](mathematics/cancellation.bin) |

@@ -1,0 +1,10 @@
+# R8 = one-based user input. RDX = count.
+movabs r10, 0x1
+cmp r8, r10
+jb reject
+cmp r8, rdx
+ja reject
+mov rax, r8
+sub rax, r10
+jc overflow
+commit

@@ -5,7 +5,6 @@ using System.IO;
 using System.Windows.Forms;
 using System.Reflection;
 using System.Drawing.Imaging;
-using System.Diagnostics;
 
 namespace Emperor.Desktop {
     internal static class Interaction {
@@ -15,14 +14,10 @@ namespace Emperor.Desktop {
             checks++;
         }
         static byte[] Snap(Workspace win,string dest) {
-            Application.DoEvents();win.Refresh();
-            using(var b=new Bitmap(win.ClientSize.Width,win.ClientSize.Height)){
-                using(var g=win.CreateGraphics())b.SetResolution(g.DpiX,g.DpiY);
-                var r=typeof(Workspace).GetMethod("OnPaint",BindingFlags.NonPublic|BindingFlags.Instance);
-                using(var g=Graphics.FromImage(b)){
-                    g.Clear(win.BackColor);
-                    r.Invoke(win,new object[]{new PaintEventArgs(g,win.ClientRectangle)});
-                }
+            Application.DoEvents();
+            using(var b=Frames.Create(win)){
+                Frames.Draw(win,b);
+                Frames.Settle(win,b);
                 if(dest!=null)b.Save(dest,ImageFormat.Png);
                 using(var m=new MemoryStream()){b.Save(m,ImageFormat.Png);return m.ToArray();}
             }

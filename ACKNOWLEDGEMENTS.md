@@ -6,6 +6,8 @@ Emperor is a project by **Kirtus Justus**. The repository is available under the
 
 For [Emperor x86-64](native/x64/README.md), OpenAI Codex implemented the assembler, byte checker, examples and verification programs. Claude Fable reviewed the assembly-language boundary, Gemini Neon reviewed register and flag handling, and an OpenAI API session proposed failure and overflow controls.
 
+For the Folio desktop and Rook integration, Codex implemented and tested the changes. Claude Fable challenged navigation and admission conditions, Gemini Neon reviewed worker lifetime and an OpenAI API session proposed performance controls and clarified the scope of the documentation.
+
 OpenAI Codex assisted with design, implementation, verification, experiments and documentation. Claude Fable contributed library routines, machine-level experiments and technical review. Gemini Neon contributed source interpretation experiments, tests and technical review. OpenAI API sessions contributed binary programs, an independent Rust implementation, proof work and adversarial tests.
 
 For the [recipe packer](library/packer/README.md), Claude Fable produced the general builder and the associated model tests. The OpenAI API contributed the register reservation prefix and structural cost cases. Gemini Neon reviewed register conflicts and the request contract. Codex integrated the executables, checked the square-root target in Lean and tested the host and guest adapters.

@@ -113,7 +113,7 @@ Check input types and ranges before conversion. A foreign-function binding can t
 | Who handles failure? | Caller checks status before using the output | Caller checks a result record with a diagnostic offset |
 | What is portable? | Same machine instructions on compatible x86-64 callers | Same image on conforming engines |
 
-Existing `.emp` and `.emps` programs retain their formats. The native assembler neither translates them nor accepts them as native executable files. Existing applications such as Folio still use Core. A future port to another processor would need its own encodings, ABI and independent checks.
+Existing `.emp` and `.emps` programs retain their formats. The native assembler neither translates them nor accepts them as native executable files. [Folio](../../apps/folio/native/README.md) uses native navigation in its Windows GUI and keeps the document workflow in Core. [Rook](../../systems/rook/README.md) combines native functions with Core policy and task images in a freestanding guest. A future port to another processor would need its own encodings, ABI and independent checks.
 
 The native subset covers register arithmetic and one private result or conditional shared update. General memory access, loops, calls, interrupts and full applications are outside it. The [warm call measurements](../../bench/x64/README.md) vary by function. Neither deployment qualification nor a general speed advantage follows.
 

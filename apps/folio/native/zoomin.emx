@@ -1,0 +1,12 @@
+# RCX = zoom percent. Fit advances to 100. At 500 stay put.
+movabs rax, 0x19
+add rax, rcx
+jc overflow
+movabs r10, 0x1f4
+cmp rcx, r10
+cmovae rax, r10
+movabs r10, 0x0
+movabs r11, 0x64
+cmp rcx, r10
+cmove rax, r11
+commit

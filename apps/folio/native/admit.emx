@@ -1,0 +1,7 @@
+# Cache bytes in RCX, candidate bytes in RDX and limit in R8.
+mov rax, rcx
+add rax, rdx
+jc overflow
+cmp rax, r8
+ja reject
+commit

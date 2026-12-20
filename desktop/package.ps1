@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$PdfiumDirectory,
     [Parameter(Mandatory=$true)][string]$Archive,
-    [string]$LicenseDirectory
+    [string]$LicenseDirectory,
+    [ValidatePattern('^(native/x86-64|[a-f0-9]{40})$')][string]$Ref='native/x86-64'
 )
 $ErrorActionPreference='Stop'
 $target=[IO.Path]::GetFullPath($Archive)
@@ -18,8 +19,9 @@ if(Compare-Object ($files.Name | Sort-Object) ($cfg.images | Sort-Object)){throw
 Copy-Item "$repo/apps/folio/workspace.png" $app
 # Convert the source-tree links in the portable copy of the manual.
 $guide=[IO.File]::ReadAllText("$app/README.md")
-$guide=$guide.Replace('](../../','](https://github.com/KirtusJ/emperor-lang/blob/main/')
-$guide=$guide.Replace('](press/README.md)','](https://github.com/KirtusJ/emperor-lang/blob/main/apps/folio/press/README.md)')
+$web="https://github.com/KirtusJ/emperor-lang/blob/$Ref/"
+$guide=$guide.Replace('](../../',"]($web")
+$guide=$guide.Replace('](press/README.md)',"]($($web)apps/folio/press/README.md)")
 $guide=$guide.Replace('](images/','](app/images/').Replace('](application.json)','](app/application.json)')
 [IO.File]::WriteAllText("$app/README.md",$guide,[Text.UTF8Encoding]::new($false))
 $rows=foreach($file in Get-ChildItem -LiteralPath $app -Recurse -File | Sort-Object FullName) {

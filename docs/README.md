@@ -12,6 +12,8 @@ The following guides cover Emperor Core. To run an `.emp` file, a caller supplie
 
 ## Work with applications
 
+Boot [Emperor OS](../systems/rook/README.md) under QEMU to inspect the task trace or use the scientific calculator. See [native Folio](../apps/folio/native/README.md) for a Windows example with a single rendering worker.
+
 Try [Folio Press](../apps/folio/press/README.md) to produce an illustrated numerical note from a single digit and a text document.
 
 Follow [Emperor scripting](../scripting/README.md) to carry a calculation across successive invocations. See the [Windows service interface](../desktop/README.md) for host operations and [Folio](../apps/folio/README.md) for the PDF workspace.

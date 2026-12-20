@@ -1,6 +1,6 @@
 # Measuring Emperor
 
-For checked x86-64 functions, see [Windows DLL calls against optimized C](x64/README.md). The measurements below cover the portable profiles.
+For checked x86-64 functions, see [Windows DLL calls against optimized C](x64/README.md). [Folio navigation and page display](x64/folio/README.md) measures session actions and off-screen frames. The measurements below cover the portable profiles.
 
 A step is one instruction fetched by the Emperor engine. It is not one processor instruction or a unit of time. Validation scans the entire image before any steps are charged. Command startup, file I/O, calls into the engine, output handling and computation should be measured separately.
 

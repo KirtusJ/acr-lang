@@ -27,9 +27,21 @@ namespace Emperor.Desktop {
         internal int Count {get{return (int)State[2];}}
         internal bool Changed {get{return State[7]!=0;}}
         internal string Notice="";
-        public Session(Machine m,bool gui){ Machine=m; Graphic=gui; State[0]=gui?1:0; }
-        public void Dispose(){ if(View!=null)View.Dispose(); }
+        internal readonly Navigation Native;
+        internal bool UseNative=true;
+        public Session(Machine m,bool gui){
+            Machine=m; Graphic=gui; State[0]=gui?1:0;
+            if(gui && m.Identity==Navigation.Catalog){
+                try { Native=new Navigation(); }
+                catch(TypeInitializationException ex){
+                    throw new InvalidDataException("Cannot verify or load folio-nav.dll. Restore the complete Folio folder.",ex);
+                }
+            }
+        }
+        public void Dispose(){ if(View!=null)View.Dispose(); if(Native!=null)Native.Dispose(); }
         internal Dictionary<string,object> Run(ActionSpec action,Dictionary<int,object> input,Action confirmRewrite=null) {
+            if(UseNative && Native!=null && Native.Move(this,action,input))
+                return new Dictionary<string,object>{{"action",action.id},{"turns",0},{"steps",0},{"nativeCalls",1}};
             using(var job=new Job(this,action)){
                 foreach(var e in input) {
                     if(e.Key<9 || e.Key>15)throw new ArgumentException("Unknown argument register.");

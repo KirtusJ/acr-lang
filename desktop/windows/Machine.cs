@@ -37,11 +37,13 @@ namespace Emperor.Desktop {
         static extern void emp_run(IntPtr mailbox);
         readonly IntPtr mem, box;
         internal readonly Spec App;
+        internal readonly string Identity;
         internal readonly byte[][] Code;
         public Machine(string folder) {
             var bytes=Files.Read(Path.Combine(folder,"application.json"),1900000);
             using(var hash=SHA256.Create()) {
                 string identity=BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
+                Identity=identity;
                 if(identity!=File.ReadAllText(Path.Combine(folder,"application.sha256")).Trim())
                     throw new InvalidDataException("Application catalog identity mismatch.");
             }

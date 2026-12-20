@@ -21,6 +21,19 @@ foreach($folder in 'LICENSES','BUILD_LICENSES'){
 Push-Location $root
 try {
     New-Item -ItemType Directory -Force -Path out,$dest,"$dest\app\images","$dest\licenses" | Out-Null
+    & .\native\x64\build.cmd | Out-Null
+    if($LASTEXITCODE){throw 'Native tool build failed.'}
+    $nav=Join-Path $dest 'folio-nav.dll'
+    $temp=Join-Path $dest ('nav-'+[guid]::NewGuid().ToString('N')+'.dll')
+    $pairs=@()
+    foreach($leaf in 'admit','fit','next','page','prev','zoomin','zoomout'){
+        $pairs+=$leaf,"apps/folio/native/$leaf.bin"
+    }
+    & .\out\emx.exe pack $temp @pairs | Out-Null
+    if($LASTEXITCODE){throw 'Native pack failed.'}
+    & .\out\emx.exe verify $temp | Out-Null
+    if($LASTEXITCODE -or (Get-FileHash -LiteralPath $temp).Hash -ne '936A1B140202A8618A2B4449C068CAD4431BDF2433A03FA42E214AC8DD982446'){throw 'Native library mismatch.'}
+    Move-Item -LiteralPath $temp -Destination $nav -Force
     & clang.exe -target x86_64-pc-windows-msvc '-Wa,-defsym,EMP_COFF=1' -c engine/compact.s -o out/desktop.obj
     if($LASTEXITCODE){throw 'Assembling Core failed.'}
     & lld.exe -flavor link /dll /noentry /nodefaultlib /timestamp:0 /export:emp_run /export:acr_run "/out:$dest\emperor.dll" /implib:out/desktop.lib out/desktop.obj
@@ -31,12 +44,13 @@ try {
     & $csc @refs /target:winexe /define:WINDOW "/out:$dest\Folio-Desktop.exe" desktop\windows\*.cs
     if($LASTEXITCODE){throw 'GUI build failed.'}
     if($Tests) {
-        foreach($test in 'Provider','Interaction','Timing') {
-            if(Test-Path "tests\desktop\$test.cs"){
-                $class=if($test -eq 'Provider'){'Provider'}else{"Emperor.Desktop.$test"}
-                & $csc @refs /target:exe "/main:$class" "/out:$dest\$test.exe" desktop\windows\*.cs "tests\desktop\$test.cs"
-                if($LASTEXITCODE){throw "Test build failed for $test"}
-            }
+        foreach($test in 'Provider','Interaction','Timing','NavigationTests','DisplayTests','WindowReplay') {
+            if(!(Test-Path "tests\desktop\$test.cs")){throw "Missing test $test"}
+            $class=if($test -eq 'Provider'){'Provider'}else{"Emperor.Desktop.$test"}
+            $options=@()
+            if($test -eq 'DisplayTests'){$options+='/define:DISPLAY_TESTS'}
+            & $csc @refs @options /target:exe "/main:$class" "/out:$dest\$test.exe" desktop\windows\*.cs "tests\desktop\Frames.cs" "tests\desktop\$test.cs"
+            if($LASTEXITCODE){throw "Test build failed for $test"}
         }
     }
     Copy-Item -LiteralPath $pdf -Destination $dest

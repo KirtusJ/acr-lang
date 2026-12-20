@@ -1,0 +1,7 @@
+# RCX = current index, RDX = page count. Keep the index at the last page.
+movabs rax, 0x1
+add rax, rcx
+jc overflow
+cmp rax, rdx
+cmovae rax, rcx
+commit

@@ -18,6 +18,8 @@ From a distributed copy, extract the complete folder, then open **Folio-Desktop.
 - **Ctrl+Z** and **Ctrl+Y** restore up to four document snapshots in each direction. Restoring a snapshot marks it unsaved. A new edit clears redo. A new document clears the history. **Ctrl+Shift+S** saves a copy under a new name.
 - **Ctrl+P** opens the print settings and then the Windows print dialog. **Print to PDF** uses the local Microsoft virtual printer and creates raster pages. To retain searchable text when possible use **Save a copy**.
 
+The selected page number can change before the document appears. While **Rendering page** is visible, you can keep navigating. The workspace renders the current page first, then visible thumbnails. It reuses recent pages at the same zoom and window size. Changing documents or restoring an earlier version clears the display cache. The cache is separate from undo history and does not save your work.
+
 ## Command line
 
 Run PowerShell in the folder containing `folio.exe`. Use new output names, including when repeating an example. Run `./folio.exe --help` for all positional arguments. Commands return a JSON receipt on standard output. A rejected job exits with code 1 and emits a JSON error on standard error.
@@ -65,7 +67,9 @@ The destination must be new. This path requires the local Microsoft Print to PDF
 
 ## Application and platform
 
-The application bundle consists of [binary Emperor programs](images/), a [binding and resource catalog](application.json) and its digest. Emperor chooses continuations, page operations, ranges of work, text placement, history slots and file or print requests. For example, [undo.emp](images/undo.emp) checks history before the program shifts and restores document handles. The [desktop host](../../desktop/README.md) implements the service contract. C# provides CLI and window controls, validation, text measurement, wrapping, file access and printing. PDFium parses, edits, serializes and rasterizes documents. The complete executable stack therefore has native and .NET dependencies. The [construction recipe](../../tools/folio-images.mjs) is optional at development time.
+Keep `folio-nav.dll` with the other application files. The stock Windows x64 workspace uses [seven native functions](../../apps/folio/native/README.md) for page selection, zoom and cache accounting. It checks this library on startup. Restore the complete folder if that check fails. CLI document commands use Core.
+
+The portable bundle consists of [binary Emperor programs](images/), a [binding and resource catalog](application.json) and its digest. Emperor chooses continuations, page operations, ranges of work, text placement, history slots and file or print requests. For example, [undo.emp](images/undo.emp) checks history before the program shifts and restores document handles. The [desktop host](../../desktop/README.md) implements the service contract. C# provides CLI and window controls, validation, text measurement, wrapping, file access and printing. PDFium parses, edits, serializes and rasterizes documents. The complete executable stack therefore has native and .NET dependencies. The [construction recipe](../../tools/folio-images.mjs) is optional at development time.
 
 ## Navigation and metadata
 

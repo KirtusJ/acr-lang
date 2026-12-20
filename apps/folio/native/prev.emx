@@ -1,0 +1,8 @@
+# Do not subtract one from zero.
+movabs r10, 0x1
+mov rax, rcx
+cmp rcx, r10
+cmovb rax, r10
+sub rax, r10
+jc overflow
+commit

@@ -18,16 +18,14 @@ namespace Emperor.Desktop {
             internal int page;
         }
         readonly List<Hit> buttons=new List<Hit>();
-        readonly Dictionary<int,Bitmap> previews=new Dictionary<int,Bitmap>();
+        internal readonly DisplayQueue Display;
+        internal DisplayQueue.Tile Presented {get;private set;}
         readonly Dictionary<string,Font> fonts=new Dictionary<string,Font>();
         readonly ToolTip tip=new ToolTip{InitialDelay=500,ReshowDelay=150};
         const int top=68,bottom=46;
         int left,right,first,panX,panY,limX,limY,toolScroll,toolMax,thumbCount;
         int W,H;
         float scale;
-        Bitmap art;
-        Pdf seen;
-        int seenPage=-1,seenWidth=-1,seenHeight=-1;
         string hover="",renderError="";
         bool busy;
         Point? drag;
@@ -36,6 +34,8 @@ namespace Emperor.Desktop {
         static Color C(int rgb){return Color.FromArgb(unchecked((int)0xff000000)|rgb);}
         internal Workspace(Session session,string path) {
             s=session;cfg=s.Machine.App;initial=path;
+            Display=new DisplayQueue(s.UseNative?s.Native:null,this);
+            SizeChanged+=delegate { Presented=null;renderError="";Display.Supersede(false); };
             using(var g=CreateGraphics())scale=Math.Max(1,g.DpiX/96f);
             Font=new Font("Segoe UI",10);
             Text=cfg.name; BackColor=soft;DoubleBuffered=true;
@@ -54,12 +54,9 @@ namespace Emperor.Desktop {
             return !s.Changed||MessageBox.Show(this,"Discard your unsaved changes? Choose No to keep working and save a copy.",
                 cfg.name,MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)==DialogResult.Yes;
         }
-        void ClearCache(){
-            if(art!=null){art.Dispose();art=null;}seenWidth=-1;
-            foreach(var b in previews.Values)b.Dispose();previews.Clear();
-        }
+        void ClearCache(){ Presented=null;renderError="";Display.Supersede(true); }
         protected override void Dispose(bool disposing) {
-            if(disposing){ ClearCache();foreach(var f in fonts.Values)f.Dispose();fonts.Clear();tip.Dispose(); }
+            if(disposing){ Display.Dispose();Presented=null;foreach(var f in fonts.Values)f.Dispose();fonts.Clear();tip.Dispose(); }
             base.Dispose(disposing);
         }
         void ConfirmRewrite(){
@@ -73,12 +70,15 @@ namespace Emperor.Desktop {
         }
         internal Dictionary<string,object> Execute(ActionSpec a,Dictionary<int,object> request,Action confirmRewrite=null){
             var prior=s.View;var current=s.Current;int zoom=s.Zoom;
-            var result=s.Run(a,request,confirmRewrite);
+            if(a.group!="nav")Display.Supersede(false);
+            Dictionary<string,object> result;
+            try { result=s.Run(a,request,confirmRewrite); }
+            finally { Invalidate(); }
             if(prior!=s.View||current!=s.Current||zoom!=s.Zoom) {
-                panX=panY=0;renderError="";
+                panX=panY=0;renderError="";Presented=null;
+                Display.Supersede(prior!=s.View);
                 if(s.Current<first||s.Current>=first+thumbCount) first=Math.Max(0,s.Current-1);
             }
-            if(prior!=s.View){ClearCache();seen=null;}
             Text=s.Title+(s.Changed?" *":"")+"   —   "+cfg.name;
             Invalidate();
             return result;
@@ -261,26 +261,20 @@ namespace Emperor.Desktop {
             Write(g,"Pages",new Rectangle(19,top+8,left-23,34),navy,15,true);
             int width=left-48;
             int step=(int)(width*1.24)+48;
-            thumbCount=Math.Max(1,(H-top-bottom-56)/step);
+            thumbCount=Math.Min(DisplayQueue.MaxThumbs,Math.Max(1,(H-top-bottom-56)/step));
             first=Math.Min(Math.Max(0,s.Count-thumbCount),first);
-            if(previews.Count>24){foreach(var b in previews.Values)b.Dispose();previews.Clear();}
             for(int i=first;i<Math.Min(first+thumbCount,s.Count);i++){
                 int yy=top+53+(i-first)*step;
                 int available=step-47;
-                SizeF pt=s.View.Size(i);
-                double fit=Math.Min((double)width/pt.Width,(double)available/pt.Height);
-                int ww=Math.Max(1,(int)(pt.Width*fit)),hh=Math.Max(1,(int)(pt.Height*fit));
+                var tile=Display.Show(new DisplayQueue.Key(s.View,i,width,available,0,scale,true));
+                int ww=tile==null?width:tile.Width,hh=tile==null?available:tile.Height;
                 Rectangle dst=new Rectangle((left-ww)/2,yy+(available-hh)/2,ww,hh);
                 var bounds=new Rectangle(12,yy-5,left-24,step-5);
                 if(i==s.Current||hover==cfg.bindings["position"]+(i+1))Box(g,bounds,i==s.Current?pale:soft,8);
                 var frame=Rectangle.Inflate(dst,i==s.Current?2:1,i==s.Current?2:1);
                 Box(g,frame,i==s.Current?teal:line);
-                Bitmap bitmap;
-                if(!previews.TryGetValue(i,out bitmap)){
-                    bitmap=s.View.Render(i,Math.Max(1,(int)(ww*scale)),Math.Max(1,(int)(hh*scale)),false);
-                    previews[i]=bitmap;
-                }
-                g.DrawImage(bitmap,dst);
+                if(tile==null)Box(g,dst,paper);
+                else g.DrawImage(tile.Image,dst);
                 Write(g,(i+1).ToString(),new Rectangle(0,yy+available+2,left,32),i==s.Current?teal:muted,13,true,true);
                 HitBox(cfg.bindings["position"],bounds,i+1);
             }
@@ -320,26 +314,33 @@ namespace Emperor.Desktop {
             if(toolMax>0)Box(g,new Rectangle(W-5,top+(int)((pane.Height-56)*(double)toolScroll/toolMax),3,56),line,1);
             g.Restore(state);
         }
+        internal Rectangle PagePixels {get;private set;}
         void Canvas(Graphics g){
             Rectangle panel=new Rectangle(left,top,W-left-right,H-top-bottom);
             var state=g.Save();g.SetClip(panel);
             try{
                 if(s.View==null||s.Count==0){Write(g,"Open a PDF or start a new document",panel,muted,15,false,true);return;}
-                SizeF pt=s.View.Size(s.Current);
-                double ratio=s.Zoom==0?Math.Min((panel.Width-50.0)/pt.Width,(panel.Height-46.0)/pt.Height):s.Zoom/75.0;
-                ratio=Math.Min(ratio,Math.Min(11000/(scale*Math.Max(pt.Width,pt.Height)),Math.Sqrt(18000000/(scale*scale*pt.Width*pt.Height))));
-                int ww=Math.Max(1,(int)(pt.Width*ratio)),hh=Math.Max(1,(int)(pt.Height*ratio));
+                Presented=Display.Show(new DisplayQueue.Key(s.View,s.Current,Math.Max(1,panel.Width-50),
+                    Math.Max(1,panel.Height-46),s.Zoom,scale,false));
+                if(Presented==null){
+                    limX=limY=0;
+                    Write(g,"Rendering page "+(s.Current+1),panel,muted,15,false,true);
+                    return;
+                }
+                int ww=Presented.Width,hh=Presented.Height;
                 limX=Math.Max(0,ww+50-panel.Width);limY=Math.Max(0,hh+46-panel.Height);
                 panX=Math.Min(limX,panX);panY=Math.Min(limY,panY);
                 int xx=left+Math.Max((panel.Width-ww)/2,25)-panX,yy=top+Math.Max((panel.Height-hh)/2,23)-panY;
-                if(seen!=s.View||seenPage!=s.Current||seenWidth!=ww||seenHeight!=hh){
-                    if(art!=null){art.Dispose();art=null;}
-                    art=s.View.Render(s.Current,Math.Max(1,(int)(ww*scale)),Math.Max(1,(int)(hh*scale)),false);
-                    seen=s.View;seenPage=s.Current;seenWidth=ww;seenHeight=hh;
-                }
-                var dest=new Rectangle(xx,yy,ww,hh);
                 for(int e=6;e>=1;e-=1)Box(g,new Rectangle(xx-e,yy+3-e,ww+2*e,hh+e*2),Color.FromArgb(6,8,30,38),3);
-                g.DrawImage(art,dest);
+                // The worker already rasterized at device resolution. Keep
+                // one source sample per device pixel even at fractional DPI.
+                Bitmap page=Presented.Image;
+                PagePixels=new Rectangle((int)Math.Round(xx*(double)scale),(int)Math.Round(yy*(double)scale),
+                    page.Width,page.Height);
+                var device=g.Save();
+                g.ResetTransform();
+                g.DrawImage(page,PagePixels,0,0,page.Width,page.Height,GraphicsUnit.Pixel);
+                g.Restore(device);
                 if(limY>0)Box(g,new Rectangle(panel.Right-9,top+5+(panel.Height-57)*panY/limY,5,46),muted,2);
             }finally{g.Restore(state);}
         }
@@ -362,7 +363,8 @@ namespace Emperor.Desktop {
             base.OnPaint(e);buttons.Clear();
             var g=e.Graphics;g.ScaleTransform(scale,scale);
             W=(int)(ClientSize.Width/scale);H=(int)(ClientSize.Height/scale);
-            if(W<300||H<200)return;
+            Presented=null;PagePixels=Rectangle.Empty;Display.Begin();
+            if(W<300||H<200){Display.End();return;}
             int oldLeft=left;
             left=W<940?123:161;right=W<940?187:228;
             if(left!=oldLeft)ClearCache();
@@ -370,7 +372,8 @@ namespace Emperor.Desktop {
             g.TextRenderingHint=TextRenderingHint.ClearTypeGridFit;
             Header(g);
             try {
-                if(renderError==""){Canvas(g);Thumbnails(g);}
+                if(Display.Error!=null)renderError=Display.Error;
+                if(renderError==""){Canvas(g);Thumbnails(g);Display.End();}
             }catch(Exception ex){renderError=ex.Message;}
             if(renderError.Length>0)Write(g,renderError,new Rectangle(left+15,top,W-left-right-25,H-top-bottom),navy,14,false,true);
             Tools(g);Footer(g);

@@ -1,0 +1,12 @@
+# Fit steps down to 50. At 25 stay put.
+movabs r10, 0x19
+movabs r11, 0x32
+mov rax, rcx
+cmp rcx, r10
+cmovbe rax, r11
+sub rax, r10
+jc overflow
+movabs r10, 0x0
+cmp rcx, r10
+cmove rax, r11
+commit
