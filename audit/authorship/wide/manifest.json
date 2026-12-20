@@ -1,0 +1,20 @@
+{
+ "mul256.emp": {
+  "W": 628,
+  "bytes": 880,
+  "cells": 108,
+  "depth": 1,
+  "input": 64,
+  "output": 64,
+  "sha256": "d43bf3f254992514b3f6d2f2c8a8738b0ab8e62f00ee1c8605cedde33050b047"
+ },
+ "mul256_small.emp": {
+  "W": 915,
+  "bytes": 376,
+  "cells": 45,
+  "depth": 2,
+  "input": 64,
+  "output": 64,
+  "sha256": "e724893ceb7d14a4fc40ffeada3b395ccf4b17e4ecd87986d6c1d137036c0c1e"
+ }
+}

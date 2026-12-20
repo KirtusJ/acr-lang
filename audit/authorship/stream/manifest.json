@@ -1,0 +1,111 @@
+{
+ "images": {
+  "tally.emp": {
+   "W": 76766,
+   "bytes": 1936,
+   "cells": 240,
+   "depth": 7,
+   "glue_cells": 124,
+   "input": 256,
+   "marks": {
+    "require_carry_len": 208,
+    "require_crc": 336,
+    "require_final": 288,
+    "require_n": 248,
+    "require_overflow": 168,
+    "require_status": 128
+   },
+   "output": 80,
+   "profile": 1,
+   "sha256": "4b8255b01ebd77538d24717f07340a38f35821140ce8000b1fdf718be2d961d7",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "load",
+     392
+    ],
+    [
+     "load",
+     472
+    ],
+    [
+     "varint_get",
+     624
+    ],
+    [
+     "sat_add",
+     1136
+    ],
+    [
+     "crc32",
+     1320
+    ],
+    [
+     "emit",
+     1792
+    ],
+    [
+     "emit",
+     1872
+    ]
+   ]
+  },
+  "tally_fast.emp": {
+   "W": 78287,
+   "bytes": 2040,
+   "cells": 253,
+   "depth": 8,
+   "glue_cells": 137,
+   "input": 256,
+   "marks": {
+    "require_carry_len": 208,
+    "require_crc": 336,
+    "require_final": 288,
+    "require_n": 248,
+    "require_overflow": 168,
+    "require_status": 128
+   },
+   "output": 80,
+   "profile": 1,
+   "sha256": "e2cc8a754ebff766824b211470c5a7072d11b9ce7ae898d9fbf8a588d162cfee",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "load",
+     392
+    ],
+    [
+     "load",
+     472
+    ],
+    [
+     "varint_get",
+     720
+    ],
+    [
+     "sat_add",
+     1240
+    ],
+    [
+     "crc32",
+     1424
+    ],
+    [
+     "emit",
+     1896
+    ],
+    [
+     "emit",
+     1976
+    ]
+   ]
+  }
+ },
+ "pilot_manifest_sha256": "8537361ecfd429d43f5d88871d4df182c6518bdf85ff6909675aee18c9fd5039"
+}

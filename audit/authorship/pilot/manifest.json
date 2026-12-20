@@ -1,0 +1,473 @@
+{
+ "convention": "L0",
+ "images": {
+  "leaf/crc32.emp": {
+   "W": 14444,
+   "bytes": 1048,
+   "cells": 129,
+   "depth": 2,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "89b10ae6de8ff189ceaa497dd565e841fd9203cf290fe9498c115294cffbe6bc",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "crc32",
+     416
+    ],
+    [
+     "emit",
+     984
+    ]
+   ]
+  },
+  "leaf/emit.emp": {
+   "W": 3943,
+   "bytes": 960,
+   "cells": 118,
+   "depth": 1,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "d3529f234c6bbacccb55e3a8caefaad6d674f9788e91af843c4537902f1caf75",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "emit",
+     416
+    ],
+    [
+     "emit",
+     896
+    ]
+   ]
+  },
+  "leaf/load.emp": {
+   "W": 3943,
+   "bytes": 960,
+   "cells": 118,
+   "depth": 1,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "2a2eb0826d4b16fe41db3aec35cbb32ebf5e6879a6ba8b39a7a80cbca63dc3db",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "load",
+     416
+    ],
+    [
+     "emit",
+     896
+    ]
+   ]
+  },
+  "leaf/sat_add.emp": {
+   "W": 2670,
+   "bytes": 976,
+   "cells": 120,
+   "depth": 1,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "7204ede3b567c42dffd790c91658d38a1da3882cd932d745517ab61341858c4e",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "sat_add",
+     416
+    ],
+    [
+     "emit",
+     912
+    ]
+   ]
+  },
+  "leaf/sat_mul.emp": {
+   "W": 2675,
+   "bytes": 1016,
+   "cells": 125,
+   "depth": 1,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "10f108211d9859a39ec4b5bd21bd0b29770fb168838625063ef2a9fb5cc4538b",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "sat_mul",
+     416
+    ],
+    [
+     "emit",
+     952
+    ]
+   ]
+  },
+  "leaf/span_ok.emp": {
+   "W": 2671,
+   "bytes": 984,
+   "cells": 121,
+   "depth": 1,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "9d999961c20dd4f1b5dcca94ab199dd0fc523e196de54cf79f0cd8b0a278b08b",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "span_ok",
+     416
+    ],
+    [
+     "emit",
+     920
+    ]
+   ]
+  },
+  "leaf/varint_get.emp": {
+   "W": 2980,
+   "bytes": 1336,
+   "cells": 165,
+   "depth": 4,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "485dd64fc5cac74b21943d6bb35cf71f25892f78acfbfcc721131e724e81c3ac",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "varint_get",
+     416
+    ],
+    [
+     "emit",
+     1272
+    ]
+   ]
+  },
+  "leaf/varint_put.emp": {
+   "W": 2824,
+   "bytes": 1056,
+   "cells": 130,
+   "depth": 2,
+   "glue_cells": 97,
+   "input": 96,
+   "output": 256,
+   "profile": 1,
+   "sha256": "3d195a4ea9eba450a5bb4b64bb63b71c2179b5a434dc1b7f760102c2d7b37562",
+   "splices": [
+    [
+     "load",
+     40
+    ],
+    [
+     "varint_put",
+     416
+    ],
+    [
+     "emit",
+     992
+    ]
+   ]
+  },
+  "lib/crc32.emp": {
+   "W": 13082,
+   "bytes": 352,
+   "cells": 42,
+   "depth": 2,
+   "glue_cells": 17,
+   "input": 256,
+   "output": 0,
+   "profile": 1,
+   "sha256": "df6a0298f7d57d31abb9768d31bb9647a89c8c796cdd0fbd252179a09b6143ed",
+   "splices": [
+    [
+     "load",
+     120
+    ],
+    [
+     "crc32",
+     200
+    ]
+   ]
+  },
+  "lib/fit.emp": {
+   "W": 0,
+   "bytes": 336,
+   "cells": 40,
+   "depth": 0,
+   "glue_cells": 17,
+   "input": 32,
+   "output": 0,
+   "profile": 0,
+   "sha256": "d34e4b6453442d7c6bdf0a340919c31846009df3db738a41d71e36840acd8c1b",
+   "splices": [
+    [
+     "sat_mul",
+     48
+    ],
+    [
+     "sat_add",
+     192
+    ]
+   ]
+  },
+  "lib/frame_dec.emp": {
+   "W": 14733,
+   "bytes": 1280,
+   "cells": 158,
+   "depth": 5,
+   "glue_cells": 62,
+   "input": 256,
+   "output": 248,
+   "profile": 1,
+   "sha256": "533570fa3211eb7dbfe50c06362075f8c2f0dc29912146a301038b8d4f473e43",
+   "splices": [
+    [
+     "load",
+     96
+    ],
+    [
+     "varint_get",
+     168
+    ],
+    [
+     "span_ok",
+     776
+    ],
+    [
+     "crc32",
+     888
+    ],
+    [
+     "emit",
+     1112
+    ]
+   ]
+  },
+  "lib/frame_enc.emp": {
+   "W": 14534,
+   "bytes": 616,
+   "cells": 75,
+   "depth": 2,
+   "glue_cells": 24,
+   "input": 250,
+   "output": 254,
+   "profile": 1,
+   "sha256": "0222071a76873160f2933fbff4c260825438e216dcbce0d0fc676f3068b7e908",
+   "splices": [
+    [
+     "varint_put",
+     88
+    ],
+    [
+     "load",
+     272
+    ],
+    [
+     "crc32",
+     360
+    ],
+    [
+     "emit",
+     552
+    ]
+   ]
+  }
+ },
+ "leaves": {
+  "crc32": {
+   "args": [
+    "r0",
+    "r1",
+    "r2"
+   ],
+   "at": 416,
+   "cells": 18,
+   "cost": 11783,
+   "depth": 2,
+   "harness": "leaf/crc32.emp",
+   "memory_ops": [
+    "40"
+   ],
+   "profile0": false,
+   "results": [
+    "r0"
+   ],
+   "sha256": "39d72e06e31172df173eb211ad98afbad61ad9bd5a06be58d47d04b90a8773ac"
+  },
+  "emit": {
+   "args": [
+    "r0",
+    "r1",
+    "r2"
+   ],
+   "at": 416,
+   "cells": 7,
+   "cost": 1282,
+   "depth": 1,
+   "harness": "leaf/emit.emp",
+   "memory_ops": [
+    "40",
+    "44"
+   ],
+   "profile0": false,
+   "results": [
+    "r0",
+    "r1"
+   ],
+   "sha256": "aeb40801e56a1e7ac4c59c2d981834f2751c74af1257998a08f7a1104fb6d653"
+  },
+  "load": {
+   "args": [
+    "r0",
+    "r1",
+    "r2"
+   ],
+   "at": 416,
+   "cells": 7,
+   "cost": 1282,
+   "depth": 1,
+   "harness": "leaf/load.emp",
+   "memory_ops": [
+    "04",
+    "42"
+   ],
+   "profile0": false,
+   "results": [
+    "r0",
+    "r1"
+   ],
+   "sha256": "913093ccf11951535bbeda0940f036cb88e8a8d81429ab88f36759a65711647a"
+  },
+  "sat_add": {
+   "args": [
+    "r0",
+    "r1"
+   ],
+   "at": 416,
+   "cells": 9,
+   "cost": 9,
+   "depth": 0,
+   "harness": "leaf/sat_add.emp",
+   "memory_ops": [],
+   "profile0": true,
+   "results": [
+    "r0",
+    "r1",
+    "b0"
+   ],
+   "sha256": "630aff7a7073bfd298e3c90b73bec2ce7311a40acb4f990f64c57267ff7519c0"
+  },
+  "sat_mul": {
+   "args": [
+    "r0",
+    "r1"
+   ],
+   "at": 416,
+   "cells": 14,
+   "cost": 14,
+   "depth": 0,
+   "harness": "leaf/sat_mul.emp",
+   "memory_ops": [],
+   "profile0": true,
+   "results": [
+    "r0",
+    "r1",
+    "b0"
+   ],
+   "sha256": "80078914ad747086445259881401e387996f81b9b310d604b94dde28e1fc27d9"
+  },
+  "span_ok": {
+   "args": [
+    "r0",
+    "r1",
+    "r2"
+   ],
+   "at": 416,
+   "cells": 10,
+   "cost": 10,
+   "depth": 0,
+   "harness": "leaf/span_ok.emp",
+   "memory_ops": [],
+   "profile0": true,
+   "results": [
+    "r0",
+    "b0"
+   ],
+   "sha256": "13e50b06a088f6e0f9b7feb32801a907cef2be02c9e898d106327a6940557db3"
+  },
+  "varint_get": {
+   "args": [
+    "r0",
+    "r1"
+   ],
+   "at": 416,
+   "cells": 54,
+   "cost": 319,
+   "depth": 4,
+   "harness": "leaf/varint_get.emp",
+   "memory_ops": [
+    "40"
+   ],
+   "profile0": false,
+   "results": [
+    "r0",
+    "r1",
+    "r2"
+   ],
+   "sha256": "b72329c73324789340be3062df0a911e8f17e49a848b3fa5cd970b032f26a288"
+  },
+  "varint_put": {
+   "args": [
+    "r0",
+    "r1"
+   ],
+   "at": 416,
+   "cells": 19,
+   "cost": 163,
+   "depth": 2,
+   "harness": "leaf/varint_put.emp",
+   "memory_ops": [
+    "42"
+   ],
+   "profile0": false,
+   "results": [
+    "r0",
+    "r1"
+   ],
+   "sha256": "f2da6ea87831eb428978307763ff88baba22f64ffed1fe8c4222490fca5ea6d3"
+  }
+ }
+}
