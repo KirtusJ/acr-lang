@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebird • The lighthouse run</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fdf0cf;font:16px system-ui,sans-serif;background:radial-gradient(ellipse at 27% 30%,#123d4e,#071a2a 71%);min-height:100vh}
+main{max-width:1000px;margin:auto;padding:26px 28px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:46px;letter-spacing:-2px}h2{font-size:34px;margin:9px 0 10px;line-height:1.1}
+small,label{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#8edbd6}
+button{cursor:pointer;background:#153849;border:1px solid #376072;color:inherit;font:inherit;border-radius:12px;padding:10px 14px;font-weight:650;touch-action:manipulation}
+button:hover,button:focus-visible{background:#285166;outline:2px solid #f1d39c}button:disabled{opacity:.36;cursor:default;outline:0}
+header{margin-bottom:18px;border-bottom:1px solid #315063;padding-bottom:16px}header svg{width:56px;height:56px}
+section{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:32px;align-items:center}
+#map{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#186573,#10475b 60%,#0a324c);border:5px solid #245065;box-shadow:0 15px 34px #0004;isolation:isolate}
+#map.high{background:linear-gradient(145deg,#1d5c85,#134969,#0f3257)}
+.cell{position:relative;min-width:0;border-radius:0;background:transparent;padding:0;border:0;display:grid;place-items:center}
+.cell:before{content:'';position:absolute;inset:7%;border-radius:34%;background:#ffdc92;box-shadow:inset 0 -5px #c68a54,0 4px #08334866}
+.cell.sea:before{display:none}.sea svg{width:56%;position:absolute;opacity:.37}
+.cell.low:before{background:#78e3ca;box-shadow:inset 0 -5px #3c9d9c}.cell.flood:before{background:#94c9ff;box-shadow:inset 0 -5px #4e8bc4}
+.cell b{position:absolute;z-index:1;color:#154460;font-size:clamp(14px,2vw,24px)}
+.cell.dry:before{opacity:.35;box-shadow:none}.dry b{color:#f2fcff}
+.cell.can:after,.cell.target:after{content:'';position:absolute;inset:2%;border:2px solid #fff6cf;border-radius:35%}
+.cell.target:after{border:4px solid #ff885c;box-shadow:0 0 18px #ff832e}
+.cell.can{cursor:pointer}.cell.can:hover:before{filter:brightness(1.25)}
+.actor{position:absolute;width:98%;height:98%;z-index:2;filter:drop-shadow(0 3px 2px #0004)}
+#legend{display:flex;gap:18px;justify-content:center;font-size:13px;color:#b8d4d9;margin:14px 0}
+#legend span:first-child{color:#ffdc92}#legend span:nth-child(2){color:#78e3ca}#legend span:last-child{color:#94c9ff}
+aside{padding:4px}#note{color:#b9d4dc;line-height:1.5;min-height:50px}
+#log{font-size:14px;line-height:1.5;min-height:49px;color:#ffe0a2;margin:14px 0 0}
+.stats{margin:18px 0 12px;display:flex;justify-content:space-between;gap:5px;padding:14px 0;border-block:1px solid #315063}
+.stats strong{display:block;margin-top:4px;font-size:21px}.stats small{letter-spacing:1px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:244px;margin:2px auto 16px}
+.pad button{height:47px;padding:0;font-size:22px}.pad #wait{font-size:14px}.pad button:first-child,.pad button:last-child{grid-column:2}
+.actions{display:flex;gap:6px}.actions button{flex:1;padding:10px 4px;font-size:14px}
+#next{width:100%;color:#172e39;background:#ffdb90;margin-bottom:12px}
+footer{color:#96b8c6;font-size:12px;line-height:1.6;margin-top:15px;text-align:center}
+nav button{font-size:14px;padding:7px 12px}#levels{display:flex;gap:5px}#levels button{font-size:14px;padding:8px 12px}#levels .current,#wait{background:#ffdb90;color:#183744}
+@media(max-width:750px){main{padding:14px;max-width:540px}section{display:flex;flex-direction:column;gap:0;align-items:stretch}header{margin:0 0 10px;padding-bottom:9px}header svg{display:none}h1{font-size:33px}#levels button{padding:6px 9px}#levels{gap:3px}h2{font-size:22px;display:inline;margin-left:10px}#legend{margin:7px 0}#note{min-height:0;font-size:14px;margin:4px 0}.stats{margin:6px 0;padding:4px 0}.stats strong{font-size:17px;display:inline;margin-left:4px}.stats small{font-size:10px}.pad{grid-template-columns:repeat(5,1fr);max-width:none;margin:0 0 8px}.pad button:first-child,.pad button:last-child{grid-column:auto}.pad button{height:40px}#log{margin:4px 0;min-height:24px;font-size:13px}small{letter-spacing:1px}footer{margin:6px 0}}
+@media(min-width:751px){.pad button:nth-child(2){grid-column:1}}
+#sound{display:block;margin:8px auto 0;padding:5px 12px;font-size:12px;color:#cae4ea}
+#map button:focus-visible{outline-offset:-4px}
+</style>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bird" viewBox="0 0 64 64">
+ <path d="M21 39 5 51l19-1-5 10 19-13" fill="#34bcb6" stroke="#103448" stroke-width="3"/>
+ <path d="M12 33Q15 19 28 22Q34 4 49 13Q58 17 52 32Q52 53 32 53Q16 51 12 33" fill="#fa6446" stroke="#102f42" stroke-width="3"/>
+ <path d="M34 25q10-12 17-3l1 11-12 3z" fill="#fff5d3"/><path d="M52 24q12 3 9 12l-12-4" fill="#ffbd32" stroke="#17344a" stroke-width="2"/>
+ <circle cx="44" cy="23" r="3" fill="#142333"/><path d="M11 29Q31 24 37 43Q17 50 11 29" fill="#193d5b"/><path d="M15 31q11-3 17 7-10 3-17-7" fill="#39cebd"/>
+</symbol>
+<symbol id="tower" viewBox="0 0 64 64">
+ <path d="M32 2v10M14 56h36" stroke="#17334b" stroke-width="5"/>
+ <path d="M23 25h18l6 30H17z" fill="#fff8d8" stroke="#17334b" stroke-width="3"/>
+ <path d="M21 37l21-7 2 10-25 7z" fill="#fa6042"/><path d="M18 17 32 6l14 11v10H18z" fill="#fc6543" stroke="#17334b" stroke-width="3"/>
+ <path d="M21 18h22v8H21z" fill="#fff89d"/><path d="M29 55v-8h6v8" fill="#17334b"/>
+</symbol>
+</svg>
+<main>
+<header><div class="row"><svg><use href="#bird"/></svg><h1>Tidebird</h1></div><nav id="levels" aria-label="Choose island"></nav></header>
+<section>
+<div><div id="map" role="group" aria-label="Tidal islands"></div><div id="legend"><span>● Always</span><span>▼ Low only</span><span>▲ High only</span></div></div>
+<aside>
+<small id="chapter"></small><h2 id="name"></h2><p id="note"></p>
+<div class="stats"><div><small>Next tide</small><strong id="tide"></strong></div><div><small>Turns</small><strong id="steps"></strong></div><div><small>Par</small><strong id="par"></strong></div></div>
+<div class="pad"><button data-a="1" aria-label="North">↑</button><button data-a="4" aria-label="West">←</button><button id="wait" data-a="5">Wait</button><button data-a="2" aria-label="East">→</button><button data-a="3" aria-label="South">↓</button></div>
+<button id="next" hidden>Next</button>
+<div class="actions"><button id="hint">Hint</button><button id="undo">Undo</button><button id="reset">Restart</button></div>
+<p id="log" role="status"></p>
+</aside></section>
+<footer>Rescue the lighthouse keeper. Every move or wait flips the tide. Tap a white outline or use arrow keys and Space.<br>H for a hint · U to undo · R to restart &nbsp; / &nbsp; Tide tables computed by ACR Lang 1.1<button id="sound" aria-pressed="false">♫ Sound off</button></footer>
+</main>
+<script>
+const levels=/*PAGES*/;
+const el=id=>document.getElementById(id), dirs=['','north','east','south','west','wait'];
+let index,chart,pages,path,solved=new Set();
+const buttons=Array.from(document.querySelectorAll('[data-a]'));
+const icon=id=>'<svg class="actor"><use href="#'+id+'"/></svg>';
+function start(i){
+ index=i; chart=levels[i]; path=[chart.start];
+ pages=chart.pages.map(row=>row.match(/../g).map(x=>parseInt(x,16)));
+ draw();
+}
+function draw(msg='',hint=0){
+ const s=path.at(-1),pos=s%121,won=pos===chart.goal,high=s<121;
+ if(won) solved.add(index);
+ el('chapter').textContent='Island 0'+(index+1);
+ el('name').textContent=chart.name;
+ el('note').textContent=won?'The keeper is safe. '+(path.length===pages[0][chart.start]?'A perfect crossing!':'Try again for par.') : chart.note;
+ el('steps').textContent=path.length-1; el('par').textContent=pages[0][chart.start]-1;
+ el('tide').textContent=won?'Home':high?'▲ High':'▼ Low';
+ el('map').className=high?'high':'';
+ el('map').replaceChildren();
+ for(let y=1;y<=9;y++)for(let x=1;x<=9;x++){
+  const p=y*11+x, kind=chart.board[p], t=p+(high?121:0);
+  const a=won?0:[1,2,3,4,5].find(j=>pages[j][s]===t);
+  const d=document.createElement(a?'button':'div');
+  d.className='cell '+['sea','low','flood','sand'][kind]+(kind&&!(kind&(high?2:1))?' dry':'')+(a?' can':'')+(hint===t?' target':'');
+  if(a){d.onclick=()=>move(a);d.setAttribute('aria-label',dirs[a]+' on map')}
+  if(!kind && (x*7+y*3)%5<2)d.innerHTML='<svg viewBox="0 0 40 12"><path d="M1 6q5-6 10 0t10 0t10 0t9 0" fill="none" stroke="#74d4dc" stroke-width="2"/></svg>';
+  if(kind===1||kind===2)d.innerHTML='<b>'+(kind===1?'▼':'▲')+'</b>';
+  if(p===chart.goal)d.innerHTML=icon('tower');
+  if(p===pos)d.innerHTML=icon('bird');
+  el('map').append(d);
+ }
+ for(const b of buttons)b.disabled=won||!pages[b.dataset.a][s];
+ el('undo').disabled=path.length===1;
+ el('hint').disabled=won;
+ el('next').hidden=!won;
+ el('next').textContent=index===levels.length-1?'Return to first light':'Sail to '+levels[index+1].name+' →';
+ el('log').textContent=won?'Rescues this session: '+solved.size+' / '+levels.length:msg||'White outlines show safe landings on the next tide.';
+ Array.from(el('levels').children).forEach((b,i)=>{
+  b.className=i===index?'current':'';b.textContent=(solved.has(i)?'✓':i+1);
+  b.setAttribute('aria-pressed',String(i===index));
+ });
+}
+// The player sonifies the destination. No external media.
+let audio, sound=false;
+function chime(notes){
+ if(!sound)return;
+ notes.forEach((pitch,j)=>{
+  const osc=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime+j*.115;
+  osc.frequency.value=220*2**(pitch/12);
+  gain.gain.setValueAtTime(0,at);
+  gain.gain.linearRampToValueAtTime(.065,at+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,at+.55);
+  osc.connect(gain).connect(audio.destination);osc.start(at);osc.stop(at+.56);
+ });
+}
+el('sound').hidden=!window.AudioContext;
+el('sound').onclick=()=>{
+ audio??=new AudioContext();audio.resume();sound=!sound;
+ el('sound').setAttribute('aria-pressed',String(sound));
+ el('sound').textContent=sound?'♫ Sound on':'♫ Sound off';
+ chime([0,7,12]);
+};
+function move(a){
+ const s=path.at(-1); if(s%121===chart.goal)return;
+ const t=pages[a][s]; if(!t){draw('That landing is closed. No turn spent.');return}
+ path.push(t);draw();
+ chime(t%121===chart.goal?[0,4,7,12,16]:[a===5?-5:[0,2,4,7,9,12,14,16,19][t%11-1]]);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const bird=el('map').children[(Math.floor(t%121/11)-1)*9+t%11-1].querySelector('.actor');
+  const dx=(s%11-t%11)*102,dy=(Math.floor(s%121/11)-Math.floor(t%121/11))*102;
+  bird.animate([{transform:'translate('+dx+'%,'+dy+'%)'},
+   {transform:'translate('+dx/2+'%,'+(dy/2-21)+'%) rotate(-8deg)'},{transform:'none'}],165);
+ }
+}
+levels.forEach((v,i)=>{let b=document.createElement('button');b.onclick=()=>start(i);b.setAttribute('aria-label',v.name);el('levels').append(b)});
+buttons.forEach(b=>b.onclick=()=>move(+b.dataset.a));
+el('hint').onclick=()=>{
+ const s=path.at(-1),t=pages[6][s],a=[1,2,3,4,5].find(i=>pages[i][s]===t);
+ draw((a===5?'Wait here':'Fly '+dirs[a])+' · '+(pages[0][s]-1)+(pages[0][s]===2?' turn':' turns')+' to the beacon.',t);
+};
+el('reset').onclick=()=>start(index);
+el('undo').onclick=()=>{if(path.length>1)path.pop();draw()};
+el('next').onclick=()=>start((index+1)%levels.length);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const a=['','ArrowUp','ArrowRight','ArrowDown','ArrowLeft',' '].indexOf(e.key);
+ if(a>0){e.preventDefault();move(a)}
+ const id=({h:'hint',r:'reset',u:'undo'})[e.key.toLowerCase()];if(id)el(id).click();
+});
+start(0);
+</script></html>
