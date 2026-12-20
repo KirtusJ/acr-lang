@@ -76,6 +76,7 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | AI integration | Validates machine-authored instruction proposals for two unsigned tasks | [Contract](ai/README.md) · [Schema](ai/request.schema.json) · [Tests](tests/proposals.ps1) |
 | Puffin | Compares the two highest token scores from each of two model checkpoints | [CPU inference and binary replay](ai/puffin/README.md) |
 | Emperor scripting | Binds unchanged images to a host and checks their data flow | [Guide](scripting/README.md) · [Binary inspection](scripting/audit.md) |
+| Document creation | Typesets text, places RGB images and reads the resulting PDF in Emperor | [Folio Press](apps/folio/press/README.md) · [Streaming runner](cmd/empstream.md) |
 | Desktop | Edits PDF documents through a CLI and graphical window | [Folio](apps/folio/README.md) · [Desktop ABI](desktop/README.md) |
 | Emperor Cryptography | Verifies signed artifacts with a caller-provisioned public key on the host | [Interface and limits](cryptography/README.md) |
 | Emperor Mathematics | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](mathematics/README.md) · [Rounding](mathematics/round32.md) · [Cancellation input](mathematics/cancellation.bin) |

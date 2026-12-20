@@ -2,6 +2,8 @@
 
 A local PDF editor for Windows x64 with a command line and a graphical workspace. Open a file, change the order of its pages, add text or an image and save a new copy. Folio leaves the source file in place. You can also create a document from scratch, inspect a folder, export a page, extract embedded text or print selected pages.
 
+For an illustrated note that you can compose, extract and preview without .NET or PDFium, use [Folio Press](press/README.md). It accepts a small PDF subset. This page covers the general editor.
+
 ![Folio showing a three-page document, page thumbnails and editing controls](workspace.png)
 
 ## Open the workspace
@@ -64,6 +66,14 @@ The destination must be new. This path requires the local Microsoft Print to PDF
 ## Application and platform
 
 The application bundle consists of [binary Emperor programs](images/), a [binding and resource catalog](application.json) and its digest. Emperor chooses continuations, page operations, ranges of work, text placement, history slots and file or print requests. For example, [undo.emp](images/undo.emp) checks history before the program shifts and restores document handles. The [desktop host](../../desktop/README.md) implements the service contract. C# provides CLI and window controls, validation, text measurement, wrapping, file access and printing. PDFium parses, edits, serializes and rasterizes documents. The complete executable stack therefore has native and .NET dependencies. The [construction recipe](../../tools/folio-images.mjs) is optional at development time.
+
+## Navigation and metadata
+
+For a complete reorder, include every page exactly once. Emperor checks the selection and requests a move within a working copy. Choosing a subset or repeating a page builds a new document by importing pages. The CLI reports `permutation` as 1 or 0 respectively for `select`.
+
+Keep the original. Inspect the new copy before distributing it. The desktop asks for confirmation before saving a rewrite. CLI clients should inspect the receipt's `warnings` array for `xmp_metadata` and `pdf_navigation`. These warnings identify risks for the operation. They do not diagnose an individual file.
+
+On [eight test documents](../../tests/desktop/corpus.md), complete reversal retained the tested bookmarks and internal links. One document lost readable XMP metadata. In partial extracts, all 36 links between selected pages stopped working.
 
 ## Known limits
 

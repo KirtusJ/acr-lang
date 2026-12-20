@@ -2,6 +2,8 @@
 
 **An Emperor script runs the same `.emp` bytes that Core accepts directly.** A script unit is an Emperor program bound to a role, such as updating a batch of records or handling a desktop event. The host supplies the input and step budget and calls Core with the original image. Scripting requires no translation, second interpreter or additional instruction set.
 
+[Folio Press](../apps/folio/press/README.md) uses this pattern to write a multi-page PDF. A bundle with the extension `.emps` concatenates complete images. [The runner](../cmd/empstream.md) supplies input windows and execution limits. The images choose the next image and the bytes to write. No source language is interpreted between these steps.
+
 | Layer | Responsibility | Example |
 | --- | --- | --- |
 | [Emperor Core](../spec/README.md) | Defines the image format, instruction behavior, validation, step charges and result of one invocation. | A profile 1 image compares two token IDs and returns an integer. |

@@ -64,6 +64,9 @@ Each row describes a fixed request. Arguments follow the tag in the order shown.
 |61|input folder|Ordered local PDF file references, no recursion or reparse entries|
 |62, 63|file reference|Size in bytes or modification time as UTC text|
 |64|name, size, modified|Append one inventory row|
+|65|PDF, list of distinct page indices, destination|Move the pages in list order to a position in the remaining page sequence|
+
+Service 65 requires the Windows provider shipped with Folio 1.1 or later. The destination can range from zero through the number of unselected pages, inclusive. A full permutation uses zero. A failed move aborts the job and the host discards the working document. The [PDFium move contract](https://pdfium.googlesource.com/pdfium/+/refs/heads/main/public/fpdf_edit.h#134) leaves the document state indeterminate on failure. A successful move does not certify that document metadata will survive serialization.
 
 ## One example
 

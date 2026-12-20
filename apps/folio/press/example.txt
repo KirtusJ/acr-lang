@@ -1,0 +1,44 @@
+# Two peaks on an integer grid
+: Numerical methods    /    Reproducible example    /    Parameter d = 2
+
+## 1   Location of the maximum
+Two radially decreasing profiles are added on a rectangular grid. The larger contribution peaks at (368, 182). A second contribution moves the maximum of the sum two columns to the right. The gain is only four units in 24,080. It is too small to resolve by inspecting the color map.
+!
+: Figure 1. The field spans 1,080 columns and 464 rows. The strip runs from 0 at left toward 25,600 at right.
+: White ticks are 3,200 units apart. Pale bands mark nearby levels. The strip is excluded from all statistics.
+
+## 2   Definition
+Take x from 0 through 1,079 and y from 0 through 463, counting from the upper left. At each site, divide the two positive integer numerators independently and discard each remainder before adding. Write D for squared distance in pixels.
+> D(x,y; a,b) = (x - a)^2 + (y - b)^2
+> A = floor(23040 * 116^2 / (116^2 + D(x,y; 368,182)))
+> B = floor(17000 *  88^2 / ( 88^2 + D(x,y; 701,271)))
+> V = A + B
+~
+# Sampling and verification
+: Numerical methods    /    Reproducible example    /    Parameter d = 2
+
+## 3   Independent numerical checks
+The table gives integer values at the two centers, the largest grid sample and three controls. Moving from the first center to the largest sample reduces the first term by seven units. The second term increases by eleven units. Rounding only after addition can change individual values.
+
+|     x       y            A            B          A + B
+| ------------------------------------------------------
+|     0       0        1,703          229          1,932
+|   368     182       23,040        1,040         24,080
+|   370     182       23,033        1,051         24,084
+|   540     232        6,807        3,741         10,548
+|   701     271        2,343       17,000         19,343
+| 1,079     463          518          702          1,220
+
+Across 501,120 samples, the sum is 3,374,084,659 and the mean is about 6,733.09. The maximum is unique. The minimum is 1,148. Exactly 29,306 samples are at least 16,000.
+
+## 4   Sensitivity to the second amplitude
+Replace 17,000 in B by 15,400 + 800d for an integer d from 0 to 9. The two extreme settings change both the position and multiplicity of the maximum. Ties in the integer field limit the precision with which a single location can be reported.
+
+|   d      Amplitude       Maximum       Sites at maximum
+| -------------------------------------------------------
+|   0         15,400        23,985                      2
+|   2         17,000        24,084                      1
+|   9         22,600        24,955                      2
+
+## 5   Interpretation
+This is a dimensionless test of integer arithmetic and image transport. The grid supplies no length or time calibration. The color conversion and the highlighted bands discard information. To reproduce a numerical claim, evaluate the equations on the grid before mapping the result to RGB.

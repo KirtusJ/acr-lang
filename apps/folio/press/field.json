@@ -1,0 +1,14 @@
+[
+  {
+    "slot": 1,
+    "name": "field-start",
+    "cells": 127,
+    "sha256": "2b5861c7f0e70b87eed2e55069672438eaa2138945ee84c0d4085d07d0c28b80"
+  },
+  {
+    "slot": 2,
+    "name": "field-row",
+    "cells": 441,
+    "sha256": "0eacc797436e64d781cf25c90f8ae35bdfeac07d55f3f8c40a713370b747cbdb"
+  }
+]

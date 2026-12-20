@@ -1,7 +1,7 @@
 {
   "abi": 1,
   "name": "Folio",
-  "version": "1.0",
+  "version": "1.1",
   "tagline": "PDF workspace",
   "home": "demo",
   "load": "open",
@@ -270,7 +270,7 @@
       "id": "select",
       "title": "Arrange pages",
       "group": "Organize",
-      "hint": "Keep pages in the order given. Repeats make copies.",
+      "hint": "Reorder all pages once for best link retention. Subsets and repeats can lose links.",
       "fields": [
         {
           "index": 9,
@@ -874,7 +874,7 @@
       "id": "find",
       "title": "Find next",
       "group": "Inspect",
-      "hint": "Search from the next page and wrap once.",
+      "hint": "Find the first match in the CLI, or search from the next page in the workspace.",
       "fields": [
         {
           "index": 9,
@@ -1223,7 +1223,8 @@
     "03",
     "documents",
     "bytes",
-    "Folder listed"
+    "Folder listed",
+    "permutation"
   ],
   "arrays": [
     [
@@ -4727,7 +4728,15 @@
     "folder-item.emp",
     "folder-properties.emp",
     "folder-row.emp",
-    "folder-end.emp"
+    "folder-end.emp",
+    "check-size.emp",
+    "check-full.emp",
+    "check-at.emp",
+    "check-member.emp",
+    "check-repeat.emp",
+    "remember.emp",
+    "reorder.emp",
+    "assemble.emp"
   ],
   "pins": {
     "open.emp": "e0fbf11c46941dab54411e2108d8c84dd6ef691e01c22da0794b8aec4ef45d33",
@@ -4790,7 +4799,7 @@
     "select-load.emp": "b414e3fc5b6edd1f6e9761eee4cb255179dbca6a145167ecc75747ec81c48542",
     "select-existing.emp": "3836d7a1038726861ed30f9040986225a4689d0022acdceefcf99dc26a314845",
     "select-cardinality.emp": "5ccff81a3754b0d3b97d3389b17e5219ac848677fe37c8760686f855878209c3",
-    "select-edit.emp": "e1fa1c09600c5efae25539e3413b3f7a34cd5e6938c49d367944c21512d408a3",
+    "select-edit.emp": "a87016483effe95fa59171d3bdba8d0b35ac28fb23d263334a25c291b52ef9e0",
     "select-loop.emp": "d3af0c4bc956c5c8363ce4c2e2ed961f07a7827e9ec5e501de87124ccfe8a42b",
     "select-loop-n.emp": "f096ad8c84abf48c28f5bbf070b9deff78f18b293b6af434fccb20ce52466ee3",
     "select-loop-get.emp": "2c6097a0061bddfd05189b12dd4804b9144a6c697810680579718777ff43cd78",
@@ -4812,9 +4821,9 @@
     "move-load.emp": "93a886bf0cd6cef8bbab4a61d2977414ec193cec3c03e327e85ef96d516ac67d",
     "move-existing.emp": "64e34e953b580765bd9a92936a85a869efcf85af12cb9e45eeb155c1248a671b",
     "move-cardinality.emp": "18de7f4ec021390c72493111509cecb2f8a9912978d86be1ab961526c2c967b6",
-    "move-edit.emp": "1e9fa07fc724d57235b39416392c3a9ebc387218df55db96345f496511d5f59b",
-    "move-copy.emp": "d4890c1b3b9363264e7a83cdd225eec7235ef412cf8f94b7d9c3ce4506b36ca6",
-    "move-put.emp": "0850efd95f374b2dc13c46b313e3f5666174de4345dfd6c11765524ba7b6beae",
+    "move-edit.emp": "52f043a29efc8a16587d66f9958ff7f279b2ea0ff5ccee95303ac12e8c0ea904",
+    "move-copy.emp": "739b050fba6ae21e832cd0426f0f382e6e68fac51f19a5ed9335e106badc8a49",
+    "move-put.emp": "4acb995947288b45c861f21d513002d58bbcfde15c2e17af2edf9f814fb8f97b",
     "rotate.emp": "4e248fc61be21cf48d966fafee34491dbc739ad14f29a85e74375d81427c4209",
     "rotate-load.emp": "f5d80e949cd35cb68c26502b22ad7007abd31ffe07753e3ea38861b1eb5a6f72",
     "rotate-existing.emp": "7b4da335fad4161d8981753b91f3a58553ae67540ad23ef9943d4dc9f44473f1",
@@ -4963,6 +4972,14 @@
     "folder-item.emp": "efffffb4e89163c01f13076d613150e09550c49d8af2c54c33554e42b6f49f28",
     "folder-properties.emp": "00351ba51fb3ea1ca99693b59cb185b4ab4a47c598aa29b93b70139517e7283f",
     "folder-row.emp": "477a0b6964c1949ba2466111be39951eaa219886316ca9bcdcb07c799ceee842",
-    "folder-end.emp": "e1b357beb54fe9cc1847b5e0505093dbc5e7179ed9c5268db1a104457fb3166c"
+    "folder-end.emp": "e1b357beb54fe9cc1847b5e0505093dbc5e7179ed9c5268db1a104457fb3166c",
+    "check-size.emp": "ca35d059c393a30b8d1dc51f777973edfdc27d99d39e48c99d825b2e1c0f052e",
+    "check-full.emp": "487029ec2a2f1d03dbe3c909d03fb5226165bb41a4f92a390885b6f7ce1c09ff",
+    "check-at.emp": "03d29085039fc109a485d9b9b41fbf988f10058300d83cbf34506b31eebfd0ab",
+    "check-member.emp": "0c7486635e94e7dc90aeac69c529b868e3d5d8c57954139b1296fb1e4602dfee",
+    "check-repeat.emp": "4e16bb8cd1acb9fae5aa599a9e4a6e1e172ae386a3367f47500d0afe469eb49d",
+    "remember.emp": "9c8c77a32526265187c3ba089833b8237677d53c998e98d7ab6aee6d6cb9ed0f",
+    "reorder.emp": "f1a110f0d97e3d0abb4b6964ad6ea195ee749f065bc25828d5ceee2e28a2a965",
+    "assemble.emp": "2528f8f54ccf9996dd60de101abb9ba81e13ad302993e8fb221b27ced0364184"
   }
 }

@@ -26,6 +26,28 @@ The optional command `./out/Folio/Provider.exe --virtual` sends an additional jo
 | Does editing survive repeated use? | [Interaction](Interaction.cs) runs an off-screen Windows form, drives pointer handlers, invokes the same action path as forms and checks undo, redo, branching, failure, save and reopen. The PNGs capture the actual paint routine. | Automated checks bypass some interactive dialogs and cannot establish accessibility or manual usability. |
 | Is the provider correct? | [Provider](Provider.cs) checks storage lifetime, mixed orientation, embedding, import, page contents, bad inputs and optional virtual printing. | No guarantee for every PDF, device or graphics driver. |
 
+## Folio Press
+
+The [native package](../../apps/folio/press/README.md) is independent of the Windows PDF provider. Run from the repository root on Windows x64 with Clang and LLD. Use Python with PyMuPDF and Pillow for the independent checks. Node checks the optional authoring recipe against the committed program bytes.
+
+```powershell
+./cmd/stream.cmd
+./cmd/press-panel.cmd
+node tools/press.mjs --check
+python -B -O tests/stream_port.py --full
+python -B -O tests/press_panel.py
+python -B -O tests/desktop/press.py
+python -B -O tests/desktop/reader.py
+python -B -O tests/desktop/field.py
+./desktop/press.ps1 -Archive out/Press.zip
+```
+
+[Writer tests](press.py) check layout, boundary cases and exact samples. The [structure checker](pdf_structure.py) independently reads objects and offsets without PDF repair. The [reader tests](reader.py) distinguish text extraction from positional fidelity and compare the recovered bitmaps. The [numerical check](field.py) recalculates every pixel for three parameter values. The [panel tests](../press_panel.py) exercise command dispatch and dialog configuration without clicking on visible controls.
+
+## General document editing
+
+The [eight-document comparison](corpus.md) covers full reversal, rotation, extraction and assembly in the general editor. It records failures in metadata and internal navigation. The following timing figures refer to the original 234-image catalog. Folio 1.1 ships 242 images.
+
 ## Call cost
 
 [Timing.cs](Timing.cs) measures one invocation of the installed zoom-in image with zoom 100 and a verified result of 125. It alternates six orders over 24 rounds of 16,384 calls per path after warm-up. It reports raw timer ticks and inclusive quartiles. The scripted path reuses a job. No GUI drawing, PDF operations, file publication or session commit occurs in a timed call. The constructor test separately includes loading and checking the 234-image catalog from warm storage.

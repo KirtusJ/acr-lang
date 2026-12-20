@@ -71,6 +71,17 @@ class Folio(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(report["action"], command, message)
         self.assertGreater(report["steps"], 0, message)
+        if command in {"merge", "append", "select", "delete", "move", "insert",
+                       "rotate", "stamp", "number", "image", "split"}:
+            warnings = report["warnings"]
+            self.assertCountEqual([w["code"] for w in warnings],
+                                  ["xmp_metadata", "pdf_navigation"], message)
+            by_code = {w["code"]: w["message"] for w in warnings}
+            self.assertIn("XMP", by_code["xmp_metadata"])
+            self.assertIn("bookmarks", by_code["pdf_navigation"].lower())
+            self.assertIn("links", by_code["pdf_navigation"].lower())
+        else:
+            self.assertNotIn("warnings", report, message)
         return report
 
     def check_order(self, path, expected):

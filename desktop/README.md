@@ -2,6 +2,8 @@
 
 Desktop ABI 1 binds [Emperor profile 1](../spec/1.md) programs to interactive events and host services. [Folio](../apps/folio/README.md) is a working document editor. The [scripting guide](../scripting/README.md) distinguishes program bytes, execution contracts and external automation.
 
+For a smaller Windows stack, [Folio Press](../apps/folio/press/README.md) runs its own PDF writer and restricted reader on the [streaming runner](../cmd/empstream.md). The assembly panel uses native Windows dialogs. The following build is for the general editor.
+
 ## Build
 
 Use Windows x64 with .NET Framework 4.8, the Framework64 C# compiler, Windows Forms, WPF font services, Clang and LLD. The PDF library is PDFium 159.0.8149.0 from the [pypdfium2 5.15.2](https://pypi.org/project/pypdfium2/5.15.2/) Windows x64 wheel. Use an extracted wheel or obtain it in a fresh folder using these commands from the repository root.

@@ -10,6 +10,8 @@ An Emperor program is a binary file. To run one, a caller supplies the program b
 
 ## Work with applications
 
+Try [Folio Press](../apps/folio/press/README.md) to produce an illustrated numerical note from a single digit and a text document.
+
 Follow [Emperor scripting](../scripting/README.md) to carry a calculation across successive invocations. See the [Windows service interface](../desktop/README.md) for host operations and [Folio](../apps/folio/README.md) for the PDF workspace.
 
 ## Choose a calling interface

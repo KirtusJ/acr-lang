@@ -20,7 +20,7 @@ print.page print.submit sequence builder line encode reverse dispose message lis
 measure report.json
 """.split(), 1))
 SERVICES.update({55: "page.path", 57: "literal.add", 58: "notice", 59: "flatten", 60: "array",
-                 61: "entries", 62: "bytes", 63: "modified", 64: "row"})
+                 61: "entries", 62: "bytes", 63: "modified", 64: "row", 65: "pages.move"})
 
 # Each field is a register, predicate, or reserved zero. No loops or scratch.
 BINARY = {0x10: "+", 0x11: "-", 0x12: "*", 0x13: "//", 0x14: "%",

@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {mkdirSync,writeFileSync,readFileSync,readdirSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 const root=fileURLToPath(new URL("../apps/folio/",import.meta.url));
-const services="unused set fetch store fail assert resource length item read write decode name join format vector push report readtext wrap new open save count width height rotation turn import remove blank text rect extract meta render image bitmap bw bh match queue print range ostream line encode reverse close echo contains measure json _ _ piece _ label note _ array entries bytes modified row".split(" ");
+const services="unused set fetch store fail assert resource length item read write decode name join format vector push report readtext wrap new open save count width height rotation turn import remove blank text rect extract meta render image bitmap bw bh match queue print range ostream line encode reverse close echo contains measure json _ _ piece _ label note _ array entries bytes modified row relocate".split(" ");
 const strings=[], actions=[], blocks=new Map();
 const literal=s=>{if(!strings.includes(s))strings.push(s);return strings.indexOf(s)};
 function block(id,calls,next=0){
@@ -98,8 +98,8 @@ block("append-count",[["count",23,tmp]],"append-page");
 block("append-page",[["import",0,file,tmp,p,count],set(2,add(count,1)),set(22,add(p,1))],[lt(add(p,1),q),"append-page","append-more"]);
 block("append-more",[["close",0,tmp],set(18,add(i,1))],[lt(add(i,1),n),"append-file","append-done"]);
 block("append-done",[],[src,"edited",[blob,"edited","created"]]);
-edit("select","Arrange pages","Organize","Keep pages in the order given. Repeats make copies.",[range()]);
-block("select-edit",[["new",17]],"select-loop");
+edit("select","Arrange pages","Organize","Reorder all pages once for best link retention. Subsets and repeats can lose links.",[range()]);
+block("select-edit",[["range",31,A,count,page],["vector",24],set(18,0)],"check-size");
 each("select-loop",file,A,22,"select-add","replace-file");
 block("select-add",[["import",0,tmp,file,p,i]],"select-loop-next");
 edit("delete","Delete pages","Organize","Remove selected pages. Keep at least one.",[range(11,"current")]);
@@ -112,9 +112,9 @@ block("drop-query",[],[k,"drop-now","drop-more"]);
 block("drop-now",[assert(lt(1,count),"Keep at least one page."),["remove",0,file,j],set(2,sub(count,1))],"drop-more");
 block("drop-more",[],[j,"drop-descend","edited"]);
 edit("move","Move page","Organize","Move one page to a new position.",[integer(11,"From",1,1,10000),integer(12,"To",2,1,10000)]);
-block("move-edit",[assert(lt(sub(A,1),count),"Source out of range."),assert(lt(sub(B,1),count),"Destination out of range."),["new",17]],"move-copy");
-block("move-copy",[["import",0,tmp,file,sub(A,1),0],["remove",0,file,sub(A,1)]],"move-put");
-block("move-put",[["import",0,file,tmp,0,sub(B,1)],set(3,sub(B,1))],"edited");
+block("move-edit",[assert(lt(sub(A,1),count),"Source out of range."),assert(lt(sub(B,1),count),"Destination out of range."),["vector",17]],"move-copy");
+block("move-copy",[["push",0,tmp,sub(A,1)]],"move-put");
+block("move-put",[["relocate",0,file,tmp,sub(B,1)],set(3,sub(B,1))],"edited");
 edit("rotate","Rotate","Organize","Turn the chosen pages clockwise.",[range(11,"current"),integer(12,"Degrees",90,90,270)],{key:"Ctrl+R"});
 block("rotate-edit",[assert(eq(mod(B,90),0),"Choose 90, 180 or 270 degrees.")],"rotate-loop");
 each("rotate-loop",file,A,22,"read-angle","edited");
@@ -169,7 +169,7 @@ block("meta",[["meta",20,file,literal("Title")],["meta",21,file,literal("Author"
 block("metadata",[report("title",j,1),report("author",k,1),report("creator",p,1),report("producer",q,1)],"geometry");
 block("geometry",[report("pages",count),["width",20,file,page],["height",21,file,page],["rotation",22,file,page]],"properties");
 block("properties",[report("page",add(page,1)),report("width_pt",j),report("height_pt",k),report("degrees",mul(p,90))]);
-read("find","Find next","Inspect","Search from the next page and wrap once.",[field(11,"text","Search")],"search",{key:"Ctrl+F"});
+read("find","Find next","Inspect","Find the first match in the CLI, or search from the next page in the workspace.",[field(11,"text","Search")],"search",{key:"Ctrl+F"});
 block("search",[set(18,choose(gui,mod(add(page,1),count),0)),set(20,0)],"scan");
 block("scan",[["extract",22,file,i]],"contains");
 block("contains",[["match",23,p,A]],"found");
@@ -267,6 +267,15 @@ block("folder-properties",[["name",23,p],["bytes",24,p],["modified",25,p]],"fold
 block("folder-row",[["row",0,q,u,v],set(20,add(j,u)),set(18,add(i,1))],"folder-test");
 block("folder-end",[report("documents",n),report("bytes",j),note("Folder listed")]);
 
+// Keep the source object graph for a complete permutation. Duplicates need page import.
+block("check-size",[["length",19,list]],"check-full");
+block("check-full",[],[eq(n,count),"check-at","assemble"]);
+block("check-at",[["item",22,list,i]],"check-member");
+block("check-member",[["contains",23,u,p]],"check-repeat");
+block("check-repeat",[],[q,"assemble","remember"]);
+block("remember",[["push",0,u,p],set(18,add(i,1))],[lt(add(i,1),n),"check-at","reorder"]);
+block("reorder",[["relocate",0,file,u,0],report("permutation",1)],"edited");
+block("assemble",[["new",17],report("permutation",0)],"select-loop");
 // Relocate only at authoring time. All decisions lower to ordinary profile 1 cells.
 const ids=[...blocks.keys()];
 function pc(key){if(key===0)return 0;const n=ids.indexOf(key);if(n<0)throw Error(key);return n+1}
@@ -329,7 +338,7 @@ for(const [id,b] of blocks){
     pins[name]=createHash("sha256").update(data).digest("hex");images.push(name);
 }
 if(check&&readdirSync(root+"images").length!==images.length)throw Error("unexpected image");
-const app={abi:1,name:"Folio",version:"1.0",tagline:"PDF workspace",home:"demo",load:"open",bindings:{new:"create",combine:"merge",print:"print",save:"save",position:"page",back:"undo",forward:"redo",previous:"prev",next:"next",smaller:"out",larger:"in",reset:"fit"},groups:["Organize","Content","Inspect","Export"],
+const app={abi:1,name:"Folio",version:"1.1",tagline:"PDF workspace",home:"demo",load:"open",bindings:{new:"create",combine:"merge",print:"print",save:"save",position:"page",back:"undo",forward:"redo",previous:"prev",next:"next",smaller:"out",larger:"in",reset:"fit"},groups:["Organize","Content","Inspect","Export"],
     actions:actions.map(a=>({...a,entry:pc(a.entry)})),strings,arrays:[artwork],images,pins};
 const data=Buffer.from(JSON.stringify(app,null,2)+"\n");
 save("application.json",data);

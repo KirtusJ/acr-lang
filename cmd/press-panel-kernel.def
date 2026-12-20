@@ -1,0 +1,18 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+  GetModuleFileNameW
+  GetCommandLineW
+  ExitProcess
+  GetLastError
+  GetFileAttributesW
+  GetDriveTypeW
+  CreatePipe
+  CreateProcessW
+  WaitForSingleObject
+  GetExitCodeProcess
+  CloseHandle
+  ReadFile
+  WriteFile
+  GetStdHandle
+  GetFullPathNameW
+  CompareStringOrdinal

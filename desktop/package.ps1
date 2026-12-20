@@ -19,6 +19,7 @@ Copy-Item "$repo/apps/folio/workspace.png" $app
 # Convert the source-tree links in the portable copy of the manual.
 $guide=[IO.File]::ReadAllText("$app/README.md")
 $guide=$guide.Replace('](../../','](https://github.com/KirtusJ/emperor-lang/blob/main/')
+$guide=$guide.Replace('](press/README.md)','](https://github.com/KirtusJ/emperor-lang/blob/main/apps/folio/press/README.md)')
 $guide=$guide.Replace('](images/','](app/images/').Replace('](application.json)','](app/application.json)')
 [IO.File]::WriteAllText("$app/README.md",$guide,[Text.UTF8Encoding]::new($false))
 $rows=foreach($file in Get-ChildItem -LiteralPath $app -Recurse -File | Sort-Object FullName) {

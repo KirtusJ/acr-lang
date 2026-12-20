@@ -219,6 +219,25 @@ namespace Emperor.Desktop
             return n;
         }
 
+        // A failed native move can invalidate the working copy. Poison it until disposal.
+        internal void Move(int[] positions, int destination)
+        {
+            lock (Gate)
+            {
+                int total = Count;
+                if (positions.Length == 0 || destination < 0 || destination > total - positions.Length)
+                    throw new ArgumentException("Invalid target position.");
+                var seen = new HashSet<int>();
+                foreach (var n in positions)
+                    if (n < 0 || n >= total || !seen.Add(n)) throw new ArgumentException("Expected distinct page indices.");
+                FinishPage();
+                failed = true;
+                Require(Native.FPDF_MovePages(doc, positions, (uint)positions.Length, destination));
+                failed = false;
+                if (Count != total) throw new InvalidDataException("Changed page count on move.");
+            }
+        }
+
         internal void Import(Pdf source, int index, int at)
         {
             lock (Gate)
@@ -634,6 +653,8 @@ namespace Emperor.Desktop
             internal static extern void FPDFPage_SetRotation(IntPtr page, int turns);
             [DllImport(Lib, ExactSpelling = true), DefaultDllImportSearchPaths(Local)]
             internal static extern int FPDF_ImportPagesByIndex(IntPtr doc, IntPtr source, ref int index, uint count, int at);
+            [DllImport(Lib, ExactSpelling = true), DefaultDllImportSearchPaths(Local)]
+            internal static extern int FPDF_MovePages(IntPtr doc, [In] int[] pages, uint length, int destination);
             [DllImport(Lib, ExactSpelling = true), DefaultDllImportSearchPaths(Local)]
             internal static extern void FPDFPage_Delete(IntPtr doc, int index);
             [DllImport(Lib, ExactSpelling = true), DefaultDllImportSearchPaths(Local)]

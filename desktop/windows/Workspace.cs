@@ -62,9 +62,18 @@ namespace Emperor.Desktop {
             if(disposing){ ClearCache();foreach(var f in fonts.Values)f.Dispose();fonts.Clear();tip.Dispose(); }
             base.Dispose(disposing);
         }
-        internal Dictionary<string,object> Execute(ActionSpec a,Dictionary<int,object> request){
+        void ConfirmRewrite(){
+            UseWaitCursor=false;
+            string message=Job.MetadataWarning+"\n"+Job.NavigationWarning+
+                "\n\nKeep the original files and check the saved copies. Continue saving?";
+            if(MessageBox.Show(this,message,cfg.name,MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.OK)
+                throw new OperationCanceledException();
+            UseWaitCursor=true;
+        }
+        internal Dictionary<string,object> Execute(ActionSpec a,Dictionary<int,object> request,Action confirmRewrite=null){
             var prior=s.View;var current=s.Current;int zoom=s.Zoom;
-            var result=s.Run(a,request);
+            var result=s.Run(a,request,confirmRewrite);
             if(prior!=s.View||current!=s.Current||zoom!=s.Zoom) {
                 panX=panY=0;renderError="";
                 if(s.Current<first||s.Current>=first+thumbCount) first=Math.Max(0,s.Current-1);
@@ -103,7 +112,7 @@ namespace Emperor.Desktop {
                     }
                 }
                 busy=true;UseWaitCursor=true;
-                var report=Execute(a,input);
+                var report=Execute(a,input,ConfirmRewrite);
                 if(a.area=="table"){
                     string[] selection=Table.Pick(this,a.title,(List<object>)report["rows"],((Permit)input[11]).Path);
                     if(selection!=null){

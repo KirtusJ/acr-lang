@@ -18,6 +18,7 @@ namespace Emperor.Desktop {
         internal readonly bool Graphic;
         internal long[] State=new long[9], Slots=new long[64];
         internal Dictionary<long,object> Pool=new Dictionary<long,object>();
+        internal HashSet<long> Rewritten=new HashSet<long>();
         internal long Serial=0x100000000L;
         internal Pdf View;
         internal string Title="Untitled";
@@ -28,23 +29,29 @@ namespace Emperor.Desktop {
         internal string Notice="";
         public Session(Machine m,bool gui){ Machine=m; Graphic=gui; State[0]=gui?1:0; }
         public void Dispose(){ if(View!=null)View.Dispose(); }
-        internal Dictionary<string,object> Run(ActionSpec action,Dictionary<int,object> input) {
+        internal Dictionary<string,object> Run(ActionSpec action,Dictionary<int,object> input,Action confirmRewrite=null) {
             using(var job=new Job(this,action)){
                 foreach(var e in input) {
                     if(e.Key<9 || e.Key>15)throw new ArgumentException("Unknown argument register.");
                     job.Frame[e.Key]=e.Value is long?(long)e.Value:job.Put(e.Value);
                 }
                 Machine.Run(job,action.entry);
-                return job.Commit();
+                return job.Commit(confirmRewrite);
             }
         }
     }
     internal sealed class Job : IDisposable {
+        internal const string MetadataWarning="XMP metadata may be lost or unreadable in the saved PDF.";
+        internal const string NavigationWarning="Bookmarks and internal links may disappear, stop working or point to the wrong page.";
         readonly Session session;
         readonly ActionSpec action;
         internal readonly long[] Frame=new long[32];
         readonly long[] slots;
         readonly Dictionary<long,object> pool;
+        // Track opened documents, imported pages and their saved bytes by handle.
+        // Only snapshot handles retained for the current view or history survive commit.
+        readonly HashSet<long> rewritten;
+        bool publishingRewrite;
         readonly List<IDisposable> owned=new List<IDisposable>();
         readonly Dictionary<string,object> report=new Dictionary<string,object>();
         readonly List<object> rows=new List<object>();
@@ -61,6 +68,7 @@ namespace Emperor.Desktop {
             session=s; action=a;
             Array.Copy(s.State,Frame,9); slots=(long[])s.Slots.Clone();
             pool=new Dictionary<long,object>(s.Pool);
+            rewritten=new HashSet<long>(s.Rewritten);
         }
         public void Dispose(){foreach(var item in owned)item.Dispose();}
         internal long Put(object v) {
@@ -173,7 +181,12 @@ namespace Emperor.Desktop {
             }
             case 8:return At(a,I(b));
             case 9:return Put(Read(a,"pdfIn",96*1024*1024));
-            case 10:Write(Get<Permit>(a),Get<byte[]>(b));return 0;
+            case 10:{
+                var output=Get<Permit>(a);
+                Write(output,Get<byte[]>(b));
+                if(output.Kind=="pdfOut"&&rewritten.Contains(b))publishingRewrite=true;
+                return 0;
+            }
             case 11:return Put(new UTF8Encoding(false,true).GetString(Get<byte[]>(a)));
             case 12:return Put(Path.GetFileName(Get<Permit>(a).Path));
             case 13:return Put(S(a)+S(b));
@@ -184,14 +197,25 @@ namespace Emperor.Desktop {
             case 18:if(pool[a] is string)return a;return Put(new UTF8Encoding(false,true).GetString(Read(a,"textIn",1048576)).TrimStart('\uFEFF'));
             case 19:return Put(Wrap(S(a),b,c));
             case 20:return Put(Pdf.Create());
-            case 21:return Put(Pdf.Open(Get<byte[]>(a)));
-            case 22:return Put(D(a).Save());
+            case 21:{
+                long doc=Put(Pdf.Open(Get<byte[]>(a)));
+                rewritten.Add(doc);
+                return doc;
+            }
+            case 22:{
+                long bytes=Put(D(a).Save());
+                if(rewritten.Contains(a))rewritten.Add(bytes);
+                return bytes;
+            }
             case 23:return D(a).Count;
             case 24:return Size(D(a).Size(I(b)).Width);
             case 25:return Size(D(a).Size(I(b)).Height);
             case 26:return D(a).Rotation(I(b));
             case 27:D(a).SetRotation(I(b),I(c));return 0;
-            case 28:D(a).Import(D(b),I(c),I(d));return 0;
+            case 28:
+                D(a).Import(D(b),I(c),I(d));
+                if(rewritten.Contains(b))rewritten.Add(a);
+                return 0;
             case 29:D(a).Remove(I(b));return 0;
             case 30:D(a).Blank(I(b),I(c),I(d));return 0;
             case 31:D(a).AddText(I(b),S(c),I(d),I(e),I(f),I(g));return 0;
@@ -260,11 +284,12 @@ namespace Emperor.Desktop {
                 return Put(fi.LastWriteTimeUtc.ToString("yyyy-MM-dd HH:mm:ss",CultureInfo.InvariantCulture));
             }
             case 64:rows.Add(new object[]{S(a),b,S(c)});return 0;
+            case 65:D(a).Move(Get<List<long>>(b).ConvertAll(I).ToArray(),I(c));return 0;
             default:throw new InvalidOperationException("Unavailable service.");
             }
         }
 
-        internal Dictionary<string,object> Commit() {
+        internal Dictionary<string,object> Commit(Action confirmRewrite=null) {
             if(spool&&writes.Count!=0)throw new Exception("Print jobs are separate from file writes.");
             var keep=new Dictionary<long,object>();
             long retained=0;
@@ -290,6 +315,14 @@ namespace Emperor.Desktop {
                 report["action"]=action.id;
                 report["turns"]=Turns;
                 report["steps"]=Steps;
+                if(publishingRewrite){
+                    report["warnings"]=new[]{
+                        new {code="xmp_metadata",message=MetadataWarning},
+                        new {code="pdf_navigation",message=NavigationWarning}
+                    };
+                    // A split is one decision. Cancellation precedes every file write.
+                    if(confirmRewrite!=null)confirmRewrite();
+                }
                 if(spool){
                     Spool.Send(printSource,printPages,printPath==null?null:printPath.Path);
                     report["printed"]=printPages.Count;
@@ -308,6 +341,8 @@ namespace Emperor.Desktop {
                     }
                     Array.Copy(Frame,session.State,9);
                     session.Slots=slots; session.Pool=keep;
+                    rewritten.IntersectWith(keep.Keys);
+                    session.Rewritten=rewritten;
                     session.Title=title;session.Notice=notice;
                 }
                 return report;
