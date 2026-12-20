@@ -13,7 +13,7 @@ Supply stable, regular, local files. Specify a chunk size of 1 through 110 bytes
 Create a file with two LF-terminated numbers. Run the [decimal parser and aggregator](../examples/flow/README.md) in two-byte chunks. The PowerShell line creates the input fixture only.
 
 ```powershell
-[IO.File]::WriteAllBytes("$PWD\out\numbers.txt", [byte[]](51,10,55,10))
+[IO.File]::WriteAllBytes("$PWD\out\numbers.txt", [byte[]]@(51,10,55,10))
 .\out\empflow.exe examples\flow\decimal.emp examples\flow\aggregate.emp out\numbers.txt 2 20000
 ```
 

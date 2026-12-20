@@ -8,7 +8,7 @@ On Windows x64 in the repository root, build the [file runner](../cmd/README.md)
 
 ```powershell
 .\cmd\build.cmd
-.\out\empdev.exe file science\round32.emp science\midpoint.bin - -
+.\out\empdev.exe file mathematics\round32.emp mathematics\midpoint.bin - -
 ```
 
 A successful invocation returns the decimal string `5360320513`. In hexadecimal this is `0x13f800001`. The low word `0x3f800001` represents $1+2^{-23}$. The extra high bit indicates inexact rounding.

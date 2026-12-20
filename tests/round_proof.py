@@ -28,7 +28,7 @@ def inspect(name,lines):
     claims={}
     expected=REPORTS.get(name,"").split()
     require(len(lines)==len(expected),"missing or extra output")
-    prefix="EmperorScience."+("NearestEven." if name=="Nearest" else "Binary32.")
+    prefix="EmperorMathematics."+("NearestEven." if name=="Nearest" else "Binary32.")
     for key,line in zip(expected,lines,strict=True):
         m=re.fullmatch(r"'([^']+)' depends on axioms: \[(.+)\]",line)
         require(m and m[1]==prefix+key,"claim "+line[:90])

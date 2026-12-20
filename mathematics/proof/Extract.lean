@@ -1,6 +1,6 @@
 import Std
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
 def baseBit (s : Nat) := 32 * (s / 32)
 def lowCount (s : Nat) := s % 32
@@ -66,4 +66,4 @@ theorem extract (x s : Nat) (h : x < 2^(s+25)) :
       · exact Or.inr (fun hq => hn (hz.mpr ⟨hr, hq⟩))
       · exact Or.inl hr
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

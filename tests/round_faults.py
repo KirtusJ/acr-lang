@@ -33,7 +33,7 @@ def main():
     rust=Independent(build(False))
     need(sha256(IMAGE).hexdigest()==PIN,"unexpected image")
     pairs,direct,via=list(two_stage())[-1]
-    sample=(ROOT/"science/midpoint.bin").read_bytes()
+    sample=(ROOT/"mathematics/midpoint.bin").read_bytes()
     need(sample==state(math_dot(pairs),2) and oracle(sample)==(0,5360320513)
          and direct!=via,"double rounding fixture")
     # Dropping a subnormal input here destroys a normal result.

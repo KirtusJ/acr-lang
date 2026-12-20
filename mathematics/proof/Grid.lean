@@ -1,6 +1,6 @@
 import Std
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
 def point (k : Nat) : Nat :=
   if k < 8388608 then k * 2^149
@@ -85,4 +85,4 @@ theorem grid (d q : Nat) (hd : 149 ≤ d)
     point (origin d + q) = q * 2^d := by
   exact grid_formula d q hd hlo hhi
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

@@ -129,7 +129,7 @@ def validate(name,doc,launch,meta,lines,evaluator=EVALUATOR):
 def validate_aux():
     proofs=read(DATA/"dot-proof.json")
     for name in ["Carry.lean","Exact.lean"]:
-        need(proofs["files"][name]==sha((ROOT/"science/proof"/name).read_bytes()),name)
+        need(proofs["files"][name]==sha((ROOT/"mathematics/proof"/name).read_bytes()),name)
     need(proofs["controls"]==4 and proofs["axioms"]==["propext","Classical.choice","Quot.sound"],
          "assumptions")
     tests=read(DATA/"dot32-full.json")

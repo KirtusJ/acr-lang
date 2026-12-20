@@ -1,9 +1,9 @@
 import Grid
 import Nearest
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
-open EmperorScience.NearestEven
+open EmperorMathematics.NearestEven
 
 /-- Absolute error in the integer units of the accumulator. -/
 def loss (x k : Nat) : Nat :=
@@ -90,4 +90,4 @@ theorem local_choice (x d : Nat) (hd : 149 ≤ d)
     · rw [rerr, err] at he
       exact he
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

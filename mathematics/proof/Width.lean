@@ -1,6 +1,6 @@
 import Std
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
 def width (x : Nat) := max 149 (Nat.log2 x - 23)
 
@@ -39,4 +39,4 @@ theorem chooseWidth (x : Nat) :
     rw [← Nat.pow_add]
     exact (hlog (24 + width x)).mp hu
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

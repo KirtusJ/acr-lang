@@ -205,7 +205,7 @@ def run(work):
     h=sha256()
     need([sha256(v).hexdigest() for v in (A,B,C,D)]==[dot.PIN,rnd.PIN,*seq.PINS],
          "application identity")
-    need((ROOT/"science/pairs.bin").read_bytes()==seq.raw([0x3f8000003f800001,0x3f7ffffe33800001]),
+    need((ROOT/"mathematics/pairs.bin").read_bytes()==seq.raw([0x3f8000003f800001,0x3f7ffffe33800001]),
          "rounding input")
     def evaluate(img,data,fuel):
         nonlocal checked

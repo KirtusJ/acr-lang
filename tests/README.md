@@ -2,7 +2,7 @@
 
 Run the examples from the repository root in a fresh checkout. Use trusted build tools. A local build can exercise the engine and compare recorded replies without a network or an installed guest.
 
-For numerical work, use the comparison, fault injection and Lean checks for [exact accumulation](../science/README.md#verification) and [single rounding](../science/round32.md#verification-and-limits).
+For numerical work, use the comparison, fault injection and Lean checks for [exact accumulation](../mathematics/README.md#verification) and [single rounding](../mathematics/round32.md#verification-and-limits).
 
 ## Minimal Windows x64 check
 
@@ -19,6 +19,10 @@ python -O tests/receipt4.py
 ```
 
 The programs under `examples` run without Python. The tests use it for fixture construction, comparisons and process control. The [wire contract](../spec/0.md) defines every returned byte, including error precedence and unused space. A successful return can still violate the intended application contract.
+
+## Application checks
+
+After the Windows build, use PowerShell 7.2+ to run [AI proposals](proposals.ps1), [planar work](work.ps1) and [artifact verification](artifacts.ps1). The optional [Rook calculator comparison](calculator.ps1) requires the separately supplied image named in [Science](../science/README.md). The tests exercise different claims. A successful signature does not lower the requirements for validation or a correct answer.
 
 ## Select a property
 

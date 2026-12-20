@@ -1,7 +1,7 @@
 import Width
 import Optimal
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
 /-- Nonnegative encoding on the grid extended beyond the last finite value. -/
 def rounded (x : Nat) := candidate x (width x)
@@ -88,4 +88,4 @@ theorem rounds_to_zero (x : Nat) :
 #print axioms overflow_iff
 #print axioms rounds_to_zero
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

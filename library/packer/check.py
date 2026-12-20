@@ -413,7 +413,7 @@ def reference_tests():
 def repack_tests():
     """Existing images of at most 30 cells, turned into plain records and back."""
     done = 0
-    paths = [p for base in ("examples", "library", "science")
+    paths = [p for base in ("examples", "library", "mathematics", "science")
              for p in (ROOT / base).rglob("*.emp")]
     for path in sorted(paths):
         if HERE in path.parents:

@@ -14,7 +14,7 @@ from dot32 import (ALL, CAP, INF, MAX, NONE, ONE, OUT, ROOT, SIGN, U, ZERO, Engi
                    need, pack, package, state)
 import dot32
 
-PROGRAM=ROOT/"science/round32.emp"
+PROGRAM=ROOT/"mathematics/round32.emp"
 IMAGE=PROGRAM.read_bytes()
 PIN="92a0bf2311cadc2a8a31e758557552b23fb7cf6efb335d1fda951a358b2d3c38"
 W=483

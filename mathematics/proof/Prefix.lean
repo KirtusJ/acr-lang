@@ -1,6 +1,6 @@
 import Std
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
 def digit (x i : Nat) : Nat :=
   (x / 2 ^ (32 * i)) % 2 ^ 32
@@ -69,4 +69,4 @@ theorem lowPrefix_lt (x i : Nat) :
 #print axioms digit_pair
 #print axioms lowPrefix_lt
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

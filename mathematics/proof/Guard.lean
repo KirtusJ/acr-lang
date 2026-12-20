@@ -2,9 +2,9 @@ import Round
 import Extract
 import Prefix
 
-namespace EmperorScience.Binary32
+namespace EmperorMathematics.Binary32
 
-open EmperorScience.NearestEven
+open EmperorMathematics.NearestEven
 
 /-- t includes the guard bit. sticky records whether any still lower bit is set. -/
 def incremented (t : Nat) (sticky : Bool) : Nat :=
@@ -74,4 +74,4 @@ theorem digit_bounds (x : Nat) (hx : x < 2^586) :
 #print axioms guard_round
 #print axioms magnitude
 
-end EmperorScience.Binary32
+end EmperorMathematics.Binary32

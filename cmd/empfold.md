@@ -12,13 +12,13 @@ Both numeric arguments are unsigned decimal strings of at most 20 digits. The re
 
 ## Example
 
-[Two binary32 products](../science/pairs.bin) give a total just below a binary32 midpoint. Use the exact [update](../science/README.md) and the separate [conversion](../science/round32.md).
+[Two binary32 products](../mathematics/pairs.bin) give a total just below a binary32 midpoint. Use the exact [update](../mathematics/README.md) and the separate [conversion](../mathematics/round32.md).
 
 ```powershell
-.\out\empfold.exe science\dot32.emp science\round32.emp science\pairs.bin 8 1575
+.\out\empfold.exe mathematics\dot32.emp mathematics\round32.emp mathematics\pairs.bin 8 1575
 ```
 
-Expect exit 0, phase 6, four calls, value `"5360320513"` and the 80 bytes of [exact state](../science/midpoint.bin) in hexadecimal. With 1,574 steps the final call runs out of credit. Even though all 16 input bytes have been accepted, exit 1, phase 4 and status 32 leave both `value` and `output` empty. The [sequence example](../examples/sequence/README.md) uses the same adapter for a different type of record.
+Expect exit 0, phase 6, four calls, value `"5360320513"` and the 80 bytes of [exact state](../mathematics/midpoint.bin) in hexadecimal. With 1,574 steps the final call runs out of credit. Even though all 16 input bytes have been accepted, exit 1, phase 4 and status 32 leave both `value` and `output` empty. The [sequence example](../examples/sequence/README.md) uses the same adapter for a different type of record.
 
 ## Program contract
 

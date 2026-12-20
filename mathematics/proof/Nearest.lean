@@ -1,6 +1,6 @@
 import Std
 
-namespace EmperorScience.NearestEven
+namespace EmperorMathematics.NearestEven
 
 /-- Absolute distance from x to the multiple d * k. -/
 def distance (x d k : Nat) : Nat :=
@@ -91,11 +91,11 @@ theorem roundIndex_spec (x d : Nat) (hd : 0 < d) (k : Nat) :
   exact pick_spec x d (x / d) (x % d)
     hd (Nat.mod_add_div x d) (Nat.mod_lt x hd) k
 
-end EmperorScience.NearestEven
+end EmperorMathematics.NearestEven
 
 -- Dependency checks.
-#print axioms EmperorScience.NearestEven.exact
-#print axioms EmperorScience.NearestEven.midpoint
-#print axioms EmperorScience.NearestEven.carry
-#print axioms EmperorScience.NearestEven.pick_spec
-#print axioms EmperorScience.NearestEven.roundIndex_spec
+#print axioms EmperorMathematics.NearestEven.exact
+#print axioms EmperorMathematics.NearestEven.midpoint
+#print axioms EmperorMathematics.NearestEven.carry
+#print axioms EmperorMathematics.NearestEven.pick_spec
+#print axioms EmperorMathematics.NearestEven.roundIndex_spec

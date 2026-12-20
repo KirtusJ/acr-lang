@@ -77,6 +77,20 @@ def predictions():
     yield "fold-live",*fold_cases()
 
 
+def current_round_record():
+    """Preserve the original receipt. The only permitted source edit is the namespace."""
+    old=read(DATA/"round-proof.json")
+    mapped={}
+    for name,digest in old["files"].items():
+        src=(ROOT/"mathematics/proof"/name).read_bytes()
+        before=src.replace(b"EmperorMathematics.",b"EmperorScience.")
+        need(sha(before)==digest and before.replace(b"EmperorScience.",b"EmperorMathematics.")==src,name)
+        mapped[name]=sha(src)
+    claims={k.replace("EmperorScience.","EmperorMathematics."):v for k,v in old["claims"].items()}
+    need(len(claims)==len(old["claims"]),"namespace collision")
+    return dict(old,files=mapped,claims=claims)
+
+
 def check_aux():
     conv=round32.IMAGE
     need(sha(conv)==round32.PIN and sha(fold.A)==fold.dot.PIN,"numerical images")
@@ -100,11 +114,11 @@ def check_aux():
     need(seq["images"]==sequence.PINS==[sha(sequence.A),sha(sequence.B)] and
          seq["full"] is True and (seq["requests"],seq["rejections"])==(68703,15454),
          "sequence coverage")
-    rpt=read(DATA/"round-proof.json")
+    rpt=current_round_record()
     need(len(rpt["claims"])==19 and len(rpt["files"])==8 and len(rpt["controls"])==4,
          "rounding claims")
     for name,digest in rpt["files"].items():
-        need(sha((ROOT/"science/proof"/name).read_bytes())==digest,name)
+        need(sha((ROOT/"mathematics/proof"/name).read_bytes())==digest,name)
     f=read(DATA/"fold-proof.json")
     need(sha((ROOT/"proof/Fold.lean").read_bytes())==f["source"] and
          len(f["dependencies"])==8 and len(f["controls"])==3,"fold proof")
@@ -183,8 +197,9 @@ def main():
     if live:
         for file in ("sequence-full.json","fold-proof.json","round32-full.json",
                      "round-faults.json","round-proof.json","saturate.json","dispatch-proof.json"):
-            need(eq(read(OUT/file),read(DATA/file)),file)
-        print("Local launch records, replies, executables and reports match")
+            expected=current_round_record() if file=="round-proof.json" else read(DATA/file)
+            need(eq(read(OUT/file),expected),file)
+        print("Local records match after the checked rounding namespace translation")
     print(len(counts),"runs,",sum(counts.values()),"replies,",n,"negative checks")
 
 

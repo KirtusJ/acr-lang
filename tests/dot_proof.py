@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
-SRC=ROOT/"science/proof"
+SRC=ROOT/"mathematics/proof"
 OUT=ROOT/"out"
 NAMES=["DigitAccumulator."+n for n in ("run_spec","add_mod","sub_mod")]+["ExactDot.exact_result"]
 ALLOWED=["propext","Classical.choice","Quot.sound"]

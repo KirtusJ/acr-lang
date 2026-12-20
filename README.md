@@ -5,18 +5,23 @@
   </picture>
 </h1>
 
-<p align="center">A binary programming language for bounded computation.</p>
+<p align="center">A machine-first binary programming language for bounded computation and AI integration.</p>
 
 <p align="center">
   <a href="#run-a-program">Quick start</a> ·
   <a href="examples/README.md">Programs</a> ·
   <a href="spec/README.md">Specification</a> ·
+  <a href="ai/README.md">AI integration</a> ·
+  <a href="cryptography/README.md">Cryptography</a> ·
+  <a href="mathematics/README.md">Mathematics</a> ·
   <a href="science/README.md">Science</a> ·
   <a href="rust/README.md">Rust</a> ·
   <a href="proof/README.md">Lean</a> ·
   <a href="bench/README.md">Benchmarks</a> ·
   <a href="tests/README.md">Verification</a>
 </p>
+
+**Emperor** is designed for software and AI systems that generate, inspect and execute compact binary programs. The [AI interface](ai/README.md) takes instruction bytes from a model. The caller sets the task, permissions and limits, checks the produced image and verifies the result. [Two working examples](ai/submissions/) run offline. No model service is needed to execute Emperor.
 
 **Emperor Core** defines two binary instruction profiles. An Emperor program is a sequence of bytes in an `.emp` file. The engine validates the whole image before running it. Each invocation has a step budget. Checked arithmetic, bounded memory and staged output make failures observable. A program can still be valid and compute the wrong answer.
 
@@ -58,8 +63,11 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 | Library | Provides checked binary routines and a stateful stream consumer | [Library](library/README.md) · [Streams](library/stream/README.md) |
 | Program construction | Builds a program from fixed templates or a binary recipe | [Recipe packer](library/packer/README.md) · [Adder](examples/construct/README.md) · [Binary tools](examples/develop/README.md) |
 | Files | Runs two stages over a file with one budget and a final publication check | [File adapter](cmd/empflow.md) · [Worked example](examples/flow/README.md) |
-| Fixed-width records | Folds a file into checked state and a final scalar | [File driver](cmd/empfold.md) · [Sequence gaps](examples/sequence/README.md) · [Numerical input](science/pairs.bin) |
-| Emperor Science | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](science/README.md) · [Rounding](science/round32.md) · [Cancellation input](science/cancellation.bin) |
+| Fixed-width records | Folds a file into checked state and a final scalar | [File driver](cmd/empfold.md) · [Sequence gaps](examples/sequence/README.md) · [Numerical input](mathematics/pairs.bin) |
+| AI integration | Validates machine-authored instruction proposals for two unsigned tasks | [Contract](ai/README.md) · [Schema](ai/request.schema.json) · [Tests](tests/proposals.ps1) |
+| Emperor Cryptography | Verifies signed artifacts with a caller-provisioned public key on the host | [Interface and limits](cryptography/README.md) |
+| Emperor Mathematics | Accumulates finite binary32 products exactly and rounds once on request | [Exact sum](mathematics/README.md) · [Rounding](mathematics/round32.md) · [Cancellation input](mathematics/cancellation.bin) |
+| Emperor Science | Interprets force and displacement in a common frame | [Work in joules](science/README.md) |
 | Rust evaluator | Interprets both profiles independently in safe Rust | [Reference implementation](reference/README.md) |
 | Rust caller | Borrows a result from caller-owned storage without an allocator | [Desktop demo](rust/README.md) · [Interface](rust/lib.rs) |
 | Lean | Checks selected byte-level contracts and opcode routing | [Integer square root](proof/IntegerRoot.lean) · [Bit selection](proof/Claim.lean) · [Construction](proof/ConstructClaim.lean) · [x86-64 dispatch](proof/Dispatch.lean) · [Replay](proof/README.md) |
@@ -69,6 +77,6 @@ One call accepts up to 256 input bytes. Profile 0 has straight-line arithmetic. 
 
 ## Project
 
-Emperor is named for the emperor penguin. [Adversarial Claim Review](https://github.com/KirtusJ/acr-protocol) is an independent review protocol. The [scope guide](spec/scope.md) distinguishes its rules and modules from software that implements them, from Emperor Core and from Emperor Science.
+Emperor is named for the emperor penguin. [Adversarial Claim Review](https://github.com/KirtusJ/acr-protocol) is an independent review protocol. The [scope guide](spec/scope.md) distinguishes its rules and modules from software that implements them, from Emperor Core, Emperor Mathematics, Emperor Science and Emperor Cryptography.
 
 By **Kirtus Justus** · [MIT License](LICENSE) · [Acknowledgements](ACKNOWLEDGEMENTS.md)

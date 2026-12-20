@@ -15,7 +15,7 @@ from reference import Independent, build
 from guest import need, OUT, digest
 from stream import decode, pack, package
 
-PROGRAM = ROOT/"science/dot32.emp"
+PROGRAM = ROOT/"mathematics/dot32.emp"
 IMAGE = PROGRAM.read_bytes()
 PIN = "d1d420810e8e22cf69b6a475c62ba7f9ae757930689006f83bf862bca4dcb63b"
 W = 17593
