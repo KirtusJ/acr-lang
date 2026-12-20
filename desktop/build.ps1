@@ -21,7 +21,7 @@ foreach($folder in 'LICENSES','BUILD_LICENSES'){
 Push-Location $root
 try {
     New-Item -ItemType Directory -Force -Path out,$dest,"$dest\app\images","$dest\licenses" | Out-Null
-    & clang.exe -target x86_64-pc-windows-msvc -c engine/compact.s -o out/desktop.obj
+    & clang.exe -target x86_64-pc-windows-msvc '-Wa,-defsym,EMP_COFF=1' -c engine/compact.s -o out/desktop.obj
     if($LASTEXITCODE){throw 'Assembling Core failed.'}
     & lld.exe -flavor link /dll /noentry /nodefaultlib /timestamp:0 /export:emp_run /export:acr_run "/out:$dest\emperor.dll" /implib:out/desktop.lib out/desktop.obj
     if($LASTEXITCODE){throw 'Linking Core failed.'}

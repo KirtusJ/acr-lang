@@ -10,8 +10,11 @@
     mov eax, [rbx + \off]
     call .Ldecimal
 .endm
+.seh_proc .Lformat
 .Lformat:
     sub rsp, 40
+    .seh_stackalloc 40
+    .seh_endprologue
     literal .Lstatus
     num32 0
     literal .Loffset
@@ -48,8 +51,12 @@
     literal .Ltail
     add rsp, 40
     ret
+.seh_endproc
+.seh_proc .Ldecimal
 .Ldecimal:
     sub rsp, 24
+    .seh_stackalloc 24
+    .seh_endprologue
     mov r8d, 10
     xor ecx, ecx
 .Ltake:
@@ -69,6 +76,7 @@
     jnz .Ldigit
     add rsp, 24
     ret
+.seh_endproc
 
 .Lstatus: .ascii "{\"status\":"
 .set .Llen_.Lstatus, . - .Lstatus

@@ -40,7 +40,8 @@ def build(extended=False, compact=False):
     print("engine", len(blob), hashlib.sha256(blob).hexdigest())
     if sys.platform == "win32":
         host = OUT / (name + ".dll")
-        assembly(asm, "x86_64-pc-windows-msvc", OUT / (name + ".obj"))
+        call(os.getenv("CLANG", "clang"), "-c", "-target", "x86_64-pc-windows-msvc",
+             "-Wa,-defsym,EMP_COFF=1", asm, "-o", OUT / (name + ".obj"))
         call(lld, "-flavor", "link", "/dll", "/noentry", "/nodefaultlib",
              "/timestamp:0", "/export:emp_run", "/export:acr_run", "/out:" + str(host), OUT / (name + ".obj"))
     elif sys.platform == "linux":

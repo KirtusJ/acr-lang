@@ -5,10 +5,16 @@
 .include "cmd/args.inc"
 .include "cmd/format.inc"
 .global start
+.seh_proc start
 start:
+    .irp saved, rbx, rbp, rsi, rdi, r12, r13, r14, r15
+    push \saved
+    .seh_pushreg \saved
+    .endr
+    sub rsp, 72
+    .seh_stackalloc 72
+    .seh_endprologue
     cld
-    and rsp, -16
-    sub rsp, 64
     lea rbx, [rip + mailbox]
     call GetCommandLineW
     mov rcx, rax
@@ -102,7 +108,7 @@ start:
     test eax, eax
     jz .badfile
     mov rcx, rbx
-    call engine
+    call emp_run
     cmp dword ptr [rbx+12], 256
     ja .fatal
     xor r15d, r15d
@@ -173,13 +179,7 @@ start:
     mov ecx, 2
     call ExitProcess
     ud2
-.balign 16
-engine:
-.ifdef EMP_TREE
-    .incbin "out/tree.bin"
-.else
-    .incbin "out/compact.bin"
-.endif
+.seh_endproc
 
 .bss
 .balign 16

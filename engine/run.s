@@ -1,19 +1,34 @@
 # Emperor 1.0. Entry and write-set in spec/abi.md.
 # Assembly is the full executor. No imports, callbacks or embedded addresses.
 .intel_syntax noprefix
+.ifndef EMP_COFF
+.section .note.GNU-stack,"",@progbits
+.endif
 .text
 .globl emp_run
 .globl acr_run
+.macro preserve reg
+    push \reg
+    .ifdef EMP_COFF
+    .seh_pushreg \reg
+    .endif
+.endm
+.ifdef EMP_COFF
+.seh_proc emp_run
+.endif
 emp_run:
 acr_run:
-    push rbx
-    push rbp
-    push rsi
-    push rdi
-    push r12
-    push r13
-    push r14
-    push r15
+    preserve rbx
+    preserve rbp
+    preserve rsi
+    preserve rdi
+    preserve r12
+    preserve r13
+    preserve r14
+    preserve r15
+.ifdef EMP_COFF
+    .seh_endprologue
+.endif
     mov rbx, rcx
     xor r15d, r15d                 # steps
     mov r12d, [rbx + 496]         # image bytes
@@ -382,6 +397,9 @@ acr_run:
     pop rbp
     pop rbx
     ret
+.ifdef EMP_COFF
+    .seh_endproc
+.endif
 
 # For each op, exclusive x, y, z limits and whether k may be nonzero.
 .shape:
